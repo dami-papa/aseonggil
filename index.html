@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아성길">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>아성길 · 아이 성장 길잡이</title>
+<style>
+  :root{
+    --ivory:#FBF7F0;
+    --paper:#FFFFFF;
+    --ink:#3A3733;
+    --muted:#8C8379;
+    --line:#EDE3D6;
+    --coral:#E0795C;
+    --coral-deep:#BE5A3F;
+    --coral-soft:#FCEEE7;
+    --sage:#7E9B86;
+    --sage-deep:#536E5B;
+    --sage-soft:#EAF1EB;
+    --shadow:0 6px 18px rgba(120,95,70,.08);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button, input, select, textarea{font-family:inherit}
+  button{touch-action:manipulation}
+  a{color:var(--coral-deep)}
+
+  .app{max-width:480px;margin:0 auto;padding:20px 16px 118px}
+
+  /* ── 생년월일 맞춤 가이드 ── */
+  .guide{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .guide-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .guide-title{margin:0 0 5px;font-size:16.5px;font-weight:800;letter-spacing:-.4px;line-height:1.35}
+  .guide-sub{margin:0 0 14px;font-size:12px;line-height:1.55;color:var(--muted)}
+  .guide-toggle{flex:0 0 auto;background:#F4EDE3;border:0;color:#7A7268;font-size:11.5px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer}
+  .birth-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .birth-row label{font-size:12px;font-weight:800;color:#6E665D;white-space:nowrap}
+  .birth-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;background:#fff;color:var(--ink)}
+  .birth-row input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.13)}
+  .age-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+  .age-badge{display:inline-flex;align-items:baseline;gap:6px;background:var(--coral);color:#fff;padding:7px 12px;border-radius:999px;letter-spacing:-.2px}
+  .age-badge .age-yr{font-size:14.5px;font-weight:800}
+  .age-badge .age-sub{font-size:11.5px;font-weight:700;opacity:.92;letter-spacing:-.1px}
+  .age-band{background:var(--sage-soft);color:var(--sage-deep);font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:999px}
+  .guide-warn{margin:0 0 11px;background:#FFF1EC;border:1px solid #F6D9CC;border-radius:11px;padding:9px 11px;font-size:12px;line-height:1.55;color:#A8523A}
+  .gcard{border-radius:16px;padding:13px;margin-bottom:10px;background:#FBF7F0;border:1px solid #F1E8DC}
+  .gcard:last-child{margin-bottom:0}
+  .gcard-head{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;letter-spacing:-.3px;margin-bottom:9px}
+  .gcard-head .em{font-size:15px}
+  .glist{list-style:none;margin:0;padding:0}
+  .glist li{position:relative;padding-left:13px;font-size:13.5px;line-height:1.62;color:#5A5049;margin-bottom:6px}
+  .glist li:last-child{margin-bottom:0}
+  .glist li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--coral);opacity:.7}
+  .gcard.vaccine .glist li::before{background:var(--sage)}
+  .gnote{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:#8C8379;background:rgba(255,255,255,.78);padding:8px 10px;border-radius:9px}
+  .temp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+  .tchip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#6E665D;font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .tchip.active{background:var(--sage);border-color:var(--sage);color:#fff}
+  .now{margin:0 0 10px;background:#FFF6EC;border:1px dashed #EFDCC4;border-radius:11px;padding:9px 11px;font-size:12px;line-height:1.55;color:#8A6A4C;display:flex;gap:7px;align-items:flex-start}
+  .now-tag{flex:0 0 auto;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;margin-top:1px}
+
+  /* ── 동네 선택·검색 ── */
+  .loc{margin:0 0 12px;padding:10px;border:1px solid #F1E8DC;background:#FFFDF9;border-radius:14px}
+  .loc-top{display:flex;align-items:center;gap:6px}
+  .loc-cap{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#6E665D}
+  .loc-select{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 28px 9px 10px;font-size:13px;font-weight:700;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A99B8A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+  .geo-btn{flex:0 0 auto;border:1px solid #D6E3D9;background:var(--sage-soft);color:var(--sage-deep);font-size:12px;font-weight:800;padding:9px 10px;border-radius:10px;cursor:pointer;white-space:nowrap}
+  .geo-btn:disabled{opacity:.55}
+  .loc-search{display:flex;gap:6px;margin-top:7px}
+  .loc-input{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:14px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .loc-input::placeholder{color:#B3A99D}
+  .loc-input:focus, .loc-select:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.12)}
+  .loc-go{flex:0 0 auto;border:0;background:#F4EDE3;color:#6E665D;font-size:12.5px;font-weight:800;padding:0 14px;border-radius:10px;cursor:pointer}
+  .loc-results{margin-top:7px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;max-height:216px;overflow-y:auto;box-shadow:0 6px 16px rgba(120,95,70,.06)}
+  .loc-item{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #F4EEE5;padding:10px 11px;font-size:13px;color:#5A5049;cursor:pointer;line-height:1.35}
+  .loc-item:last-child{border-bottom:0}
+  .loc-item b{display:block;font-size:13px;font-weight:800;color:#4A423B;letter-spacing:-.2px}
+  .loc-item span{display:block;font-size:10.5px;color:#9C9288;margin-top:2px}
+  .loc-item:hover,.loc-item:active{background:#FBF6EF}
+  .loc-msg{margin:7px 2px 0;font-size:11.5px;line-height:1.5;color:#8C8379}
+
+  /* ── 오늘의 등원·외출 코디 카드 ── */
+  .wxcard{margin:0 0 10px;border-radius:16px;padding:12px 13px 11px;border:1px solid #DCE7F0;background:linear-gradient(160deg,#EDF5FB 0%,#F5F9FC 55%,#FDFAF5 100%)}
+  .wxcard.wx-warn{background:linear-gradient(160deg,#FFF6EC,#FFFDFA);border-color:#F1E1CD}
+  .wx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .wx-title{font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:#2F4756}
+  .wxcard.wx-warn .wx-title{color:#8A5A3C}
+  .wx-sub{margin-top:3px;font-size:10.5px;line-height:1.45;color:#7F8B96}
+  .wx-tag{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:-.1px;padding:3px 7px;border-radius:999px;background:#DCEAF4;color:#3E6C8A;white-space:nowrap}
+  .wx-tag.off{background:#FBE3D3;color:#A1542F}
+  .wx-main{display:flex;align-items:flex-end;gap:9px;margin:8px 0 0}
+  .wx-deg{font-size:27px;font-weight:800;letter-spacing:-1.2px;line-height:1;color:#274454}
+  .wx-deg small{font-size:14px;font-weight:800;color:#6C8194;letter-spacing:-.6px}
+  .wx-now{font-size:11px;line-height:1.4;color:#6C8194;padding-bottom:2px}
+  .wx-chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+  .wx-chip{font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.9);border:1px solid #E1EAF1;color:#54707F;white-space:nowrap}
+  .wx-chip.dust-good{background:#EAF4EC;border-color:#D5E7D9;color:#4C6F52}
+  .wx-chip.dust-normal{background:#F4F6E9;border-color:#E4E9CE;color:#6E7442}
+  .wx-chip.dust-bad{background:#FDEEDC;border-color:#F3DCC0;color:#A2662B}
+  .wx-chip.dust-vbad{background:#FBE3E0;border-color:#F2CBC6;color:#A4473A}
+  .wx-headline{margin:7px 0 6px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.82);font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:#3D5866;line-height:1.4}
+  .wx-sum{margin:6px 0 0;font-size:12.5px;font-weight:800;letter-spacing:-.2px;color:#3D5866;line-height:1.45}
+  .wx-rows{margin:0;padding:0}
+  .wx-row{display:flex;gap:7px;font-size:12px;line-height:1.55;color:#4E5A62;margin-bottom:4px}
+  .wx-row:last-child{margin-bottom:0}
+  .wx-ico{flex:0 0 15px;font-size:12.5px;line-height:1.6}
+  .wx-k{font-weight:800;color:#33505F;margin-right:4px}
+  .wx-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed #D8E4EE;font-size:10px;color:#8A99A4;line-height:1.4}
+  .wx-retry{flex:0 0 auto;background:#fff;border:1px solid #D8E4EE;color:#5C7585;font-size:10.5px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .wx-off{margin:8px 0 0;font-size:12px;line-height:1.6;color:#8A6A4C}
+  .wx-cached{margin:7px 0 0;font-size:11px;line-height:1.5;color:#A1542F}
+  .wx-load{margin:8px 0 0;font-size:12px;line-height:1.6;color:#6C8194}
+  .tchip-note{margin:0 0 10px;font-size:11px;line-height:1.5;color:#8C8379}
+  .tchip-note button{background:none;border:0;padding:0;color:var(--coral-deep);font-size:11px;font-weight:800;text-decoration:underline;cursor:pointer}
+
+  /* header */
+  .app-head{padding:4px 2px 14px}
+  .eyebrow{
+    margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:1.6px;
+    text-transform:uppercase;color:var(--coral-deep);
+  }
+  h1{margin:0 0 6px;font-size:22px;line-height:1.32;font-weight:800;letter-spacing:-.7px}
+  .head-sub{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+
+  /* tabs */
+  .tabs{
+    position:sticky;top:0;z-index:30;
+    display:grid;grid-template-columns:1fr 1fr;gap:4px;
+    background:#F1E8DA;padding:4px;border-radius:16px;
+    margin:0 0 14px;
+  }
+  .tab{
+    border:0;background:transparent;color:#7C7268;
+    font-size:12.5px;font-weight:800;letter-spacing:-.3px;
+    padding:11px 4px;border-radius:12px;cursor:pointer;line-height:1.3;
+  }
+  .tab.active{background:var(--paper);color:var(--coral-deep);box-shadow:0 2px 8px rgba(120,95,70,.14)}
+  .tab:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+
+  /* search */
+  .search-wrap{position:relative;margin-bottom:12px}
+  .search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none}
+  .search{
+    width:100%;height:48px;padding:0 14px 0 40px;
+    border:1px solid var(--line);border-radius:14px;background:var(--paper);
+    font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;
+  }
+  .search::placeholder{color:#B3A99D}
+  .search:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.14)}
+
+  /* chips */
+  .chips{
+    display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--paper);
+    color:#6E665D;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;
+  }
+  .chip.active{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 4px 12px rgba(224,121,92,.28)}
+  .chip:focus-visible{outline:2px solid var(--coral-deep);outline-offset:2px}
+
+  .list-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
+  .count{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .list-note{font-size:11px;color:#B3A99D}
+
+  .notice{
+    display:flex;gap:9px;align-items:flex-start;
+    background:#FFF6EC;border:1px solid #F1E1CD;border-radius:14px;
+    padding:11px 13px;margin-bottom:14px;
+    font-size:12.5px;line-height:1.6;color:#7C6A57;
+  }
+  .notice b{color:var(--coral-deep)}
+
+  /* cards */
+  .list{display:block}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;
+    padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .badge{
+    display:inline-block;font-size:11px;font-weight:800;letter-spacing:-.2px;
+    padding:4px 9px;border-radius:999px;border:1px solid transparent;
+  }
+  .badge-real{background:var(--coral-soft);color:var(--coral-deep);border-color:#F6D9CC}
+  .badge-example{background:#F3EFE9;color:#948A7D;border-color:#E7DFD3}
+  .badge-mine{background:var(--sage-soft);color:var(--sage-deep);border-color:#D9E5DB}
+  .card-date{font-size:11.5px;color:#B3A99D;white-space:nowrap}
+
+  .card h3{margin:0 0 9px;font-size:16.5px;line-height:1.4;font-weight:800;letter-spacing:-.4px}
+
+  .metas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .meta{font-size:11.5px;font-weight:700;color:#7A7268;background:#F7F2EA;padding:3px 9px;border-radius:8px}
+
+  .summary{margin:0;font-size:14px;line-height:1.62;color:#6B6359}
+
+  .card-extra{margin-top:13px;border-top:1px dashed var(--line);padding-top:13px}
+  .card:not(.open) .card-extra{display:none}
+
+  .block-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .block-kicker{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+  .block-sub{font-size:10.5px;color:#9C9288}
+
+  /* official */
+  .official{background:var(--sage-soft);border-radius:14px;padding:13px;border-left:4px solid var(--sage)}
+  .official .block-kicker{color:var(--sage-deep)}
+  .official-lead{margin:2px 0 7px;font-size:12.5px;font-weight:800;color:#B4553E}
+  .official ul{margin:0;padding:0;list-style:none}
+  .official li{
+    position:relative;padding-left:12px;font-size:13px;line-height:1.62;color:#48544C;margin-bottom:4px;
+  }
+  .official li::before{
+    content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#C05237;opacity:.75;
+  }
+  .observe{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(126,155,134,.45)}
+  .observe strong{display:block;font-size:12px;font-weight:800;color:var(--sage-deep);margin-bottom:5px}
+  .observe li::before{background:var(--sage)}
+
+  /* real log */
+  .reallog{background:var(--coral-soft);border-radius:14px;padding:13px;border-left:4px solid var(--coral);margin-top:10px}
+  .reallog .block-kicker{color:var(--coral-deep)}
+  .timeline{list-style:none;margin:8px 0 0;padding:0}
+  .timeline li{position:relative;padding:0 0 11px 16px;font-size:13px;line-height:1.6;color:#5A5049}
+  .timeline li::before{
+    content:"";position:absolute;left:2px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--coral);
+  }
+  .timeline li::after{
+    content:"";position:absolute;left:4.5px;top:14px;bottom:0;width:1px;background:rgba(224,121,92,.32);
+  }
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li:last-child::after{display:none}
+  .tl-time{display:block;font-size:11px;font-weight:800;color:var(--coral-deep);letter-spacing:-.2px;margin-bottom:1px}
+  .log-note{
+    margin:10px 0 0;font-size:12px;line-height:1.6;color:#7A6A60;
+    background:rgba(255,255,255,.65);padding:9px 11px;border-radius:10px;
+  }
+
+  /* place (outing) */
+  .place{background:var(--sage-soft);border-radius:14px;padding:13px;border-left:4px solid var(--sage)}
+  .place .block-kicker{color:var(--sage-deep)}
+  .info-row{display:flex;gap:9px;font-size:13px;line-height:1.6;color:#48544C;margin-bottom:3px}
+  .info-row .k{flex:0 0 42px;font-size:11.5px;font-weight:800;color:var(--sage-deep);padding-top:1px}
+  .check{margin:9px 0 0;padding:9px 0 0 0;list-style:none;border-top:1px dashed rgba(126,155,134,.45)}
+  .check li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.6;color:#5A665D;margin-bottom:2px}
+  .check li::before{content:"✓";position:absolute;left:0;top:0;font-size:11px;color:var(--sage);font-weight:800}
+  .review{margin:0;font-size:13.5px;line-height:1.7;color:#5A5049}
+
+  .link-btn{
+    display:inline-block;margin-top:11px;background:var(--coral);color:#fff;text-decoration:none;
+    font-size:13px;font-weight:800;padding:11px 16px;border-radius:12px;
+    box-shadow:0 4px 12px rgba(224,121,92,.3);
+  }
+
+  .btn-more{
+    display:inline-flex;align-items:center;gap:4px;margin-top:13px;
+    background:#F7F2EA;border:0;color:#6E665D;font-size:12.5px;font-weight:800;
+    padding:10px 15px;border-radius:999px;cursor:pointer;
+  }
+  .card.open .btn-more{background:#EFE6D9}
+  .btn-more:focus-visible{outline:2px solid var(--coral-deep);outline-offset:2px}
+
+  /* my record */
+  .mine-body{margin:0;font-size:14px;line-height:1.72;color:#5A5049}
+  .info-line{margin-top:9px;font-size:13px;color:#6E665D}
+  .mine-actions{display:flex;justify-content:flex-end;margin-top:10px}
+  .btn-del{
+    background:transparent;border:1px solid #E7DFD3;color:#A2968A;
+    font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;
+  }
+
+  /* ad slot */
+  .ad-slot{
+    position:relative;margin:16px 0;padding:16px 14px 14px;
+    border:1.5px dashed #DCCFBE;border-radius:16px;background:#FAF4EC;text-align:center;
+  }
+  .ad-tag{
+    position:absolute;top:8px;left:10px;font-size:9px;font-weight:800;letter-spacing:.6px;
+    color:#A99B8A;border:1px solid #DCCFBE;border-radius:4px;padding:1px 4px;
+  }
+  .ad-title{margin-top:2px;font-size:13px;font-weight:800;color:#8C7F6E}
+  .ad-sub{margin-top:4px;font-size:11px;line-height:1.5;color:#A99B8A}
+
+  /* empty */
+  .empty{text-align:center;padding:38px 18px;background:var(--paper);border:1px dashed var(--line);border-radius:20px}
+  .empty-emoji{font-size:30px;margin-bottom:10px}
+  .empty p{margin:0 0 14px;font-size:13px;line-height:1.7;color:var(--muted)}
+  .btn-reset{
+    background:#F4EDE3;border:0;color:#6E665D;font-size:12.5px;font-weight:800;
+    padding:10px 16px;border-radius:999px;cursor:pointer;
+  }
+
+  /* footer */
+  .foot{margin-top:22px;padding:16px 4px 0;border-top:1px solid var(--line);font-size:11.5px;line-height:1.75;color:#9A9086}
+  .foot p{margin:0 0 8px}
+  .foot strong{color:#7C7268}
+  .foot-links a{color:#9A8B7C;text-decoration:none;border-bottom:1px solid #DCCFBE}
+  .foot-small{color:#B3A99D}
+
+  /* fab */
+  .fab{
+    position:fixed;z-index:40;right:max(16px,calc(50% - 240px + 16px));bottom:calc(18px + env(safe-area-inset-bottom));
+    background:var(--coral);color:#fff;border:0;border-radius:999px;
+    padding:15px 22px;font-size:14.5px;font-weight:800;letter-spacing:-.3px;
+    box-shadow:0 10px 24px rgba(190,90,63,.38);cursor:pointer;
+  }
+  .fab:active{transform:translateY(1px)}
+  .fab:focus-visible{outline:3px solid rgba(224,121,92,.45);outline-offset:2px}
+
+  /* sheet */
+  .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(58,55,51,.42)}
+  .sheet{
+    width:100%;max-width:480px;max-height:90vh;overflow-y:auto;
+    background:#FFFDFA;border-radius:22px 22px 0 0;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 32px rgba(0,0,0,.16);
+  }
+  .sheet h2{margin:0 0 4px;font-size:17.5px;font-weight:800;letter-spacing:-.4px}
+  .sheet-sub{margin:0 0 16px;font-size:12px;line-height:1.55;color:var(--muted)}
+  .sheet label{display:block;margin:14px 0 7px;font-size:12px;font-weight:800;color:#6E665D}
+  .sheet input[type=text], .sheet input[type=number], .sheet input[type=url], .sheet select, .sheet textarea{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;
+    padding:12px;font-size:16px;color:var(--ink);
+  }
+  .sheet textarea{line-height:1.6;resize:vertical;min-height:110px}
+  .sheet input:focus, .sheet select:focus, .sheet textarea:focus{
+    outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.13);
+  }
+  .row2{display:grid;grid-template-columns:104px 1fr;gap:10px}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F4EDE3;padding:4px;border-radius:14px}
+  .seg-item{position:relative;display:block;margin:0 !important}
+  .seg-item input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .seg-item span{
+    display:block;text-align:center;padding:12px 6px;border-radius:11px;
+    font-size:13.5px;font-weight:800;color:#7A7268;
+  }
+  .seg-item input:checked + span{background:#fff;color:var(--coral-deep);box-shadow:0 2px 8px rgba(120,95,70,.15)}
+  .seg-item input:focus-visible + span{outline:2px solid var(--coral);outline-offset:2px}
+
+  .sheet-actions{display:flex;gap:9px;margin-top:20px}
+  .btn-primary{flex:2;background:var(--coral);color:#fff;border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:800;cursor:pointer}
+  .btn-ghost{flex:1;background:#F4EDE3;color:#6E665D;border:0;border-radius:14px;padding:15px;font-size:14px;font-weight:800;cursor:pointer}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:80;
+    transform:translateX(-50%) translateY(10px);
+    background:#3A3733;color:#fff;font-size:12.5px;font-weight:700;
+    padding:11px 17px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;
+    max-width:calc(100% - 32px);text-align:center;line-height:1.4;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (min-width:520px){
+    .app{padding-top:28px}
+    .sheet{border-radius:22px;margin-bottom:24px}
+    .overlay{align-items:center}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-head">
+    <p class="eyebrow">다미아빠의 육아 기록</p>
+    <h1>아성길 · 아이 성장 길잡이</h1>
+    <p class="head-sub">29개월 다미 · 돌발상황 대처 &amp; 아이랑 갈 곳</p>
+  </header>
+
+  <section class="guide" aria-labelledby="guide-title">
+    <div class="guide-top">
+      <div>
+        <h2 class="guide-title" id="guide-title">👶 우리 아이 생년월일 맞춤 가이드</h2>
+        <p class="guide-sub">생일과 동네만 넣으면 오늘 날씨·미세먼지까지 반영해 코디·접종·놀이를 모아 드려요.</p>
+      </div>
+      <button type="button" class="guide-toggle" id="guide-toggle" aria-expanded="true" aria-controls="guide-body">접기</button>
+    </div>
+
+    <div id="guide-body">
+      <div class="birth-row">
+        <label for="birth">생년월일</label>
+        <input type="date" id="birth">
+      </div>
+      <div class="age-line">
+        <span class="age-badge" id="age-badge">—</span>
+        <span class="age-band" id="age-band">—</span>
+      </div>
+
+      <div class="loc">
+        <div class="loc-top">
+          <label class="loc-cap" for="loc-select">동네</label>
+          <select class="loc-select" id="loc-select" aria-label="동네 선택"></select>
+          <button type="button" class="geo-btn" id="geo-btn">📍 내 위치</button>
+        </div>
+        <div class="loc-search">
+          <input type="search" class="loc-input" id="loc-search" placeholder="동네 입력 · 예) 신설동, 분당" aria-label="동네 검색" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="loc-go" id="loc-go">검색</button>
+        </div>
+        <div class="loc-results" id="loc-results" role="listbox" aria-label="동네 검색 결과" hidden></div>
+        <p class="loc-msg" id="loc-msg" hidden></p>
+      </div>
+
+      <p class="guide-warn" id="guide-warn" hidden></p>
+      <div class="guide-cards" id="guide-cards"></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="노트 종류">
+    <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="list"
+            id="tab-incident" data-tab="incident">🩺 돌발상황·대처 로그</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="list"
+            id="tab-outing" data-tab="outing">☕ 아이랑 갈 곳 실후기</button>
+  </nav>
+
+  <div class="search-wrap">
+    <span class="search-ico" aria-hidden="true">🔍</span>
+    <input type="search" id="search" class="search" placeholder="예: 낙상, 구토, 신설동" aria-label="기록 검색" autocomplete="off">
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="필터"></div>
+
+  <div class="list-head">
+    <span class="count" id="count"></span>
+    <span class="list-note">공식 기준 · 실제 기록 구분</span>
+  </div>
+
+  <div class="notice" id="notice"></div>
+
+  <main class="list" id="list" role="tabpanel" aria-labelledby="tab-incident"></main>
+
+  <footer class="foot">
+    <p><strong>이 노트는 부모의 개인 기록입니다.</strong> 공식 기준은 질병관리청 국가건강정보포털·소아응급 안내를 요약한 것으로, 아이의 진단·처방을 대신하지 않습니다. 응급 상황은 <strong>119</strong> 또는 가까운 응급실로.</p>
+    <p class="foot-links">
+      <a href="https://health.kdca.go.kr" target="_blank" rel="noopener">질병관리청 국가건강정보포털</a> ·
+      <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털 E-Gen</a> ·
+      <a href="https://soulfather.tistory.com" target="_blank" rel="noopener">다미아빠 블로그</a>
+    </p>
+    <p class="foot-small">직접 추가한 기록은 이 브라우저(localStorage)에만 저장됩니다. 브라우저 기록을 지우거나 다른 기기에서 열면 함께 사라져요.</p>
+  </footer>
+
+</div>
+
+<button type="button" class="fab" id="fab">＋ 내 기록 추가</button>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h2 id="sheet-title">내 기록 추가</h2>
+    <p class="sheet-sub">이 기기에만 저장돼요. 실제로 겪은 일을 시간 순서대로 적어 두면 다음에 같은 일이 생겼을 때 가장 빠른 참고가 됩니다.</p>
+    <form id="form" novalidate>
+      <label>구분</label>
+      <div class="seg">
+        <label class="seg-item"><input type="radio" name="kind" value="incident" checked><span>🩺 돌발상황</span></label>
+        <label class="seg-item"><input type="radio" name="kind" value="outing"><span>☕ 외출 후기</span></label>
+      </div>
+
+      <label for="f-title">제목</label>
+      <input id="f-title" name="title" type="text" maxlength="60" placeholder="예: 소파에서 굴러 떨어짐" autocomplete="off">
+
+      <div class="row2">
+        <div>
+          <label for="f-months">개월수</label>
+          <input id="f-months" name="months" type="number" min="0" max="96" value="29" inputmode="numeric">
+        </div>
+        <div>
+          <label for="f-tag">상황</label>
+          <select id="f-tag" name="tag"></select>
+        </div>
+      </div>
+
+      <div id="place-field" hidden>
+        <label for="f-place">장소명</label>
+        <input id="f-place" name="place" type="text" placeholder="예: 신설동 메이크데이 카페" autocomplete="off">
+      </div>
+
+      <label for="f-body">실제 있었던 일 / 후기</label>
+      <textarea id="f-body" name="body" rows="5" maxlength="800" placeholder="예) 21:20 체온 38.6℃ → 23:30 37.9℃ → 새벽 38.9℃ …"></textarea>
+
+      <label for="f-link">링크 (선택)</label>
+      <input id="f-link" name="link" type="url" placeholder="https://soulfather.tistory.com/..." autocomplete="off">
+
+      <div class="sheet-actions">
+        <button type="button" class="btn-ghost" id="cancel">닫기</button>
+        <button type="submit" class="btn-primary">저장하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ────────────────────────────────────────────────
+     1. 기록 데이터
+     - 아래 SEED 배열에 한 줄씩 추가하면 카드가 늘어납니다.
+     - badge: 'real' = 다미아빠 실제 기록 / 'example' = 앱 예시 기록
+     ──────────────────────────────────────────────── */
+  var SEED = [
+    {
+      id: 'real-fall',
+      kind: 'incident',
+      badge: 'real',
+      date: '2026.11.24',
+      months: 29,
+      title: '소파 옆 약 1m 낙상, 1시간 뒤 구토 1회',
+      tags: ['낙상·충격', '구토·열'],
+      summary: '1~3초 멈춤 후 울음 → 식후 구토 1회 → 밤사이 2~3시간 간격 반응 확인 → 다음 날 평소와 동일',
+      official: {
+        lead: '이런 신호가 하나라도 있으면 바로 119 · 응급실',
+        urgents: [
+          '잠깐이라도 의식을 잃었거나, 깨워도 반응이 둔하고 계속 처짐',
+          '구토가 2회 이상 반복되거나 점점 심해짐',
+          '경련, 팔다리가 뻣뻣해지거나 떨림',
+          '양쪽 눈동자 크기가 다르거나 한쪽만 커짐',
+          '귀·코에서 맑은 액체나 피가 흐름',
+          '팔다리 한쪽을 잘 못 쓰거나 걸음이 비틀거리고 말이 어눌해짐',
+          '머리에 큰 혹이나 찢어진 상처, 높은 곳(침대·소파 위)에서의 낙상 → 증상이 없어도 진료 권장'
+        ],
+        observeTitle: '24~48시간 관찰 포인트',
+        observes: [
+          '잠든 뒤 2~3시간 간격으로 깨워 이름을 부르고 반응 확인',
+          '식사량·놀이·걸음걸이·말투가 평소와 같은지 보기',
+          '두통 호소, 반복 구토, 평소보다 심한 졸림, 시야 이상 확인',
+          '낙상 뒤 구토가 한 번이라도 있었다면, 반복되지 않아도 소아청소년과·응급실 진료 권장',
+          '증상은 48시간까지 늦게 나타날 수 있어 이틀은 지켜보기'
+        ],
+        source: '질병관리청 국가건강정보포털 · 소아 두부손상 안내 요약'
+      },
+      log: {
+        steps: [
+          { t: '낙상 직후', d: '소파 옆 약 1m 높이에서 떨어짐. 바닥에는 쿠션매트가 깔려 있었음.' },
+          { t: '1~3초', d: '울지 않고 멈춰 있어 반응을 살핌. 곧 크게 울어 의식 확인.' },
+          { t: '1시간 뒤', d: '식사 후 구토 1회. 그 뒤로는 추가 구토 없음.' },
+          { t: '잠들기 전', d: '말과 행동이 평소와 같았고, 이름을 부르면 바로 반응.' },
+          { t: '밤사이', d: '2~3시간 간격으로 깨워 반응 확인. 구토·경련 없음.' },
+          { t: '다음 날', d: '평상시와 똑같이 놀고 먹어 회복 확인.' }
+        ],
+        note: '한 번 토한 뒤 반복되지 않고 의식도 또렷해 다음 날 평소와 같았지만, 낙상 후 구토는 진료를 권하는 신호예요. 같은 일이 다시 생기면 소아과 진료를 먼저 받아 두는 편이 안전합니다. (다미아빠 메모)'
+      }
+    },
+    {
+      id: 'ex-fever',
+      kind: 'incident',
+      badge: 'example',
+      date: '2026.11.12',
+      months: 31,
+      title: '예시) 밤중 38.9℃ 미열 — 해열제 기록과 응급실 준비물',
+      tags: ['구토·열'],
+      summary: '21:20 38.6℃ → 새벽 38.9℃ → 아침 37.2℃. 먹인 약과 시각을 적어 두고 아침에 경과 확인.',
+      official: {
+        lead: '이런 신호가 하나라도 있으면 바로 119 · 응급실',
+        urgents: [
+          '창백하거나 입술·손톱이 푸르스름함',
+          '잘 깨지 않거나 깨워도 반응이 약하고 계속 늘어짐',
+          '숨이 가쁘거나 끙끙거림(영아는 분당 60회 이상)',
+          '눌러도 사라지지 않는 점 모양 발진',
+          '5분 이상 경련, 또는 경련 뒤 의식이 돌아오지 않음',
+          '생후 3개월 미만 아기의 38℃ 이상 (컨디션과 무관)'
+        ],
+        observeTitle: '집에서 지킬 것',
+        observes: [
+          '체온 숫자보다 컨디션 우선. 잘 놀고 잘 먹으면 해열제를 꼭 먹일 필요는 없음',
+          '해열제는 체중 기준 용량. 아세트아미노펜 4~6시간·하루 5회 이내, 이부프로펜 6~8시간·하루 4회 이내',
+          '같은 성분(파라세타몰=아세트아미노펜)과 종합감기약의 해열 성분 중복 금지',
+          '두 해열제 교차복용은 일반적으로 권장하지 않음. 불가피하면 약 이름·시각·용량을 반드시 기록',
+          '먹인 시각과 용량을 적어 두면 새벽 과량 복용을 막을 수 있음',
+          '8시간 이상 소변이 없거나 입술이 마르면 탈수 신호'
+        ],
+        source: '질병관리청 국가건강정보포털 「소아 발열 대처법」 요약'
+      },
+      log: {
+        steps: [
+          { t: '21:20', d: '체온 38.6℃. 처지지 않아 아세트아미노펜을 설명서 용량대로 먹이고 시각을 메모.' },
+          { t: '23:30', d: '37.9℃. 잠들어 2시간 간격으로 체온·호흡 확인.' },
+          { t: '01:40', d: '38.9℃로 다시 올라 이부프로펜으로 바꿔 복용. (교차복용은 권장되지 않는 방법이라 시각 기록 필수)' },
+          { t: '05:10', d: '37.6℃. 물 30ml를 소량씩 나눠 마심.' },
+          { t: '08:00', d: '37.2℃. 아침밥 평소의 8할, 놀이는 평소와 같아 집에서 관찰.' }
+        ],
+        note: '응급실에 갈 경우를 대비해 보험증·체온 기록·먹인 약 이름과 시각·기저귀·여벌옷을 가방에 미리 넣어 두었어요. (예시 기록)'
+      }
+    },
+    {
+      id: 'ex-vomit',
+      kind: 'incident',
+      badge: 'example',
+      date: '2026.11.05',
+      months: 27,
+      title: '예시) 장염 구토 — 소량씩 수분 공급과 탈수 체크',
+      tags: ['구토·열'],
+      summary: '점심 뒤 구토 2회 → 15분 쉬고 경구수액 5ml씩 → 저녁 소변 확인 후 집에서 관찰.',
+      official: {
+        lead: '이런 신호가 하나라도 있으면 바로 119 · 응급실',
+        urgents: [
+          '구토에 피가 섞이거나 커피색',
+          '8시간 이상 소변이 없고 입술·혀가 바짝 마름',
+          '축 처지고 깨우기 어려움',
+          '심한 배·머리 아픔을 계속 호소',
+          '구토가 24시간 이상 이어짐',
+          '열·발진·경련이 함께 나타남'
+        ],
+        observeTitle: '집에서 지킬 것',
+        observes: [
+          '토한 직후 10~15분은 위를 비우고, 그다음 5~10ml씩 10분 간격으로 소량씩',
+          '한 번에 많이 주면 다시 토하니 조금씩 자주',
+          '경구수액(ORS)이 가장 좋고, 이온음료는 물에 희석해 소량씩',
+          '구토가 멈추면 미음·바나나처럼 부드러운 것부터 소량',
+          '소변 횟수와 기저귀 무게를 세어 두면 탈수 판단에 도움'
+        ],
+        source: '질병관리청 국가건강정보포털 · 소아 구토·탈수 안내 요약'
+      },
+      log: {
+        steps: [
+          { t: '12:30', d: '점심으로 밥·두부를 먹고 30분 뒤 구토 1회.' },
+          { t: '13:00', d: '15분 쉬게 하고 물 10ml씩 3번 나눠 먹임.' },
+          { t: '14:00', d: '다시 토해 경구수액으로 바꿔 5ml씩 10분 간격으로 먹임.' },
+          { t: '17:00', d: '소변 기저귀 1회, 입술 촉촉, 놀이도 평소와 같아 집에서 관찰.' },
+          { t: '다음 날', d: '미음 소량부터 시작, 구토 없이 회복.' }
+        ],
+        note: '토하는 동안 억지로 먹이지 말고, 소변 횟수를 세어 두면 탈수 판단에 도움이 됩니다. (예시 기록)'
+      }
+    },
+    {
+      id: 'real-makeday',
+      kind: 'outing',
+      badge: 'real',
+      date: '2026.11.24',
+      months: 29,
+      title: '신설동 메이크데이 카페 — 29개월 딸과 둘 데이트',
+      tags: ['카페·외출'],
+      summary: '초겨울 오후, 신설동 골목의 아늑한 동네 카페. 29개월 다미와 단둘이 다녀온 날.',
+      place: {
+        name: 'MAKE DAY COFFEE & DESSERT (메이크데이)',
+        area: '서울 신설동',
+        kind: '동네 카페 · 디저트',
+        checks: [
+          '영업시간·휴무일 (방문 전 확인)',
+          '아기의자·유모차 들어갈 자리',
+          '아이가 마실 음료 가능 여부'
+        ]
+      },
+      review: {
+        title: '실후기',
+        sub: '다미아빠 기록',
+        body: '초겨울, 29개월 다미와 단둘이 신설동 메이크데이 카페에 다녀왔습니다. 아늑한 동네 카페에서 보낸 둘만의 오후였어요. 그날 이야기는 블로그 183번 글 「초겨울 그녀와 데이트 [신설동 메이크데이 카페] 신설동 낭만」에 남겼습니다.',
+        note: '아이와 단둘이 나가는 날은 붐비는 시간대를 피하는 게 제일 편했습니다. (다미아빠 메모)'
+      },
+      link: 'https://soulfather.tistory.com/m/183',
+      linkLabel: '블로그 전체 후기 보기 (183번 글)'
+    },
+    {
+      id: 'ex-kidsroom',
+      kind: 'outing',
+      badge: 'example',
+      date: '2026.11.15',
+      months: 31,
+      title: '예시) 성북구 실내 키즈카페 — 비 오는 날 2시간',
+      tags: ['카페·외출'],
+      summary: '비 오는 주말 대신 평일 오전. 주차·기저귀 교환대까지 확인하고 다녀온 실내 놀이터.',
+      place: {
+        name: '예시) 성북구 실내 키즈카페',
+        area: '서울 성북구',
+        kind: '실내 놀이터 · 카페',
+        checks: [
+          '평일 오전이라 한적함',
+          '건물 주차 가능',
+          '기저귀 교환대 있음'
+        ]
+      },
+      review: {
+        title: '실후기',
+        sub: '예시 기록',
+        body: '비가 와서 아이와 갈 곳이 마땅치 않을 때 찾은 실내 키즈카페. 평일 오전이라 넓게 놀 수 있었고, 31개월 다미에게는 2시간 정도가 알맞았습니다. 나오는 길에 같은 건물 카페에서 간식을 먹고 돌아왔어요.',
+        note: '2시간을 넘기면 아이가 지쳐서 오히려 힘들었습니다. (예시 기록)'
+      },
+      link: '',
+      linkLabel: ''
+    }
+  ];
+
+  var AD_HTML =
+    '<div class="ad-slot" aria-label="광고 영역 예시">' +
+      '<span class="ad-tag">AD</span>' +
+      '<div class="ad-title">광고 배너 자리</div>' +
+      '<div class="ad-sub">AdSense / AdMob 예시 영역 · 광고 승인 후 이 자리에 노출됩니다</div>' +
+    '</div>';
+
+  var STORE_KEY = 'damiParentingNote.v1';
+  var memoryStore = [];
+  var state = { tab: 'incident', filter: 'all', q: '', open: { 'real-fall': true, 'real-makeday': true } };
+
+  var FILTERS = [
+    { id: 'all', label: '전체' },
+    { id: 'age', label: '24~36개월' },
+    { id: 'fall', label: '낙상·충격', tab: 'incident' },
+    { id: 'fever', label: '구토·열', tab: 'incident' },
+    { id: 'outing', label: '카페·외출', tab: 'outing' }
+  ];
+
+  /* ── DOM ── */
+  var listEl = document.getElementById('list');
+  var chipsEl = document.getElementById('chips');
+  var countEl = document.getElementById('count');
+  var noticeEl = document.getElementById('notice');
+  var searchEl = document.getElementById('search');
+  var fabEl = document.getElementById('fab');
+  var overlay = document.getElementById('overlay');
+  var form = document.getElementById('form');
+  var titleEl = document.getElementById('f-title');
+  var monthsEl = document.getElementById('f-months');
+  var tagEl = document.getElementById('f-tag');
+  var bodyEl = document.getElementById('f-body');
+  var placeEl = document.getElementById('f-place');
+  var placeField = document.getElementById('place-field');
+  var linkEl = document.getElementById('f-link');
+  var toastEl = document.getElementById('toast');
+
+  /* ── 저장소 ── */
+  function loadUser() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.map(normalizeUser) : memoryStore.slice();
+    } catch (e) {
+      return memoryStore.slice();
+    }
+  }
+
+  function saveUser(list) {
+    memoryStore = list.slice();
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function normalizeUser(r) {
+    r = r || {};
+    return {
+      id: r.id || ('u' + Math.random().toString(36).slice(2, 8)),
+      kind: r.kind === 'outing' ? 'outing' : 'incident',
+      badge: 'mine',
+      date: r.date || '',
+      title: r.title || '(제목 없음)',
+      months: typeof r.months === 'number' ? r.months : 29,
+      tags: (r.tags && r.tags.length) ? r.tags : ['기타'],
+      summary: r.summary || String(r.body || '').slice(0, 64),
+      body: r.body || '',
+      place: r.place || '',
+      link: r.link || '',
+      createdAt: r.createdAt || 0
+    };
+  }
+
+  /* ── 유틸 ── */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function safeLink(u) {
+    u = String(u || '').trim();
+    return /^https?:\/\//i.test(u) ? u : '';
+  }
+
+  function todayLabel() {
+    var d = new Date();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return d.getFullYear() + '.' + (m < 10 ? '0' + m : m) + '.' + (day < 10 ? '0' + day : day);
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ── 필터/검색 ── */
+  function allRecords() {
+    return loadUser().concat(SEED);
+  }
+
+  function matchFilter(rec) {
+    var f = state.filter;
+    if (f === 'all') return true;
+    if (f === 'age') return rec.months >= 24 && rec.months <= 36;
+    if (f === 'fall') return rec.tags.indexOf('낙상·충격') > -1;
+    if (f === 'fever') return rec.tags.indexOf('구토·열') > -1;
+    if (f === 'outing') return rec.tags.indexOf('카페·외출') > -1;
+    return true;
+  }
+
+  function haystack(rec) {
+    var parts = [rec.title, rec.summary, (rec.tags || []).join(' '), rec.body || '',
+                 rec.date || '', rec.months + '개월', rec.place || ''];
+    if (rec.place && typeof rec.place === 'object') {
+      parts.push(rec.place.name || '', rec.place.area || '', rec.place.kind || '');
+      parts.push((rec.place.checks || []).join(' '));
+    }
+    if (rec.official) {
+      parts.push(rec.official.lead || '');
+      parts.push((rec.official.urgents || []).join(' '));
+      parts.push((rec.official.observes || []).join(' '));
+    }
+    if (rec.log) {
+      (rec.log.steps || []).forEach(function (s) { parts.push(s.t + ' ' + s.d); });
+      parts.push(rec.log.note || '');
+    }
+    if (rec.review) {
+      parts.push(rec.review.body || '', rec.review.note || '');
+    }
+    return parts.join(' ').toLowerCase();
+  }
+
+  /* ── 카드 렌더 ── */
+  function badgeHTML(badge) {
+    if (badge === 'real') return '<span class="badge badge-real">다미아빠 기록</span>';
+    if (badge === 'mine') return '<span class="badge badge-mine">내 기록</span>';
+    return '<span class="badge badge-example">예시 기록</span>';
+  }
+
+  function metasHTML(rec) {
+    var out = ['<span class="meta">' + esc(rec.months) + '개월</span>'];
+    (rec.tags || []).forEach(function (t) {
+      out.push('<span class="meta">' + esc(t) + '</span>');
+    });
+    return '<div class="metas">' + out.join('') + '</div>';
+  }
+
+  function officialHTML(o) {
+    var urgent = (o.urgents || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var observe = (o.observes || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    return '<div class="official">' +
+      '<div class="block-head"><span class="block-kicker">공식 체크 기준</span>' +
+        '<span class="block-sub">' + esc(o.source) + '</span></div>' +
+      '<p class="official-lead">' + esc(o.lead) + '</p>' +
+      '<ul>' + urgent + '</ul>' +
+      '<div class="observe"><strong>' + esc(o.observeTitle) + '</strong><ul>' + observe + '</ul></div>' +
+    '</div>';
+  }
+
+  function logHTML(log, subLabel) {
+    var steps = (log.steps || []).map(function (s) {
+      return '<li><span class="tl-time">' + esc(s.t) + '</span><span class="tl-text">' + esc(s.d) + '</span></li>';
+    }).join('');
+    return '<div class="reallog">' +
+      '<div class="block-head"><span class="block-kicker">실제 부모 경과 로그</span>' +
+        '<span class="block-sub">' + esc(subLabel) + '</span></div>' +
+      '<ul class="timeline">' + steps + '</ul>' +
+      (log.note ? '<p class="log-note">' + esc(log.note) + '</p>' : '') +
+    '</div>';
+  }
+
+  function placeHTML(p) {
+    var rows = '';
+    [['이름', p.name], ['위치', p.area], ['유형', p.kind]].forEach(function (pair) {
+      if (pair[1]) {
+        rows += '<div class="info-row"><span class="k">' + pair[0] + '</span><span class="v">' + esc(pair[1]) + '</span></div>';
+      }
+    });
+    var checks = (p.checks || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+    return '<div class="place">' +
+      '<div class="block-head"><span class="block-kicker">장소 정보</span>' +
+        '<span class="block-sub">방문 전 확인</span></div>' +
+      rows +
+      (checks ? '<ul class="check">' + checks + '</ul>' : '') +
+    '</div>';
+  }
+
+  function reviewHTML(r) {
+    return '<div class="reallog">' +
+      '<div class="block-head"><span class="block-kicker">' + esc(r.title) + '</span>' +
+        '<span class="block-sub">' + esc(r.sub) + '</span></div>' +
+      '<p class="review">' + esc(r.body) + '</p>' +
+      (r.note ? '<p class="log-note">' + esc(r.note) + '</p>' : '') +
+    '</div>';
+  }
+
+  function cardHTML(rec) {
+    var isMine = rec.badge === 'mine';
+    var isOpen = isMine ? true : !!state.open[rec.id];
+    var extra = '';
+
+    if (isMine) {
+      extra = '<p class="mine-body">' + esc(rec.body).replace(/\n/g, '<br>') + '</p>' +
+        (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
+        (safeLink(rec.link) ? '<a class="link-btn" href="' + esc(safeLink(rec.link)) + '" target="_blank" rel="noopener">링크 열기 →</a>' : '') +
+        '<div class="mine-actions"><button type="button" class="btn-del" data-del="' + esc(rec.id) + '">이 기록 삭제</button></div>';
+    } else if (rec.kind === 'incident') {
+      extra = officialHTML(rec.official) + logHTML(rec.log, rec.badge === 'real' ? '다미아빠 기록' : '예시 기록');
+    } else {
+      extra = placeHTML(rec.place) + reviewHTML(rec.review) +
+        (safeLink(rec.link)
+          ? '<a class="link-btn" href="' + esc(safeLink(rec.link)) + '" target="_blank" rel="noopener">' +
+            esc(rec.linkLabel || '전체 후기 보기') + ' →</a>'
+          : '');
+    }
+
+    return '<article class="card' + (isOpen ? ' open' : '') + '" data-id="' + esc(rec.id) + '">' +
+      '<div class="card-top">' + badgeHTML(rec.badge) +
+        '<span class="card-date">' + esc(rec.date) + '</span></div>' +
+      '<h3>' + esc(rec.title) + '</h3>' +
+      metasHTML(rec) +
+      (isMine ? '' : '<p class="summary">' + esc(rec.summary) + '</p>') +
+      '<div class="card-extra">' + extra + '</div>' +
+      (isMine ? '' : '<button type="button" class="btn-more" aria-expanded="' + isOpen + '">' +
+        (isOpen ? '접기 ▴' : '자세히 보기 ▾') + '</button>') +
+    '</article>';
+  }
+
+  function noticeHTML(tab) {
+    if (tab === 'outing') {
+      return '<span><b>실후기</b>는 다미아빠가 직접 다녀온 기록이고, <b>예시 기록</b>은 앱 구성을 보여 주기 위한 가상 사례입니다.</span>';
+    }
+    return '<span><b>공식 기준</b>을 먼저 보고, 아래 <b>실제 경과</b>를 참고하세요. 이 노트는 부모의 기록이며 진단을 대신하지 않습니다. 위험 신호가 보이면 <b>119</b> 또는 가까운 응급실로.</span>';
+  }
+
+  function emptyHTML() {
+    return '<div class="empty">' +
+      '<div class="empty-emoji">🧸</div>' +
+      '<p>조건에 맞는 기록이 아직 없어요.<br>필터를 풀거나 새 기록을 추가해 보세요.</p>' +
+      '<button type="button" class="btn-reset" id="reset">필터 초기화</button>' +
+    '</div>';
+  }
+
+  function render() {
+    var recs = allRecords().filter(function (r) { return r.kind === state.tab; })
+      .filter(matchFilter)
+      .filter(function (r) { return !state.q || haystack(r).indexOf(state.q) > -1; });
+
+    countEl.textContent = recs.length + '개의 기록';
+    noticeEl.innerHTML = noticeHTML(state.tab);
+
+    if (!recs.length) {
+      listEl.innerHTML = emptyHTML();
+      return;
+    }
+
+    var blocks = recs.map(cardHTML);
+    if (blocks.length > 1) {
+      blocks.splice(1, 0, AD_HTML);
+    } else {
+      blocks.push(AD_HTML);
+    }
+    listEl.innerHTML = blocks.join('');
+  }
+
+  function renderChips() {
+    chipsEl.innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" class="chip' + (state.filter === f.id ? ' active' : '') +
+        '" data-filter="' + f.id + '" aria-pressed="' + (state.filter === f.id) + '">' + f.label + '</button>';
+    }).join('');
+  }
+
+  function updateTabs() {
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === state.tab;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    listEl.setAttribute('aria-labelledby', state.tab === 'outing' ? 'tab-outing' : 'tab-incident');
+  }
+
+  function setTab(tab) {
+    state.tab = tab;
+    var f = FILTERS.filter(function (x) { return x.id === state.filter; })[0];
+    if (f && f.tab && f.tab !== tab) state.filter = 'all';
+    renderChips();
+    updateTabs();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── 이벤트 ── */
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab');
+    if (btn) setTab(btn.getAttribute('data-tab'));
+  });
+
+  chipsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.chip');
+    if (!btn) return;
+    var id = btn.getAttribute('data-filter');
+    state.filter = (state.filter === id) ? 'all' : id;
+    var f = FILTERS.filter(function (x) { return x.id === state.filter; })[0];
+    if (f && f.tab && f.tab !== state.tab) {
+      state.tab = f.tab;
+      updateTabs();
+    }
+    renderChips();
+    render();
+  });
+
+  searchEl.addEventListener('input', function () {
+    state.q = searchEl.value.trim().toLowerCase();
+    render();
+  });
+
+  listEl.addEventListener('click', function (e) {
+    var more = e.target.closest('.btn-more');
+    if (more) {
+      var card = more.closest('.card');
+      var id = card.getAttribute('data-id');
+      var isOpen = card.classList.toggle('open');
+      if (isOpen) state.open[id] = true; else delete state.open[id];
+      more.setAttribute('aria-expanded', String(isOpen));
+      more.textContent = isOpen ? '접기 ▴' : '자세히 보기 ▾';
+      return;
+    }
+
+    var del = e.target.closest('[data-del]');
+    if (del) {
+      var rid = del.getAttribute('data-del');
+      if (window.confirm('이 기록을 삭제할까요? 되돌릴 수 없어요.')) {
+        var next = loadUser().filter(function (r) { return r.id !== rid; });
+        saveUser(next);
+        render();
+        toast('기록을 삭제했어요');
+      }
+      return;
+    }
+
+    if (e.target.closest('#reset')) {
+      state.filter = 'all';
+      state.q = '';
+      searchEl.value = '';
+      renderChips();
+      render();
+    }
+  });
+
+  /* ── 입력 시트 ── */
+  function syncKind() {
+    var kind = form.elements.kind.value;
+    var opts = kind === 'outing'
+      ? ['카페·외출', '공원·나들이', '기타']
+      : ['낙상·충격', '구토·열', '기타'];
+    tagEl.innerHTML = opts.map(function (o) {
+      return '<option value="' + o + '">' + o + '</option>';
+    }).join('');
+    placeField.hidden = (kind !== 'outing');
+  }
+
+  function openSheet() {
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { titleEl.focus(); }, 120);
+  }
+
+  function closeSheet() {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  fabEl.addEventListener('click', openSheet);
+  document.getElementById('cancel').addEventListener('click', closeSheet);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) closeSheet();
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'kind') syncKind();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var kind = form.elements.kind.value;
+    var title = titleEl.value.trim();
+    var body = bodyEl.value.trim();
+    var months = parseInt(monthsEl.value, 10);
+    if (isNaN(months) || months < 0) months = 29;
+    if (months > 96) months = 96;
+    var tag = tagEl.value || '기타';
+    var place = placeEl.value.trim();
+    var link = linkEl.value.trim();
+
+    if (!title) { toast('제목을 적어 주세요'); titleEl.focus(); return; }
+    if (!body) { toast('내용을 적어 주세요'); bodyEl.focus(); return; }
+
+    var rec = {
+      id: 'u' + Date.now(),
+      kind: kind,
+      badge: 'mine',
+      date: todayLabel(),
+      title: title,
+      months: months,
+      tags: [tag],
+      summary: body.length > 64 ? body.slice(0, 64) + '…' : body,
+      body: body,
+      place: place,
+      link: link,
+      createdAt: Date.now()
+    };
+
+    var list = loadUser();
+    list.unshift(rec);
+    var saved = saveUser(list);
+
+    state.tab = kind;
+    state.filter = 'all';
+    state.q = '';
+    searchEl.value = '';
+    state.open[rec.id] = true;
+
+    form.reset();
+    syncKind();
+    closeSheet();
+    renderChips();
+    updateTabs();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast(saved ? '기록을 저장했어요' : '추가했어요 (이 브라우저는 저장이 제한돼요)');
+  });
+
+  /* ── 시작 ── */
+  renderChips();
+  syncKind();
+  updateTabs();
+  render();
+})();
+</script>
+
+<script>
+/* ────────────────────────────────────────────────
+   생년월일 맞춤 가이드
+   - 접종 일정: 질병관리청 표준예방접종일정(2026)
+   - 건강검진: 국민건강보험 영유아 건강검진 안내
+   ──────────────────────────────────────────────── */
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'damiBabyBirth.v1';
+  var DEFAULT_BIRTH = '2024-06-27';
+
+  var TEMPS = [
+    { id: 'hot', label: '28℃ 이상', items: [
+      '민소매·반팔에 얇은 면 반바지, 통풍 잘 되는 소재',
+      '실내 에어컨은 26℃, 배는 얇은 수건으로 덮어 주기',
+      '모자·선크림, 물은 자주 소량씩',
+      '땀에 젖은 옷은 바로 갈아입히기'
+    ]},
+    { id: 'warm', label: '20~27℃', items: [
+      '반팔이나 얇은 긴팔 티 + 면바지',
+      '아침저녁엔 얇은 가디건 한 장',
+      '실내에서는 반팔, 나갈 때만 겉옷',
+      '양말은 얇은 면으로'
+    ]},
+    { id: 'mild', label: '10~19℃', items: [
+      '긴팔 티 + 맨투맨이나 얇은 니트',
+      '아래는 면바지 (기모 없는 것)',
+      '겉옷은 재킷·가디건·바람막이',
+      '실내 22~24℃면 한 겹 벗기기'
+    ]},
+    { id: 'chilly', label: '5~9℃', items: [
+      '얇은 내복 + 니트나 후드',
+      '겉옷은 코트나 경량 패딩',
+      '바지는 기모 또는 두꺼운 면',
+      '목도리·장갑은 실내에 들어오면 바로 벗기기'
+    ]},
+    { id: 'cold', label: '4℃ 이하', items: [
+      '기모 내복 + 두꺼운 니트 + 다운점퍼',
+      '목도리·장갑·모자, 양말은 두껍게',
+      '실내에 들어오면 겉옷부터 벗기기',
+      '잠잘 때는 슬리퍼백(이불 걷어차기 대비)'
+    ]}
+  ];
+
+  var BANDS = [
+    {
+      min: 0, max: 5, label: '0~5개월',
+      develop: [
+        '목 가누기(3~4개월), 손 뻗어 잡기, 옹알이가 시작돼요',
+        '6~8주쯤 사회적 미소, 4~6개월에 뒤집기',
+        '하루 14~17시간 수면, 밤중 수유 2~3회',
+        '울음의 이유를 하나씩 맞춰 보는 시기 — 배고픔·졸림·기저귀·안아줘'
+      ],
+      vaccine: [
+        'B형간염 1차(출생 직후) · 2차(생후 1개월)',
+        'BCG(결핵) — 생후 4주 이내 1회',
+        '2개월: DTaP·폴리오·Hib·폐렴구균·로타 1차',
+        '4개월: 같은 백신 2차 (로타는 백신 종류에 따라 2~3회)',
+        '1차 건강검진 생후 14~35일 · 2차 4~6개월'
+      ],
+      play: [
+        '얼굴 마주 보고 표정·소리 따라 하기',
+        '딸랑이 소리 나는 쪽을 보게 하기(청각 추적)',
+        '엎드려 놀이로 목 힘 기르기',
+        '흑백·고대비 그림책 보여 주기',
+        '손발 마사지와 촉감 놀이'
+      ],
+      cloth: '체온 조절이 아직 미숙해 어른보다 한 겹 더 입히세요. 손발이 차다고 더 덥게 입히지 말고 목·등 온도로 판단하는 게 정확해요.'
+    },
+    {
+      min: 6, max: 11, label: '6~11개월',
+      develop: [
+        '혼자 앉기, 기어다니기, 잡고 서기로 움직이는 범위가 확 넓어져요',
+        '9개월 전후 엄지·검지로 작은 것 집기 — 바닥 안전 점검 필수',
+        '낯가림·분리불안은 정상 발달 과정이에요',
+        '이유식 3회 + 간식, 돌 전에는 꿀·우유 금지'
+      ],
+      vaccine: [
+        '6개월: DTaP·폴리오·Hib·폐렴구균·B형간염 3차',
+        '로타바이러스 마지막 차수 (RV1 2회 / RV5 3회)',
+        '3차 건강검진 9~12개월 — 발달선별검사 포함',
+        '인플루엔자는 생후 6개월부터 매년 접종 가능'
+      ],
+      play: [
+        '까꿍 놀이, 소리 주고받기',
+        '컵 쌓고 무너뜨리기',
+        '물·쌀·천 촉감 놀이 (입에 넣지 않게)',
+        '보드북 스스로 넘겨 보기',
+        '소파 끝에 장난감 두고 잡고 일어서기 유도'
+      ],
+      cloth: '기어다니며 배가 차가워지기 쉬워요. 상의는 길게, 무릎은 덧대는 옷이 편하고, 바닥 놀이용 양말을 챙기세요.'
+    },
+    {
+      min: 12, max: 23, label: '12~23개월',
+      develop: [
+        '첫 걸음(12~15개월), 18개월쯤 10~20단어',
+        '지시를 이해하고 손가락으로 가리켜 표현해요',
+        '숟가락질을 스스로 시도하는 시기',
+        '분리불안이 절정 — 짧고 분명하게 인사하고 돌아오기',
+        '낮잠이 2회에서 1회로 줄어들어요'
+      ],
+      vaccine: [
+        '12~15개월: Hib·폐렴구균 4차, MMR 1차, 수두 1차',
+        '15~18개월: DTaP 4차',
+        'A형간염 1차(12~35개월) — 6개월 뒤 2차',
+        '일본뇌염 1·2차(12~23개월) — 1차 1개월 뒤 2차',
+        '4차 건강검진 18~24개월 · 구강검진 18~29개월'
+      ],
+      play: [
+        '공 굴리기, 던지고 받기',
+        '블록 2~3개 쌓기',
+        '신체 부위 이름 짚어 주기',
+        '"강아지 어디 있지?" 그림책에서 찾기',
+        '물·모래 놀이, 크레파스로 끼적이기'
+      ],
+      cloth: '걷기 시작해 땀이 많아요. 등에 땀받이 수건을 넣고, 벗기 쉬운 겉옷을 골라 주세요.'
+    },
+    {
+      min: 24, max: 35, label: '24~35개월',
+      develop: [
+        '"내 거" "싫어" 고집이 세지는 자아 표현 시기 — 선택지를 2개로 좁혀 물어보기',
+        '두 단어를 붙여 말하기 시작, 어휘 50~300단어',
+        '계단 오르기·공 차기·뛰기로 몸이 빨라져요',
+        '배변 훈련은 24~30개월에 준비 시작, 아이가 관심을 보일 때',
+        '낮잠 1회, 하루 11~13시간 수면'
+      ],
+      vaccine: [
+        'A형간염 2차(1차 6개월 뒤) — 이 구간에 마무리되는 경우가 많아요',
+        '일본뇌염 3차(2차 11개월 뒤) 접종 여부 확인',
+        '인플루엔자는 매년 가을 접종',
+        '5차 건강검진 30~36개월 · 구강검진 30~41개월 (4차 구강은 29개월까지)',
+        '4~6세 DTaP 5차·폴리오 4차·MMR 2차 예정'
+      ],
+      play: [
+        '아이 말을 문장으로 늘려 주기 ("물" → "물 마시고 싶어?")',
+        '소꿉·역할놀이 (주방, 병원)',
+        '색·모양 분류하기',
+        '스티커 붙이기·종이 찢기 (가위는 3세 이후)',
+        '3~4조각 퍼즐, 책 읽고 다음 장 예상해 보기'
+      ],
+      cloth: '활동량이 가장 많은 때라 실내에서도 땀이 나요. 얇은 층을 여러 개 입히고 등에 수건을 넣어 주세요.'
+    },
+    {
+      min: 36, max: 71, label: '36개월~취학 전',
+      develop: [
+        '"왜?" 질문이 폭발하고 문장으로 대화해요',
+        '친구와 함께 노는 놀이가 시작돼요(3~4세)',
+        '스스로 옷 입기·양치·손 씻기를 시도해요',
+        '세발자전거·공놀이처럼 대근육 활동이 크게 늘어요'
+      ],
+      vaccine: [
+        '4~6세: DTaP 5차, 폴리오 4차, MMR 2차',
+        '6차 건강검진 42~48개월 · 7차 54~60개월 · 8차 66~71개월',
+        '구강검진 6차 42~53개월 · 7차 54~65개월',
+        '취학 전 예방접종 완료 확인서를 챙겨 두세요'
+      ],
+      play: [
+        '역할놀이 심화 (가게, 택배)',
+        '규칙이 있는 보드게임',
+        '숫자·글자는 흥미 위주로 짧게',
+        '산책하며 자연 관찰하고 이름 붙이기',
+        '종이접기·그리기로 소근육 키우기'
+      ],
+      cloth: '스스로 입고 싶어 하는 때예요. 큰 단추와 고무줄 바지로 골라 입게 해 주세요.'
+    }
+  ];
+
+  /* ════════════════════════════════════════════════
+     날씨·코디 순수 계산부 (DOM을 건드리지 않는 구간)
+     - 내장 지역 사전 / WMO 날씨 코드 / 미세먼지 등급 /
+       기온 단계 자동 선택 / 옷차림·준비물 조합
+     - 이 구간만 떼어 다른 JS 엔진(QuickJS)에서 그대로
+       실행해 검증할 수 있도록 DOM 참조를 두지 않습니다.
+     ════════════════════════════════════════════════ */
+  /* @pure-start */
+  var DEFAULT_AREA_ID = 'seoul-dongdaemun';
+
+  // 내장 지역 사전: 검색이 안 되는 오프라인에서도 주요 동네는 바로 매칭
+  var AREAS = [
+    { id: 'seoul-jongno', group: '서울', name: '서울 종로구', lat: 37.5894, lon: 126.9816, keys: '종로,광화문,종로구,종로1가' },
+    { id: 'seoul-jung', group: '서울', name: '서울 중구', lat: 37.5636, lon: 126.9975, keys: '중구,명동,을지로,남대문' },
+    { id: 'seoul-yongsan', group: '서울', name: '서울 용산구', lat: 37.5324, lon: 126.9904, keys: '용산,이태원,한남,용산구' },
+    { id: 'seoul-seongdong', group: '서울', name: '서울 성동구', lat: 37.5634, lon: 127.0371, keys: '성동,성수,왕십리,서울숲,옥수' },
+    { id: 'seoul-gwangjin', group: '서울', name: '서울 광진구', lat: 37.5385, lon: 127.0823, keys: '광진,건대,자양,구의,어린이대공원' },
+    { id: 'seoul-dongdaemun', group: '서울', name: '서울 동대문구(신설동)', lat: 37.5759, lon: 127.0251, keys: '신설동,동대문,동대문구,장안,답십리,제기동,청량리' },
+    { id: 'seoul-jungnang', group: '서울', name: '서울 중랑구', lat: 37.6063, lon: 127.0927, keys: '중랑,면목,상봉,중화,묵동' },
+    { id: 'seoul-seongbuk', group: '서울', name: '서울 성북구', lat: 37.5894, lon: 127.0167, keys: '성북,길음,정릉,돈암,석관' },
+    { id: 'seoul-gangbuk', group: '서울', name: '서울 강북구', lat: 37.6396, lon: 127.0257, keys: '강북,수유,미아,번동' },
+    { id: 'seoul-dobong', group: '서울', name: '서울 도봉구', lat: 37.6688, lon: 127.0471, keys: '도봉,창동,쌍문,방학' },
+    { id: 'seoul-nowon', group: '서울', name: '서울 노원구', lat: 37.6542, lon: 127.0568, keys: '노원,상계,중계,공릉,월계' },
+    { id: 'seoul-eunpyeong', group: '서울', name: '서울 은평구', lat: 37.6027, lon: 126.9291, keys: '은평,불광,응암,연신내,진관' },
+    { id: 'seoul-seodaemun', group: '서울', name: '서울 서대문구', lat: 37.5791, lon: 126.9368, keys: '서대문,신촌,홍제,연희,가좌' },
+    { id: 'seoul-mapo', group: '서울', name: '서울 마포구', lat: 37.5663, lon: 126.9019, keys: '마포,홍대,합정,공덕,상암,연남,망원' },
+    { id: 'seoul-yangcheon', group: '서울', name: '서울 양천구', lat: 37.5169, lon: 126.8664, keys: '양천,목동,신월,신정' },
+    { id: 'seoul-gangseo', group: '서울', name: '서울 강서구', lat: 37.5509, lon: 126.8495, keys: '강서,화곡,마곡,등촌,발산' },
+    { id: 'seoul-guro', group: '서울', name: '서울 구로구', lat: 37.4954, lon: 126.8874, keys: '구로,신도림,구로디지털,개봉,고척' },
+    { id: 'seoul-geumcheon', group: '서울', name: '서울 금천구', lat: 37.4569, lon: 126.8958, keys: '금천,가산,독산,시흥대로' },
+    { id: 'seoul-yeongdeungpo', group: '서울', name: '서울 영등포구', lat: 37.5264, lon: 126.8963, keys: '영등포,여의도,당산,신길,대림' },
+    { id: 'seoul-dongjak', group: '서울', name: '서울 동작구', lat: 37.5124, lon: 126.9393, keys: '동작,사당,노량진,상도,흑석' },
+    { id: 'seoul-gwanak', group: '서울', name: '서울 관악구', lat: 37.4784, lon: 126.9516, keys: '관악,신림,봉천,서울대' },
+    { id: 'seoul-seocho', group: '서울', name: '서울 서초구', lat: 37.4837, lon: 127.0324, keys: '서초,반포,양재,교대,잠원' },
+    { id: 'seoul-gangnam', group: '서울', name: '서울 강남구', lat: 37.5172, lon: 127.0473, keys: '강남,강남구,역삼,삼성,논현,청담,대치,압구정' },
+    { id: 'seoul-songpa', group: '서울', name: '서울 송파구', lat: 37.5145, lon: 127.1059, keys: '송파,잠실,문정,가락,석촌,위례' },
+    { id: 'seoul-gangdong', group: '서울', name: '서울 강동구', lat: 37.5301, lon: 127.1238, keys: '강동,천호,둔촌,암사,명일' },
+
+    { id: 'gyeonggi-suwon', group: '경기·인천', name: '경기 수원시', lat: 37.2636, lon: 127.0286, keys: '수원,영통,인계,권선,팔달' },
+    { id: 'gyeonggi-seongnam', group: '경기·인천', name: '경기 성남시', lat: 37.4201, lon: 127.1265, keys: '성남,수정구,중원구' },
+    { id: 'gyeonggi-bundang', group: '경기·인천', name: '경기 성남시 분당구', lat: 37.3825, lon: 127.1189, keys: '분당,분당구,정자,서현,수내,판교' },
+    { id: 'gyeonggi-goyang', group: '경기·인천', name: '경기 고양시', lat: 37.6584, lon: 126.8320, keys: '고양,일산,일산서구,일산동구,탄현,주엽' },
+    { id: 'gyeonggi-yongin', group: '경기·인천', name: '경기 용인시', lat: 37.2411, lon: 127.1776, keys: '용인,수지,기흥,처인' },
+    { id: 'gyeonggi-bucheon', group: '경기·인천', name: '경기 부천시', lat: 37.5034, lon: 126.7660, keys: '부천,중동,상동,역곡' },
+    { id: 'gyeonggi-ansan', group: '경기·인천', name: '경기 안산시', lat: 37.3219, lon: 126.8309, keys: '안산,단원,상록,고잔' },
+    { id: 'gyeonggi-anyang', group: '경기·인천', name: '경기 안양시', lat: 37.3943, lon: 126.9568, keys: '안양,평촌,범계,만안' },
+    { id: 'gyeonggi-namyangju', group: '경기·인천', name: '경기 남양주시', lat: 37.6360, lon: 127.2165, keys: '남양주,다산,별내,퇴계원,진접' },
+    { id: 'gyeonggi-hwaseong', group: '경기·인천', name: '경기 화성시', lat: 37.1995, lon: 126.8312, keys: '화성,봉담,향남' },
+    { id: 'gyeonggi-dongtan', group: '경기·인천', name: '경기 화성시 동탄', lat: 37.2005, lon: 127.0955, keys: '동탄,동탄2,동탄역' },
+    { id: 'gyeonggi-pyeongtaek', group: '경기·인천', name: '경기 평택시', lat: 36.9921, lon: 127.1129, keys: '평택,송탄,안중' },
+    { id: 'gyeonggi-uijeongbu', group: '경기·인천', name: '경기 의정부시', lat: 37.7381, lon: 127.0338, keys: '의정부,호원,민락' },
+    { id: 'gyeonggi-siheung', group: '경기·인천', name: '경기 시흥시', lat: 37.3801, lon: 126.8029, keys: '시흥,배곧,정왕,은행' },
+    { id: 'gyeonggi-paju', group: '경기·인천', name: '경기 파주시', lat: 37.7599, lon: 126.7802, keys: '파주,운정,금촌,교하' },
+    { id: 'gyeonggi-gimpo', group: '경기·인천', name: '경기 김포시', lat: 37.6153, lon: 126.7157, keys: '김포,구래,장기,풍무' },
+    { id: 'gyeonggi-gwangju', group: '경기·인천', name: '경기 광주시', lat: 37.4292, lon: 127.2550, keys: '경기광주,광주시,오포,초월' },
+    { id: 'gyeonggi-hanam', group: '경기·인천', name: '경기 하남시', lat: 37.5393, lon: 127.2148, keys: '하남,미사,덕풍,위례' },
+    { id: 'gyeonggi-guri', group: '경기·인천', name: '경기 구리시', lat: 37.5943, lon: 127.1296, keys: '구리,갈매,인창' },
+    { id: 'gyeonggi-osan', group: '경기·인천', name: '경기 오산시', lat: 37.1499, lon: 127.0697, keys: '오산,세교' },
+    { id: 'gyeonggi-icheon', group: '경기·인천', name: '경기 이천시', lat: 37.2720, lon: 127.4350, keys: '이천,부발,장호원' },
+    { id: 'gyeonggi-anseong', group: '경기·인천', name: '경기 안성시', lat: 37.0080, lon: 127.2797, keys: '안성,공도' },
+    { id: 'gyeonggi-pocheon', group: '경기·인천', name: '경기 포천시', lat: 37.8949, lon: 127.2003, keys: '포천,소흘' },
+    { id: 'gyeonggi-yangju', group: '경기·인천', name: '경기 양주시', lat: 37.7853, lon: 127.0458, keys: '양주,옥정,회천' },
+    { id: 'gyeonggi-gwacheon', group: '경기·인천', name: '경기 과천시', lat: 37.4292, lon: 126.9876, keys: '과천,별양' },
+    { id: 'gyeonggi-yeoji', group: '경기·인천', name: '경기 여주시', lat: 37.2982, lon: 127.6371, keys: '여주,가남' },
+    { id: 'gyeonggi-yangpyeong', group: '경기·인천', name: '경기 양평군', lat: 37.4917, lon: 127.4874, keys: '양평,용문' },
+    { id: 'gyeonggi-gapyeong', group: '경기·인천', name: '경기 가평군', lat: 37.8315, lon: 127.5096, keys: '가평,청평' },
+    { id: 'incheon-namdong', group: '경기·인천', name: '인천 남동구', lat: 37.4475, lon: 126.7315, keys: '인천,남동구,구월,논현,만수' },
+    { id: 'incheon-yeonsu', group: '경기·인천', name: '인천 연수구(송도)', lat: 37.4100, lon: 126.6782, keys: '송도,연수구,인천송도' },
+    { id: 'incheon-bupyeong', group: '경기·인천', name: '인천 부평구', lat: 37.5070, lon: 126.7219, keys: '부평,부평구,삼산' },
+    { id: 'incheon-seo', group: '경기·인천', name: '인천 서구', lat: 37.5454, lon: 126.6760, keys: '인천서구,검단,청라' },
+    { id: 'incheon-gyeyang', group: '경기·인천', name: '인천 계양구', lat: 37.5370, lon: 126.7370, keys: '계양,작전,계산' },
+    { id: 'incheon-michuhol', group: '경기·인천', name: '인천 미추홀구', lat: 37.4637, lon: 126.6504, keys: '미추홀,주안,용현' },
+    { id: 'incheon-jung', group: '경기·인천', name: '인천 중구(영종)', lat: 37.4736, lon: 126.6216, keys: '영종,영종도,인천공항,운서' },
+    { id: 'incheon-ganghwa', group: '경기·인천', name: '인천 강화군', lat: 37.7470, lon: 126.4870, keys: '강화,강화도' },
+
+    { id: 'busan-jin', group: '부산·대구·대전·광주·울산', name: '부산 부산진구', lat: 35.1796, lon: 129.0756, keys: '부산,서면,부산진구,전포' },
+    { id: 'busan-haeundae', group: '부산·대구·대전·광주·울산', name: '부산 해운대구', lat: 35.1631, lon: 129.1636, keys: '해운대,부산해운대,센텀' },
+    { id: 'busan-suyeong', group: '부산·대구·대전·광주·울산', name: '부산 수영구', lat: 35.1455, lon: 129.1133, keys: '광안리,수영,망미' },
+    { id: 'busan-geumjeong', group: '부산·대구·대전·광주·울산', name: '부산 금정구', lat: 35.2430, lon: 129.0892, keys: '부산대,금정,장전' },
+    { id: 'daegu-jung', group: '부산·대구·대전·광주·울산', name: '대구 중구', lat: 35.8714, lon: 128.6014, keys: '대구,대구중구,동성로' },
+    { id: 'daegu-suseong', group: '부산·대구·대전·광주·울산', name: '대구 수성구', lat: 35.8580, lon: 128.6300, keys: '수성구,범어,만촌' },
+    { id: 'daejeon-seo', group: '부산·대구·대전·광주·울산', name: '대전 서구', lat: 36.3504, lon: 127.3845, keys: '대전,둔산,대전서구' },
+    { id: 'daejeon-yuseong', group: '부산·대구·대전·광주·울산', name: '대전 유성구', lat: 36.3623, lon: 127.3564, keys: '유성,봉명,도룡' },
+    { id: 'gwangju-seo', group: '부산·대구·대전·광주·울산', name: '광주 서구', lat: 35.1595, lon: 126.8526, keys: '광주,상무지구,광주서구' },
+    { id: 'gwangju-buk', group: '부산·대구·대전·광주·울산', name: '광주 북구', lat: 35.1740, lon: 126.9110, keys: '광주북구,첨단' },
+    { id: 'ulsan-nam', group: '부산·대구·대전·광주·울산', name: '울산 남구', lat: 35.5384, lon: 129.3114, keys: '울산,삼산,옥동' },
+    { id: 'sejong', group: '부산·대구·대전·광주·울산', name: '세종시', lat: 36.4800, lon: 127.2890, keys: '세종,세종시,조치원,나성' },
+
+    { id: 'gangwon-chuncheon', group: '강원', name: '강원 춘천시', lat: 37.8813, lon: 127.7300, keys: '춘천,퇴계동,석사' },
+    { id: 'gangwon-wonju', group: '강원', name: '강원 원주시', lat: 37.3422, lon: 127.9202, keys: '원주,단구,무실' },
+    { id: 'gangwon-gangneung', group: '강원', name: '강원 강릉시', lat: 37.7519, lon: 128.8761, keys: '강릉,경포' },
+    { id: 'gangwon-sokcho', group: '강원', name: '강원 속초시', lat: 38.2070, lon: 128.5918, keys: '속초,청호' },
+    { id: 'gangwon-donghae', group: '강원', name: '강원 동해시', lat: 37.5245, lon: 129.1143, keys: '동해,묵호' },
+
+    { id: 'chungbuk-cheongju', group: '충청', name: '충북 청주시', lat: 36.6424, lon: 127.4890, keys: '청주,상당,흥덕,서원' },
+    { id: 'chungbuk-chungju', group: '충청', name: '충북 충주시', lat: 36.9910, lon: 127.9259, keys: '충주,연수동' },
+    { id: 'chungbuk-jecheon', group: '충청', name: '충북 제천시', lat: 37.1326, lon: 128.1916, keys: '제천,의림' },
+    { id: 'chungnam-cheonan', group: '충청', name: '충남 천안시', lat: 36.8151, lon: 127.1139, keys: '천안,불당,신부,백석' },
+    { id: 'chungnam-asan', group: '충청', name: '충남 아산시', lat: 36.7898, lon: 127.0019, keys: '아산,배방,탕정' },
+    { id: 'chungnam-seosan', group: '충청', name: '충남 서산시', lat: 36.7849, lon: 126.4503, keys: '서산,동문' },
+    { id: 'chungnam-gongju', group: '충청', name: '충남 공주시', lat: 36.4465, lon: 127.1189, keys: '공주,신관' },
+
+    { id: 'jeonbuk-jeonju', group: '전라', name: '전북 전주시', lat: 35.8242, lon: 127.1480, keys: '전주,완산,덕진,효자' },
+    { id: 'jeonbuk-iksan', group: '전라', name: '전북 익산시', lat: 35.9483, lon: 126.9577, keys: '익산,모현' },
+    { id: 'jeonbuk-gunsan', group: '전라', name: '전북 군산시', lat: 35.9677, lon: 126.7369, keys: '군산,수송' },
+    { id: 'jeonnam-mokpo', group: '전라', name: '전남 목포시', lat: 34.8118, lon: 126.3922, keys: '목포,하당' },
+    { id: 'jeonnam-yeosu', group: '전라', name: '전남 여수시', lat: 34.7604, lon: 127.6622, keys: '여수,여서,학동' },
+    { id: 'jeonnam-suncheon', group: '전라', name: '전남 순천시', lat: 34.9506, lon: 127.4872, keys: '순천,연향,조례' },
+
+    { id: 'gyeongbuk-pohang', group: '경상', name: '경북 포항시', lat: 36.0190, lon: 129.3435, keys: '포항,남구,북구,죽도' },
+    { id: 'gyeongbuk-gyeongju', group: '경상', name: '경북 경주시', lat: 35.8562, lon: 129.2247, keys: '경주,황성' },
+    { id: 'gyeongbuk-gumi', group: '경상', name: '경북 구미시', lat: 36.1195, lon: 128.3446, keys: '구미,옥계,송정' },
+    { id: 'gyeongbuk-andong', group: '경상', name: '경북 안동시', lat: 36.5684, lon: 128.7294, keys: '안동,옥동' },
+    { id: 'gyeongnam-changwon', group: '경상', name: '경남 창원시', lat: 35.2280, lon: 128.6811, keys: '창원,마산,성산,상남' },
+    { id: 'gyeongnam-jinju', group: '경상', name: '경남 진주시', lat: 35.1800, lon: 128.1076, keys: '진주,평거,가좌' },
+    { id: 'gyeongnam-gimhae', group: '경상', name: '경남 김해시', lat: 35.2342, lon: 128.8894, keys: '김해,내외,장유' },
+    { id: 'gyeongnam-yangsan', group: '경상', name: '경남 양산시', lat: 35.3350, lon: 129.0370, keys: '양산,물금,범어' },
+
+    { id: 'jeju-jeju', group: '제주', name: '제주 제주시', lat: 33.4996, lon: 126.5312, keys: '제주,제주시,노형,연동,이도' },
+    { id: 'jeju-seogwipo', group: '제주', name: '제주 서귀포시', lat: 33.2541, lon: 126.5601, keys: '서귀포,중문,대정' }
+  ];
+
+  var WMO = {
+    0: '맑음', 1: '대체로 맑음', 2: '구름 조금', 3: '흐림', 45: '안개', 48: '안개',
+    51: '약한 이슬비', 53: '이슬비', 55: '짙은 이슬비', 56: '어는 이슬비', 57: '어는 이슬비',
+    61: '약한 비', 63: '비', 65: '강한 비', 66: '어는 비', 67: '어는 비',
+    71: '약한 눈', 73: '눈', 75: '폭설', 77: '눈알갱이',
+    80: '약한 소나기', 81: '소나기', 82: '강한 소나기', 85: '소나기 눈', 86: '소나기 눈',
+    95: '뇌우', 96: '뇌우·우박', 99: '뇌우·우박'
+  };
+  var WMO_ICON = {
+    0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️', 45: '🌫️', 48: '🌫️',
+    51: '🌦️', 53: '🌦️', 55: '🌧️', 56: '🌧️', 57: '🌧️',
+    61: '🌦️', 63: '🌧️', 65: '🌧️', 66: '🌧️', 67: '🌧️',
+    71: '🌨️', 73: '🌨️', 75: '❄️', 77: '🌨️', 80: '🌦️', 81: '🌧️', 82: '⛈️',
+    85: '🌨️', 86: '❄️', 95: '⛈️', 96: '⛈️', 99: '⛈️'
+  };
+
+  function wmoInfo(code) {
+    var c = Number(code);
+    if (WMO[c]) {
+      return {
+        text: WMO[c], icon: WMO_ICON[c] || '🌤️',
+        rain: (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95,
+        snow: (c >= 71 && c <= 77) || c === 85 || c === 86
+      };
+    }
+    return { text: '날씨 정보', icon: '🌤️', rain: false, snow: false };
+  }
+
+  // 미세먼지 등급: 환경부 기준(PM10 30/80/150, PM2.5 15/35/75)
+  function pmGrade(v, kind) {
+    if (v === null || v === undefined || v === '' || isNaN(v)) return null;
+    var x = Number(v);
+    if (kind === 'pm10') {
+      if (x <= 30) return '좋음';
+      if (x <= 80) return '보통';
+      if (x <= 150) return '나쁨';
+      return '매우나쁨';
+    }
+    if (x <= 15) return '좋음';
+    if (x <= 35) return '보통';
+    if (x <= 75) return '나쁨';
+    return '매우나쁨';
+  }
+
+  var PM_ORDER = { '좋음': 0, '보통': 1, '나쁨': 2, '매우나쁨': 3 };
+  function worstGrade(a, b) {
+    if (!a) return b || null;
+    if (!b) return a;
+    return PM_ORDER[a] >= PM_ORDER[b] ? a : b;
+  }
+
+  // 기존 기온 칩 5단계(28/20/10/5℃)와 같은 기준으로 자동 선택
+  function pickTempBand(t) {
+    var x = Number(t);
+    if (!isFinite(x)) return 'mild';
+    if (x >= 28) return 'hot';
+    if (x >= 20) return 'warm';
+    if (x >= 10) return 'mild';
+    if (x >= 5) return 'chilly';
+    return 'cold';
+  }
+
+  var WXCLOTH = {
+    hot: { short: '민소매·반팔', outfit: '민소매·반팔 + 얇은 반바지, 통풍 잘 되는 소재', outer: '겉옷은 얇은 셔츠 한 장이면 충분', prep: '모자·선크림·물병', care: '한낮 11~16시 야외 활동은 그늘 위주로 짧게' },
+    warm: { short: '반팔 + 얇은 겉옷', outfit: '반팔이나 얇은 긴팔 티 + 면바지', outer: '아침저녁용 얇은 가디건 한 장', prep: '모자·땀받이 수건·물병', care: '낮과 밤 기온 차가 커요. 실내에서는 반팔로' },
+    mild: { short: '긴팔 + 겉옷 한 장', outfit: '긴팔 티 + 맨투맨(얇은 니트), 면바지', outer: '재킷·바람막이·가디건', prep: '수건·여벌옷', care: '실내 22~24℃면 겉옷은 바로 벗기기' },
+    chilly: { short: '내복 + 코트', outfit: '얇은 내복 + 니트·후드, 기모 바지', outer: '코트나 경량 패딩', prep: '목도리·얇은 장갑·여벌 양말', care: '실내에 들어오면 겉옷부터 벗기기' },
+    cold: { short: '내복 + 다운점퍼', outfit: '기모 내복 + 두꺼운 니트 + 다운점퍼', outer: '다운·패딩 + 목도리·모자', prep: '두꺼운 양말·장갑·핫팩', care: '볼·손이 차가우면 한 겹 더 입히기' }
+  };
+
+  function ageAddon(m) {
+    if (m < 6) return '어른보다 한 겹 더, 손발보다 목·등 온도로 판단';
+    if (m < 12) return '배까지 덮는 상의 + 무릎 여유 있는 바지';
+    if (m < 24) return '땀 많은 시기라 등에 땀받이 수건';
+    if (m < 36) return '스스로 벗기 쉬운 겉옷';
+    return '큰 단추·고무줄 바지로 스스로 입게';
+  }
+
+  function fmtDeg(v) {
+    var x = Number(v);
+    if (!isFinite(x)) return '—';
+    x = Math.round(x * 10) / 10;
+    return (x % 1 === 0) ? String(x) : x.toFixed(1);
+  }
+
+  // 개월수 + 기온 + 비/미세먼지를 함께 반영한 오늘의 코디
+  function outfitPlan(months, wx) {
+    wx = wx || {};
+    var m = (months === null || months === undefined || isNaN(months)) ? 29 : Number(months);
+    var tmax = Number(wx.tmax), tmin = Number(wx.tmin);
+    var gap = (isFinite(tmax) && isFinite(tmin)) ? Math.round((tmax - tmin) * 10) / 10 : 0;
+    var tempId = pickTempBand(tmax);
+    var c = WXCLOTH[tempId];
+    var info = wmoInfo(wx.code);
+    var pop = (wx.pop === null || wx.pop === undefined || wx.pop === '' || isNaN(wx.pop)) ? null : Number(wx.pop);
+    var pm25 = (wx.pm25 === null || wx.pm25 === undefined || wx.pm25 === '' || isNaN(wx.pm25)) ? null : Number(wx.pm25);
+    var pm10 = (wx.pm10 === null || wx.pm10 === undefined || wx.pm10 === '' || isNaN(wx.pm10)) ? null : Number(wx.pm10);
+    var pm25Grade = pmGrade(pm25, 'pm2_5');
+    var pm10Grade = pmGrade(pm10, 'pm10');
+    var dust = worstGrade(pm25Grade, pm10Grade);
+    var wet = info.rain || (pop !== null && pop >= 60);
+    var rows = [];
+
+    // 1) 옷차림 (개월수 보정 포함)
+    var addon = ageAddon(m);
+    rows.push({ icon: '👕', k: '옷', v: c.outfit + (addon ? ' · ' + addon : '') });
+
+    // 2) 겉옷·겹쳐 입기 (일교차 반영)
+    var outer = c.outer;
+    if (gap >= 10) outer += ' — 일교차 ' + fmtDeg(gap) + '℃, 얇은 층 여러 개로 겹쳐 입고 겉옷은 벗기 쉽게';
+    else if (gap >= 7) outer += ' — 일교차 ' + fmtDeg(gap) + '℃, 아침·저녁엔 한 겹 더';
+    else if (tmax >= 28 && gap <= 5) outer = '겉옷 없이 얇게, 실내 냉방용 얇은 긴팔만';
+    rows.push({ icon: '🧥', k: '겉옷', v: outer });
+
+    // 3) 준비물 (비·눈·미세먼지·등원)
+    var prep = [c.prep];
+    if (wet) prep.push(info.snow ? '미끄럼 방지 신발·장갑' : '레인커버·장화·여벌 양말');
+    if (dust === '나쁨' || dust === '매우나쁨') {
+      prep.push(m < 24 ? '실내 위주·방진 커버' : 'KF-AD 마스크·방진 커버');
+    }
+    if (m >= 24 && m <= 71) prep.push('등원용 기저귀·물병');
+    rows.push({ icon: '🎒', k: '준비물', v: prep.join(' · ') });
+
+    // 4) 주의 한 줄
+    var care = [];
+    if (dust === '매우나쁨') care.push('미세먼지 매우나쁨 — 필요한 외출만, 귀가 후 손발·얼굴 씻기기');
+    else if (dust === '나쁨') care.push('미세먼지 나쁨 — 실내 위주, 귀가 후 씻기기');
+    if (pop !== null && pop >= 70) care.push('강수 ' + Math.round(pop) + '% — 유모차 커버 챙기기');
+    if (tmax >= 30) care.push('한낮 더위 — 물 자주, 모자 필수');
+    if (tmin <= -3) care.push('아침 영하 — 나가기 전 옷·모자 한 번 더 확인');
+    if (!care.length) care.push(c.care);
+    rows.push({ icon: '⚠️', k: '주의', v: care.join(' / ') });
+
+    return {
+      tempId: tempId,
+      headline: '낮 ' + fmtDeg(tmax) + '℃ 기준 · ' + c.short,
+      summary: fmtDeg(tmin) + '° ~ ' + fmtDeg(tmax) + '° · ' + info.text + (dust ? ' · 미세먼지 ' + dust : ''),
+      rows: rows, dust: dust, dustGrade: dust, wet: wet, gap: gap,
+      info: info, pop: pop, pm25: pm25, pm10: pm10,
+      pm25Grade: pm25Grade, pm10Grade: pm10Grade
+    };
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    var R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function nearestArea(lat, lon, list) {
+    var best = null, bestD = Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var d = haversineKm(lat, lon, list[i].lat, list[i].lon);
+      if (d < bestD) { bestD = d; best = list[i]; }
+    }
+    return best;
+  }
+
+  // 내장 사전 검색: 이름·키워드(동 이름)로 찾기
+  function searchAreas(q, list) {
+    var s = String(q || '').toLowerCase().replace(/\s+/g, '');
+    if (!s) return [];
+    var scored = [];
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      var name = String(a.name).toLowerCase().replace(/\s+/g, '');
+      var keys = String(a.keys || '').toLowerCase().replace(/\s+/g, '').split(',');
+      var score = 0;
+      if (name === s) score = 5;
+      else if (name.indexOf(s) === 0) score = 4;
+      else if (name.indexOf(s) > -1) score = 3;
+      for (var j = 0; j < keys.length; j++) {
+        var k = keys[j];
+        if (!k) continue;
+        if (k === s) score = Math.max(score, 5);
+        else if (k.indexOf(s) === 0) score = Math.max(score, 4);
+        else if (k.indexOf(s) > -1) score = Math.max(score, 2);
+      }
+      if (score) scored.push({ a: a, score: score });
+    }
+    scored.sort(function (x, y) { return y.score - x.score; });
+    var out = [];
+    for (var n = 0; n < scored.length && n < 6; n++) out.push(scored[n].a);
+    return out;
+  }
+
+  var ADMIN1_SHORT = {
+    '서울특별시': '서울', '부산광역시': '부산', '대구광역시': '대구', '인천광역시': '인천',
+    '광주광역시': '광주', '대전광역시': '대전', '울산광역시': '울산', '세종특별자치시': '세종',
+    '경기도': '경기', '강원특별자치도': '강원', '강원도': '강원', '충청북도': '충북',
+    '충청남도': '충남', '전북특별자치도': '전북', '전라북도': '전북', '전라남도': '전남',
+    '경상북도': '경북', '경상남도': '경남', '제주특별자치도': '제주'
+  };
+
+  function shortAdmin1(v) {
+    if (!v) return '';
+    return ADMIN1_SHORT[v] || String(v).replace(/(특별시|광역시|특별자치시|특별자치도|도)$/, '');
+  }
+
+  // geocoding 결과를 한국어 지역명으로 조립
+  function geoLabel(r) {
+    if (!r) return '';
+    var parts = [];
+    var a1 = shortAdmin1(r.admin1);
+    if (a1) parts.push(a1);
+    if (r.admin2 && r.admin2 !== r.admin1) parts.push(r.admin2);
+    if (r.admin3 && r.admin3 !== r.admin2) parts.push(r.admin3);
+    var base = parts.join(' ');
+    var nm = String(r.name || '');
+    if (!base) return nm;
+    if (nm && base.indexOf(nm) === -1 && base.toLowerCase().indexOf(nm.toLowerCase()) === -1) return base + ' · ' + nm;
+    return base;
+  }
+  /* @pure-end */
+
+  var birthEl = document.getElementById('birth');
+  var badgeEl = document.getElementById('age-badge');
+  var bandEl = document.getElementById('age-band');
+  var warnEl = document.getElementById('guide-warn');
+  var cardsEl = document.getElementById('guide-cards');
+  var toggleEl = document.getElementById('guide-toggle');
+  var bodyEl = document.getElementById('guide-body');
+  var locSelect = document.getElementById('loc-select');
+  var geoBtn = document.getElementById('geo-btn');
+  var locInput = document.getElementById('loc-search');
+  var locGo = document.getElementById('loc-go');
+  var locResults = document.getElementById('loc-results');
+  var locMsg = document.getElementById('loc-msg');
+
+  var AREA_KEY = 'damiArea.v1';
+  var WX_KEY = 'damiWeather.v1';
+  var WX_MAX_AGE = 6 * 60 * 60 * 1000; // 저장값은 6시간까지 참고(그 뒤엔 수동 모드)
+
+  var state = {
+    temp: null,
+    tempAuto: true,
+    area: null,
+    wx: null,
+    wxAt: 0,
+    wxErr: '',
+    wxLoading: false,
+    cached: false,
+    wxToken: 0,
+    searchToken: 0,
+    results: []
+  };
+
+  function seasonTemp() {
+    var m = new Date().getMonth() + 1;
+    if (m >= 6 && m <= 8) return 'hot';
+    if (m === 5 || m === 9) return 'warm';
+    if (m === 4 || m === 10 || m === 11) return 'mild';
+    if (m === 3 || m === 12) return 'chilly';
+    return 'cold';
+  }
+
+  function parseBirth(v) {
+    if (!v) return null;
+    var p = String(v).split('-');
+    if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), mo = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !mo || !d) return null;
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function ageOf(b) {
+    var now = new Date();
+    var m = (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.getMonth());
+    if (now.getDate() < b.getDate()) m -= 1;
+    if (m < 0) return null;
+    return { months: m, days: Math.floor((now - b) / 86400000) };
+  }
+
+  function ageText(a) {
+    if (a.months === 0) return '만 0세 (생후 ' + a.days + '일)';
+    return '만 ' + Math.floor(a.months / 12) + '세 (생후 ' + a.months + '개월)';
+  }
+
+  // 배지: 만 나이와 생후 개월수를 한눈에
+  function ageBadgeHTML(a) {
+    var yr = Math.floor(a.months / 12);
+    var sub = a.months === 0 ? ('생후 ' + a.days + '일') : ('생후 ' + a.months + '개월');
+    return '<span class="age-yr">만 ' + yr + '세</span><span class="age-sub">(' + sub + ')</span>';
+  }
+
+  function bandFor(months) {
+    for (var i = 0; i < BANDS.length; i++) {
+      if (months >= BANDS[i].min && months <= BANDS[i].max) return BANDS[i];
+    }
+    return months < 0 ? BANDS[0] : BANDS[BANDS.length - 1];
+  }
+
+  function checkupNow(m) {
+    if (m <= 1) return '1차 건강검진(생후 14~35일) 대상 시기예요.';
+    if (m <= 3) return '1차 건강검진(생후 14~35일)을 받았는지 확인하고, 2차(4~6개월)를 예약해 두세요.';
+    if (m <= 6) return '2차 건강검진(4~6개월) 시기예요.';
+    if (m <= 8) return '2차 검진은 마감, 3차(9~12개월)를 준비할 때예요.';
+    if (m <= 12) return '3차 건강검진(9~12개월) 시기예요. 발달선별검사도 함께 봐요.';
+    if (m <= 17) return '4차 건강검진(18~24개월)을 예약해 두세요.';
+    if (m <= 24) return '4차 건강검진(18~24개월)과 구강검진(18~29개월)을 함께 받기 좋은 때예요.';
+    if (m <= 29) return '구강검진 4차(18~29개월) 마지막 시기예요. 5차 건강검진(30~36개월)도 곧 시작돼요.';
+    if (m <= 36) return '5차 건강검진(30~36개월)과 구강검진(30~41개월) 시기예요.';
+    if (m <= 41) return '구강검진 5차(30~41개월) 마감 전인지 확인하세요.';
+    if (m <= 48) return '6차 건강검진(42~48개월)과 구강검진(42~53개월) 시기예요.';
+    if (m <= 53) return '구강검진 6차(42~53개월) 마감 전인지 확인하세요.';
+    if (m <= 60) return '7차 건강검진(54~60개월)과 구강검진(54~65개월) 시기예요.';
+    if (m <= 65) return '구강검진 7차(54~65개월) 마감 전인지 확인하세요.';
+    if (m <= 71) return '8차 건강검진(66~71개월) 시기예요. 예방접종 확인도 함께 해요.';
+    return '영유아 건강검진은 생후 71개월까지예요. 이후는 학교 건강검진 일정을 확인하세요.';
+  }
+
+  function gcard(cls, emoji, title, inner) {
+    return '<div class="gcard ' + cls + '">' +
+      '<div class="gcard-head"><span class="em">' + emoji + '</span><span>' + title + '</span></div>' +
+      inner + '</div>';
+  }
+
+  function ul(items) {
+    return '<ul class="glist">' + items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+  }
+
+  /* ════════════════════════════════════════════════
+     동네 선택·검색 / 실시간 날씨·미세먼지 연동
+     - 모든 요청은 타임아웃·실패 시 '오프라인/수동 모드'로
+       떨어지고 앱은 계속 동작합니다.
+     ════════════════════════════════════════════════ */
+  function escH(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function msg(t) {
+    locMsg.textContent = t || '';
+    locMsg.hidden = !t;
+  }
+
+  function num(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var x = Number(v);
+    return isNaN(x) ? null : x;
+  }
+
+  function hhmm(ms) {
+    var d = new Date(ms || Date.now());
+    var h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+  }
+
+  function agoText(ms) {
+    var diff = Date.now() - (ms || 0);
+    if (diff < 60000) return '방금';
+    if (diff < 3600000) return Math.floor(diff / 60000) + '분 전';
+    if (diff < 86400000) return Math.floor(diff / 3600000) + '시간 전';
+    return Math.floor(diff / 86400000) + '일 전';
+  }
+
+  /* ── 저장소 ── */
+  function readArea() {
+    try {
+      var raw = window.localStorage.getItem(AREA_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (o && o.name && isFinite(o.lat) && isFinite(o.lon)) return o;
+    } catch (e) {}
+    var d = null;
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === DEFAULT_AREA_ID) { d = AREAS[i]; break; }
+    d = d || AREAS[0];
+    return { id: d.id, name: d.name, lat: d.lat, lon: d.lon, geo: false };
+  }
+
+  function saveArea(a) {
+    try { window.localStorage.setItem(AREA_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+
+  function readWx() {
+    try {
+      var raw = window.localStorage.getItem(WX_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (!o || !o.wx || !o.at) return null;
+      if (Date.now() - o.at > WX_MAX_AGE) return null;
+      if (!state.area || Math.abs(o.lat - state.area.lat) > 0.25 || Math.abs(o.lon - state.area.lon) > 0.25) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+
+  function saveWx(wx) {
+    try {
+      window.localStorage.setItem(WX_KEY, JSON.stringify({ at: Date.now(), lat: state.area.lat, lon: state.area.lon, wx: wx }));
+    } catch (e) {}
+  }
+
+  /* ── 동네 선택 UI ── */
+  function fillSelect() {
+    var inList = false;
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === state.area.id) { inList = true; break; }
+    var html = '';
+    if (!inList) html += '<option value="__cur">' + escH(state.area.name) + '</option>';
+    var groups = [], seen = {};
+    for (var j = 0; j < AREAS.length; j++) {
+      if (!seen[AREAS[j].group]) { seen[AREAS[j].group] = 1; groups.push(AREAS[j].group); }
+    }
+    for (var g = 0; g < groups.length; g++) {
+      html += '<optgroup label="' + escH(groups[g]) + '">';
+      for (var k = 0; k < AREAS.length; k++) {
+        if (AREAS[k].group !== groups[g]) continue;
+        html += '<option value="' + escH(AREAS[k].id) + '">' + escH(AREAS[k].name) + '</option>';
+      }
+      html += '</optgroup>';
+    }
+    locSelect.innerHTML = html;
+    locSelect.value = inList ? state.area.id : '__cur';
+  }
+
+  function hideResults() {
+    state.results = [];
+    locResults.hidden = true;
+    locResults.innerHTML = '';
+  }
+
+  function showResults(list, emptyText) {
+    state.results = list || [];
+    if (!state.results.length) {
+      locResults.hidden = true;
+      locResults.innerHTML = '';
+      if (emptyText) msg(emptyText);
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < state.results.length; i++) {
+      var r = state.results[i];
+      html += '<button type="button" class="loc-item" data-i="' + i + '" role="option">' +
+        '<b>' + escH(r.name) + '</b><span>' + escH(r.sub || '') + '</span></button>';
+    }
+    locResults.innerHTML = html;
+    locResults.hidden = false;
+  }
+
+  function setArea(a, note) {
+    state.area = a;
+    saveArea(a);
+    fillSelect();
+    state.wx = null;
+    state.wxAt = 0;
+    state.cached = false;
+    state.wxErr = '';
+    state.tempAuto = true;
+    hideResults();
+    locInput.value = '';
+    msg(note || ('📍 ' + a.name + ' 기준으로 날씨를 불러올게요.'));
+    loadWeather();
+    render();
+  }
+
+  /* ── 네트워크: 타임아웃·실패해도 앱은 멈추지 않습니다 ── */
+  function fetchJSON(url, ms) {
+    if (typeof window.fetch !== 'function') return Promise.reject(new Error('fetch 미지원'));
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var ctrl = (typeof window.AbortController === 'function') ? new window.AbortController() : null;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error('시간 초과'));
+      }, ms || 9000);
+      window.fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' })
+        .then(function (r) {
+          if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : '?'));
+          return r.json();
+        })
+        .then(function (j) { if (done) return; done = true; clearTimeout(timer); resolve(j); })
+        .catch(function (e) { if (done) return; done = true; clearTimeout(timer); reject(e); });
+    });
+  }
+
+  function forecastURL(a) {
+    return 'https://api.open-meteo.com/v1/forecast?latitude=' + a.lat.toFixed(4) + '&longitude=' + a.lon.toFixed(4) +
+      '&current=temperature_2m,apparent_temperature,weather_code,precipitation,wind_speed_10m,relative_humidity_2m' +
+      '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code' +
+      '&timezone=Asia%2FSeoul&forecast_days=1';
+  }
+
+  function airURL(a) {
+    return 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + a.lat.toFixed(4) + '&longitude=' + a.lon.toFixed(4) +
+      '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
+  }
+
+  function parseWeather(f, a) {
+    if (!f || !f.current) return null;
+    var c = f.current, d = f.daily || {};
+    var tmax = num(d.temperature_2m_max && d.temperature_2m_max[0]);
+    var tmin = num(d.temperature_2m_min && d.temperature_2m_min[0]);
+    var code = (d.weather_code && d.weather_code[0] !== undefined) ? d.weather_code[0] : c.weather_code;
+    var pop = num(d.precipitation_probability_max && d.precipitation_probability_max[0]);
+    var cur = num(c.temperature_2m);
+    if (tmax === null) tmax = cur;
+    if (tmin === null) tmin = cur;
+    if (tmax === null || tmin === null) return null;
+    var air = (a && a.current) ? a.current : {};
+    return {
+      tmax: tmax, tmin: tmin, temp: cur,
+      feels: num(c.apparent_temperature),
+      code: (code === null || code === undefined) ? null : Number(code),
+      pop: pop,
+      wind: num(c.wind_speed_10m),
+      hum: num(c.relative_humidity_2m),
+      pm10: num(air.pm10),
+      pm25: num(air.pm2_5),
+      at: Date.now()
+    };
+  }
+
+  function describeErr(err) {
+    var m = String((err && err.message) || err || '');
+    if (window.location && window.location.protocol === 'file:') {
+      return '파일로 열면 브라우저가 외부 날씨 요청을 막아요. 웹(https)에 올리면 실시간으로 표시됩니다.';
+    }
+    if (m.indexOf('시간 초과') > -1) return '날씨 서버 응답이 늦어 실시간 정보를 못 받아왔어요.';
+    if (m.indexOf('HTTP') > -1) return '날씨 서버가 응답하지 않았어요 (' + m + ').';
+    return '인터넷 연결이 없거나 날씨 서버에 못 닿았어요.';
+  }
+
+  function loadWeather() {
+    var a = state.area;
+    if (!a) return;
+    var token = ++state.wxToken;
+    state.wxLoading = true;
+    state.wxErr = '';
+    render();
+
+    var pF = fetchJSON(forecastURL(a), 9000);
+    var pA = fetchJSON(airURL(a), 9000)['catch'](function () { return null; });
+
+    Promise.all([pF, pA]).then(function (res) {
+      if (token !== state.wxToken) return;
+      var wx = parseWeather(res[0], res[1]);
+      if (!wx) throw new Error('응답 형식 오류');
+      state.wx = wx;
+      state.wxAt = Date.now();
+      state.wxLoading = false;
+      state.cached = false;
+      state.wxErr = '';
+      saveWx(wx);
+      if (state.tempAuto) state.temp = pickTempBand(wx.tmax);
+      render();
+    })['catch'](function (err) {
+      if (token !== state.wxToken) return;
+      state.wxLoading = false;
+      var cached = readWx();
+      if (cached) {
+        state.wx = cached.wx;
+        state.wxAt = cached.at;
+        state.cached = true;
+        state.wxErr = describeErr(err) + ' 저장된 값을 보여 드려요.';
+        if (state.tempAuto) state.temp = pickTempBand(cached.wx.tmax);
+      } else {
+        state.wxErr = describeErr(err);
+        if (state.tempAuto) state.temp = seasonTemp();
+      }
+      render();
+    });
+  }
+
+  function geocode(q) {
+    var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) +
+      '&count=8&language=ko&format=json';
+    return fetchJSON(url, 7000).then(function (j) {
+      var rs = (j && j.results) || [];
+      var kr = [], other = [];
+      for (var i = 0; i < rs.length; i++) {
+        if (rs[i].country_code === 'KR') kr.push(rs[i]);
+        else other.push(rs[i]);
+      }
+      var use = kr.length ? kr : other.slice(0, 5);
+      var out = [];
+      for (var k = 0; k < use.length; k++) {
+        var r = use[k];
+        if (!isFinite(r.latitude) || !isFinite(r.longitude)) continue;
+        out.push({
+          id: 'geo:' + (r.id || (r.latitude.toFixed(3) + ',' + r.longitude.toFixed(3))),
+          name: geoLabel(r),
+          sub: (r.country_code === 'KR' ? '검색 결과' : ('해외 · ' + (r.country || ''))) +
+            ' · ' + Number(r.latitude).toFixed(2) + ', ' + Number(r.longitude).toFixed(2),
+          lat: Number(r.latitude), lon: Number(r.longitude), geo: true
+        });
+      }
+      return out;
+    });
+  }
+
+  function runSearch() {
+    var q = String(locInput.value || '').trim();
+    if (!q) { msg('동네 이름을 입력해 주세요. 예: 신설동, 분당, 해운대'); locInput.focus(); return; }
+
+    var token = ++state.searchToken;
+    var local = searchAreas(q, AREAS);
+    var localItems = [];
+    for (var i = 0; i < local.length; i++) {
+      localItems.push({
+        id: local[i].id, name: local[i].name,
+        sub: '내장 지역 · ' + local[i].group, lat: local[i].lat, lon: local[i].lon, geo: false
+      });
+    }
+    showResults(localItems, localItems.length ? '' : '내장 지역에 없어서 검색 서버에서 찾는 중이에요…');
+    if (localItems.length) msg('내장 지역에서 먼저 찾았어요. 아래에서 고르거나 검색 결과를 기다려 주세요.');
+
+    geocode(q).then(function (list) {
+      if (token !== state.searchToken) return;
+      var merged = localItems.slice();
+      for (var j = 0; j < list.length; j++) {
+        var dup = false;
+        for (var k = 0; k < merged.length; k++) {
+          if (haversineKm(list[j].lat, list[j].lon, merged[k].lat, merged[k].lon) < 3) { dup = true; break; }
+        }
+        if (!dup) merged.push(list[j]);
+        if (merged.length >= 8) break;
+      }
+      showResults(merged, '\'' + q + '\' 검색 결과가 없어요. 드롭다운에서 가까운 지역을 골라 주세요.');
+      msg(merged.length ? (q + ' 검색 결과 ' + merged.length + '곳 — 골라 주세요.') : '');
+    })['catch'](function () {
+      if (token !== state.searchToken) return;
+      if (locResults.hidden) showResults([], '검색 서버에 못 닿았어요. 드롭다운에서 가까운 지역을 골라 주세요.');
+      else msg('내장 지역 결과만 보여 드려요 (검색 서버 연결 실패).');
+    });
+  }
+
+  /* ── 오늘의 코디 카드 ── */
+  function wxDustClass(g) {
+    if (g === '좋음') return ' dust-good';
+    if (g === '보통') return ' dust-normal';
+    if (g === '나쁨') return ' dust-bad';
+    if (g === '매우나쁨') return ' dust-vbad';
+    return '';
+  }
+
+  function wxHTML(months) {
+    var a = state.area;
+    if (!a) return '';
+    var title = '오늘의 등원·외출 한눈 코디';
+
+    if (state.wxLoading && !state.wx) {
+      return '<div class="wxcard">' +
+        '<div class="wx-head"><div><div class="wx-title">🌤️ ' + title + '</div>' +
+          '<div class="wx-sub">' + escH(a.name) + ' · 불러오는 중</div></div>' +
+          '<span class="wx-tag">연결 중</span></div>' +
+        '<p class="wx-load">동네 날씨와 미세먼지를 불러오고 있어요…</p>' +
+      '</div>';
+    }
+
+    if (!state.wx) {
+      return '<div class="wxcard wx-warn">' +
+        '<div class="wx-head"><div><div class="wx-title">🌤️ 실시간 날씨 연결 안 됨</div>' +
+          '<div class="wx-sub">' + escH(a.name) + ' · 오프라인/수동 모드</div></div>' +
+          '<span class="wx-tag off">수동</span></div>' +
+        '<p class="wx-off">' + escH(state.wxErr || '동네 날씨를 못 받아왔어요.') + '</p>' +
+        '<p class="wx-off">아래 <b>기온 칩</b>에서 오늘 기온을 직접 고르면 옷코디가 바로 나와요. 기록·가이드 기능은 그대로 쓸 수 있어요.</p>' +
+        '<div class="wx-foot"><span>앱은 정상 동작 중 · 날씨만 수동</span>' +
+          '<button type="button" class="wx-retry" data-wx-retry="1">다시 시도</button></div>' +
+      '</div>';
+    }
+
+    var wx = state.wx;
+    var plan = outfitPlan(months, wx);
+    var info = plan.info;
+    var sub = state.cached
+      ? escH(a.name) + ' · 저장된 값 ' + agoText(state.wxAt) + ' · 오프라인 모드'
+      : escH(a.name) + ' · 실시간 ' + hhmm(state.wxAt) + ' 갱신';
+
+    var chips = [];
+    if (plan.pop !== null) chips.push('<span class="wx-chip">☔ 강수 ' + Math.round(plan.pop) + '%</span>');
+    if (plan.dust) {
+      var pv = (plan.pm25 !== null) ? 'PM2.5 ' + Math.round(plan.pm25) : (plan.pm10 !== null ? 'PM10 ' + Math.round(plan.pm10) : '');
+      chips.push('<span class="wx-chip' + wxDustClass(plan.dust) + '">😷 미세먼지 ' + plan.dust + (pv ? ' · ' + pv : '') + '</span>');
+    } else {
+      chips.push('<span class="wx-chip">😷 미세먼지 정보 없음</span>');
+    }
+    if (wx.wind !== null && wx.wind >= 25) chips.push('<span class="wx-chip">💨 바람 ' + Math.round(wx.wind) + 'km/h</span>');
+    if (wx.hum !== null && wx.tmax >= 28) chips.push('<span class="wx-chip">💧 습도 ' + Math.round(wx.hum) + '%</span>');
+
+    var nowLine = '지금 ' + escH(fmtDeg(wx.temp)) + '°' + (wx.feels !== null ? ' · 체감 ' + escH(fmtDeg(wx.feels)) + '°' : '');
+    var lowHigh = '최저 ' + escH(fmtDeg(wx.tmin)) + '° · 최고 ' + escH(fmtDeg(wx.tmax)) + '°';
+
+    var rows = '';
+    for (var i = 0; i < plan.rows.length; i++) {
+      var r = plan.rows[i];
+      rows += '<div class="wx-row"><span class="wx-ico" aria-hidden="true">' + r.icon + '</span>' +
+        '<span><b class="wx-k">' + r.k + '</b>' + escH(r.v) + '</span></div>';
+    }
+
+    return '<div class="wxcard">' +
+      '<div class="wx-head"><div><div class="wx-title">' + info.icon + ' ' + title + '</div>' +
+        '<div class="wx-sub">' + sub + '</div></div>' +
+        '<span class="wx-tag' + (state.cached ? ' off' : '') + '">' + (state.cached ? '저장값' : '실시간') + '</span></div>' +
+      '<div class="wx-main"><span class="wx-deg">' + escH(fmtDeg(wx.temp)) + '°</span>' +
+        '<span class="wx-now">' + nowLine + '<br>' + lowHigh + '</span></div>' +
+      '<p class="wx-sum">' + escH(plan.summary) + '</p>' +
+      '<div class="wx-chips">' + chips.join('') + '</div>' +
+      (state.cached && state.wxErr ? '<p class="wx-cached">' + escH(state.wxErr) + '</p>' : '') +
+      '<div class="wx-headline">' + escH(plan.headline) + '</div>' +
+      '<div class="wx-rows">' + rows + '</div>' +
+      '<div class="wx-foot"><span>' + (state.cached ? '저장값 ' + agoText(state.wxAt) + ' · ' : '') +
+        'Open-Meteo · ' + hhmm(state.wxAt) + ' 기준</span>' +
+        '<button type="button" class="wx-retry" data-wx-retry="1">새로고침</button></div>' +
+    '</div>';
+  }
+
+  function clothHTML(band) {
+    var chips = TEMPS.map(function (t) {
+      return '<button type="button" class="tchip' + (state.temp === t.id ? ' active' : '') +
+        '" data-temp="' + t.id + '" aria-pressed="' + (state.temp === t.id) + '">' + t.label + '</button>';
+    }).join('');
+    var t = TEMPS.filter(function (x) { return x.id === state.temp; })[0] || TEMPS[2];
+    var note;
+    if (state.wx) {
+      if (state.tempAuto) {
+        note = '🌤️ 오늘 낮 최고 ' + fmtDeg(state.wx.tmax) + '℃로 ' + t.label + ' 단계를 자동 선택했어요.';
+      } else {
+        note = '직접 고른 기온이에요. <button type="button" data-temp-auto="1">자동 선택으로</button>';
+      }
+    } else {
+      note = '실시간 기온을 못 받아 계절 기준으로 골랐어요. 칩을 눌러 직접 바꿀 수 있어요.';
+    }
+    return gcard('cloth', '👕', '오늘 기온별 옷코디',
+      '<div class="temp-chips">' + chips + '</div>' +
+      '<p class="tchip-note">' + note + '</p>' +
+      ul(t.items) +
+      '<p class="gnote">' + band.cloth + '</p>'
+    );
+  }
+
+  function render() {
+    var b = parseBirth(birthEl.value);
+    var now = new Date();
+
+    if (!b) {
+      badgeEl.textContent = '—';
+      bandEl.textContent = '—';
+      warnEl.textContent = '생년월일을 다시 확인해 주세요.';
+      warnEl.hidden = false;
+      cardsEl.innerHTML = '';
+      return;
+    }
+    if (b > now) {
+      badgeEl.textContent = '—';
+      bandEl.textContent = '—';
+      warnEl.textContent = '아직 태어나지 않은 날짜예요. 생년월일을 확인해 주세요.';
+      warnEl.hidden = false;
+      cardsEl.innerHTML = '';
+      return;
+    }
+
+    var a = ageOf(b);
+    if (!a) { return; }
+    var band = bandFor(a.months);
+
+    badgeEl.innerHTML = ageBadgeHTML(a);
+    badgeEl.setAttribute('aria-label', ageText(a));
+    bandEl.textContent = band.label + ' 가이드';
+
+    if (a.months > 71) {
+      warnEl.textContent = '이 가이드는 생후 0~71개월까지예요. 72개월 이후는 36개월~취학 전 카드를 참고해 주세요.';
+      warnEl.hidden = false;
+    } else {
+      warnEl.hidden = true;
+    }
+
+    cardsEl.innerHTML =
+      wxHTML(a.months) +
+      gcard('develop', '🧸', '이 시기 육아·발달 포인트', ul(band.develop)) +
+      clothHTML(band) +
+      gcard('vaccine', '💉', '필수 예방접종 & 영유아 건강검진',
+        '<div class="now"><span class="now-tag">지금</span><span>' + checkupNow(a.months) + '</span></div>' +
+        ul(band.vaccine) +
+        '<p class="gnote">질병관리청 표준예방접종일정(2026)·국민건강보험 영유아 건강검진 안내 기준. 백신 종류와 아이 상태에 따라 시기가 달라질 수 있으니 최종 확인은 접종기관에서 하세요.</p>'
+      ) +
+      gcard('play', '🎨', '집에서 하는 놀이·교육', ul(band.play));
+  }
+
+  function readSaved() {
+    try { return window.localStorage.getItem(STORE_KEY); } catch (e) { return null; }
+  }
+
+  function save(birth) {
+    try { window.localStorage.setItem(STORE_KEY, birth); } catch (e) { /* 저장 제한 환경 */ }
+  }
+
+  /* 시작 */
+  var saved = readSaved();
+  birthEl.value = saved || DEFAULT_BIRTH;
+  try {
+    var t = new Date();
+    birthEl.max = t.getFullYear() + '-' + (t.getMonth() + 1 < 10 ? '0' : '') + (t.getMonth() + 1) + '-' +
+      (t.getDate() < 10 ? '0' : '') + t.getDate();
+  } catch (e) {}
+
+  /* ── 동네·날씨 이벤트 ── */
+  locSelect.addEventListener('change', function () {
+    var v = locSelect.value;
+    if (v === '__cur') return;
+    for (var i = 0; i < AREAS.length; i++) {
+      if (AREAS[i].id === v) {
+        setArea({ id: AREAS[i].id, name: AREAS[i].name, lat: AREAS[i].lat, lon: AREAS[i].lon, geo: false });
+        return;
+      }
+    }
+  });
+
+  locGo.addEventListener('click', runSearch);
+  locInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); runSearch(); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (locResults.hidden) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('.loc')) return;
+    hideResults();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.keyCode === 27) && !locResults.hidden) hideResults();
+  });
+
+  locResults.addEventListener('click', function (e) {
+    var item = e.target.closest ? e.target.closest('.loc-item') : null;
+    if (!item) return;
+    var idx = parseInt(item.getAttribute('data-i'), 10);
+    var r = state.results[idx];
+    if (!r) return;
+    setArea({ id: r.id, name: r.name, lat: r.lat, lon: r.lon, geo: !!r.geo },
+      '📍 ' + r.name + ' 기준으로 날씨를 불러올게요.');
+  });
+
+  geoBtn.addEventListener('click', function () {
+    if (!navigator.geolocation) {
+      msg('이 브라우저에서는 위치를 못 써요. 동네를 검색하거나 골라 주세요.');
+      return;
+    }
+    var done = false;
+    var timer = null;
+    geoBtn.disabled = true;
+    geoBtn.textContent = '찾는 중…';
+    msg('현재 위치를 확인하는 중이에요…');
+    function finish() {
+      done = true;
+      if (timer) clearTimeout(timer);
+      geoBtn.disabled = false;
+      geoBtn.textContent = '📍 내 위치';
+    }
+    timer = setTimeout(function () {
+      if (done) return;
+      finish();
+      msg('위치 확인이 늦어지고 있어요. 동네를 직접 검색하거나 드롭다운에서 골라 주세요.');
+    }, 12000);
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (done) return;
+      var lat = pos.coords.latitude, lon = pos.coords.longitude;
+      var near = nearestArea(lat, lon, AREAS);
+      finish();
+      setArea({ id: near.id, name: near.name + ' 인근', lat: lat, lon: lon, geo: true },
+        '📍 내 위치 기준 · ' + near.name + ' 근처로 조회했어요.');
+    }, function () {
+      if (done) return;
+      finish();
+      msg('위치 권한이 없어 동네를 못 찾았어요. 동네를 검색하거나 골라 주세요.');
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  });
+
+  /* 시작 */
+  state.area = readArea();
+  fillSelect();
+  state.temp = seasonTemp();
+  render();
+  loadWeather();
+
+  birthEl.addEventListener('change', function () {
+    if (parseBirth(birthEl.value)) save(birthEl.value);
+    render();
+  });
+  birthEl.addEventListener('input', function () {
+    render();
+  });
+
+  cardsEl.addEventListener('click', function (e) {
+    var autoBtn = e.target.closest('[data-temp-auto]');
+    if (autoBtn) {
+      state.tempAuto = true;
+      if (state.wx) state.temp = pickTempBand(state.wx.tmax);
+      render();
+      return;
+    }
+    var retry = e.target.closest('[data-wx-retry]');
+    if (retry) {
+      loadWeather();
+      return;
+    }
+    var chip = e.target.closest('.tchip');
+    if (!chip) return;
+    state.temp = chip.getAttribute('data-temp');
+    state.tempAuto = false;
+    render();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var open = bodyEl.hidden;
+    bodyEl.hidden = !open;
+    toggleEl.textContent = open ? '접기' : '펼치기';
+    toggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>
