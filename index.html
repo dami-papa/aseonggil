@@ -75,6 +75,39 @@
   .now{margin:0 0 10px;background:#FFF6EC;border:1px dashed #EFDCC4;border-radius:11px;padding:9px 11px;font-size:12px;line-height:1.55;color:#8A6A4C;display:flex;gap:7px;align-items:flex-start}
   .now-tag{flex:0 0 auto;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;margin-top:1px}
 
+  /* ── 아이 프로필 칩 바 ── */
+  .kids{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 11px;margin:0 0 13px;border-bottom:1px dashed #EFE5D7}
+  .kids::-webkit-scrollbar{display:none}
+  .kid{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+    border:1px solid var(--line);background:#fff;color:#6E665D;
+    font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+    padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .kid .kid-age{font-size:10.5px;font-weight:700;opacity:.78}
+  .kid.active{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 4px 12px rgba(224,121,92,.22)}
+  .kid.active .kid-age{opacity:.95}
+  .kid-add{border-style:dashed;border-color:#DCCFBE;background:#FFFDF9;color:#8C8379}
+  .kid-edit{border-color:transparent;background:#F7F1E8;color:#7A7268;padding:8px 10px}
+
+  /* ── 아이 프로필 관리 시트 ── */
+  .kid-row{display:grid;grid-template-columns:1fr 1.1fr;gap:8px;padding:10px;border:1px solid #F1E8DC;border-radius:13px;background:#FBF7F0;margin-bottom:8px}
+  .kid-row-head{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#8C8379}
+  .kid-row-del{border:0;background:transparent;color:#B0664E;font-size:11px;font-weight:800;padding:2px 4px;cursor:pointer}
+  .kid-row input{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;font-size:15px;color:var(--ink)}
+  .kid-row input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.13)}
+  .kid-warn{margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.5;color:#A8523A}
+
+  /* ── 삭제 비밀번호 모달 ── */
+  .pin-sheet{max-width:360px}
+  .pin-input{
+    width:100%;text-align:center;font-size:26px;font-weight:800;letter-spacing:.42em;
+    padding:14px 8px 14px 16px;border:1px solid var(--line);border-radius:14px;
+    background:#fff;color:var(--ink);
+  }
+  .pin-input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.13)}
+  .pin-msg{margin:9px 0 0;font-size:12px;font-weight:700;line-height:1.5;color:#A8523A}
+
   /* ── 동네 선택·검색 ── */
   .loc{margin:0 0 12px;padding:10px;border:1px solid #F1E8DC;background:#FFFDF9;border-radius:14px}
   .loc-top{display:flex;align-items:center;gap:6px}
@@ -388,7 +421,7 @@
   .sheet h2{margin:0 0 4px;font-size:17.5px;font-weight:800;letter-spacing:-.4px}
   .sheet-sub{margin:0 0 16px;font-size:12px;line-height:1.55;color:var(--muted)}
   .sheet label{display:block;margin:14px 0 7px;font-size:12px;font-weight:800;color:#6E665D}
-  .sheet input[type=text], .sheet input[type=number], .sheet input[type=url], .sheet select, .sheet textarea{
+  .sheet input[type=text], .sheet input[type=password], .sheet input[type=number], .sheet input[type=url], .sheet input[type=date], .sheet select, .sheet textarea{
     width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;
     padding:12px;font-size:16px;color:var(--ink);
   }
@@ -448,6 +481,7 @@
   </header>
 
   <section class="guide" aria-labelledby="guide-title">
+    <div class="kids" id="kids" role="group" aria-label="아이 프로필 (칩을 눌러 아이 바꾸기)"></div>
     <div class="guide-top">
       <div>
         <h2 class="guide-title" id="guide-title">👶 우리 아이 생년월일 맞춤 가이드</h2>
@@ -522,7 +556,7 @@
       <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털 E-Gen</a> ·
       <a href="https://soulfather.tistory.com" target="_blank" rel="noopener">다미아빠 블로그</a>
     </p>
-    <p class="foot-small">내가 추가한 기록은 이 기기(localStorage)에 저장되고, 체크를 풀면 공유 DB(Supabase)에도 함께 올라가 다른 부모가 볼 수 있어요. <b>공유 기록</b>은 다른 부모가 남긴 실제 기록입니다.</p>
+    <p class="foot-small">내가 추가한 기록은 이 기기(localStorage)에 저장되고, 체크를 풀면 공유 DB(Supabase)에도 함께 올라가 다른 부모가 볼 수 있어요. 공유한 글은 저장할 때 정한 <b>삭제용 비밀번호 4자리</b>를 아는 사람만 지울 수 있습니다. <b>공유 기록</b>은 다른 부모가 남긴 실제 기록입니다.</p>
   </footer>
 
 </div>
@@ -557,6 +591,11 @@
       <label for="f-author">작성자 닉네임 (선택)</label>
       <input id="f-author" name="author" type="text" maxlength="20" placeholder="비워 두면 '익명 부모'로 표시돼요" autocomplete="nickname">
 
+      <label for="f-pin">삭제용 비밀번호 4자리 (선택)</label>
+      <input id="f-pin" name="pin" type="password" maxlength="4" inputmode="numeric"
+             placeholder="공유한 글을 지울 때 쓸 숫자 4자리" autocomplete="off" aria-describedby="f-pin-help">
+      <p class="pin-msg" id="f-pin-help" style="color:#9C9288">공유 DB에 올린 글을 지울 때 필요해요. 비워 두어도 저장할 수 있습니다.</p>
+
       <div id="place-field" hidden>
         <label for="f-place">장소명</label>
         <input id="f-place" name="place" type="text" placeholder="예: 신설동 메이크데이 카페" autocomplete="off">
@@ -569,6 +608,7 @@
       <input id="f-link" name="link" type="url" placeholder="https://soulfather.tistory.com/..." autocomplete="off">
 
       <label class="check-line"><input type="checkbox" id="f-local" name="local"> 이 기기에만 저장 (공유 DB에 올리지 않기)</label>
+      <p class="pin-msg" id="f-pin-note" style="color:#9C9288" hidden>이 기기에만 저장하는 글은 비밀번호 없이 바로 삭제돼요.</p>
 
       <div class="sheet-actions">
         <button type="button" class="btn-ghost" id="cancel">닫기</button>
@@ -579,6 +619,38 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="pin-overlay" hidden>
+  <div class="sheet pin-sheet" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <h2 id="pin-title">글 삭제</h2>
+    <p class="sheet-sub" id="pin-sub">삭제용 비밀번호 4자리를 넣어 주세요.</p>
+    <form id="pin-form" novalidate>
+      <input class="pin-input" id="pin-input" name="pin" type="password" inputmode="numeric"
+             maxlength="4" autocomplete="off" aria-label="삭제용 비밀번호 4자리">
+      <p class="pin-msg" id="pin-msg" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn-ghost" id="pin-cancel">닫기</button>
+        <button type="submit" class="btn-primary" id="pin-submit">삭제</button>
+      </div>
+      <div class="mine-actions" style="margin-top:14px">
+        <button type="button" class="btn-del" id="pin-local" hidden>이 기기에서만 지우기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="kid-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="kid-title">
+    <h2 id="kid-title">아이 프로필</h2>
+    <p class="sheet-sub">아이마다 이름과 생년월일을 저장해 두면, 위쪽 칩을 눌러 맞춤 가이드를 바로 바꿀 수 있어요.</p>
+    <div id="kid-rows"></div>
+    <p class="kid-warn" id="kid-warn" hidden></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn-ghost" id="kid-add-row">+ 아이 추가</button>
+      <button type="button" class="btn-primary" id="kid-done">저장하고 닫기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -794,6 +866,8 @@
   var SB_KEY = 'sb_publishable_NLzopt_kGPQq87vA6Em-Ug_Ao8ItFEM';
   var SB_POSTS = SB_URL + '/rest/v1/aseonggil_posts';
   var SB_LIKE = SB_URL + '/rest/v1/rpc/like_aseonggil_post';
+  var SB_DELETE = SB_URL + '/rest/v1/rpc/delete_aseonggil_post';
+  /* 목록 조회에는 delete_pin을 포함하지 않는다 — 비밀번호가 클라이언트로 내려가지 않게 */
   var SB_SELECT = 'id,kind,tag,months,title,body,place,author,likes,created_at';
 
   /* 6개월 단위 개월수 존 */
@@ -834,6 +908,8 @@
   var placeEl = document.getElementById('f-place');
   var placeField = document.getElementById('place-field');
   var linkEl = document.getElementById('f-link');
+  var pinEl = document.getElementById('f-pin');
+  var pinNote = document.getElementById('f-pin-note');
   var toastEl = document.getElementById('toast');
 
   /* ── 저장소 ── */
@@ -873,6 +949,7 @@
       link: r.link || '',
       author: r.author || '익명 부모',
       likes: typeof r.likes === 'number' ? r.likes : 0,
+      pin: (typeof r.pin === 'string' && /^\d{4}$/.test(r.pin)) ? r.pin : '',
       remoteId: r.remoteId || '',
       pendingShare: !!r.pendingShare,
       createdAt: r.createdAt || 0
@@ -968,6 +1045,24 @@
       });
   }
 
+  function postRow(payload) {
+    return fetch(SB_POSTS, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        if (!res.ok) {
+          var e = new Error('HTTP ' + res.status);
+          e.status = res.status;
+          e.body = text;
+          throw e;
+        }
+        try { return JSON.parse(text); } catch (e2) { throw new Error('응답을 읽지 못했어요'); }
+      });
+    });
+  }
+
   function shareRecord(rec) {
     var payload = {
       kind: rec.kind === 'outing' ? 'place' : 'incident',
@@ -978,13 +1073,17 @@
       place: rec.place || '',
       author: rec.author || '익명 부모'
     };
-    return fetch(SB_POSTS, {
-      method: 'POST',
-      headers: sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
-      return res.json();
+    var pin = String(rec.pin || '');
+    if (/^\d{4}$/.test(pin)) payload.delete_pin = pin;
+
+    return postRow(payload).catch(function (err) {
+      // 삭제용 비밀번호 칸이 아직 없는 DB라면 글이라도 올라가게 비밀번호를 빼고 한 번 더
+      if (payload.delete_pin && err && err.status === 400 && String(err.body || '').indexOf('delete_pin') > -1) {
+        try { console.warn('[아성길] delete_pin 컬럼이 없어 비밀번호 없이 공유합니다.'); } catch (e) {}
+        delete payload.delete_pin;
+        return postRow(payload);
+      }
+      throw err;
     }).then(function (rows) {
       var row = Array.isArray(rows) ? rows[0] : rows;
       if (!row || !row.id) throw new Error('응답에 id가 없어요');
@@ -1045,6 +1144,133 @@
     }
     next();
   }
+
+  /* ── 글 삭제 (4자리 비밀번호) ── */
+  function deleteRemotePost(remoteId, pin) {
+    return fetch(SB_DELETE, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_id: remoteId, p_pin: pin })
+    }).then(function (res) {
+      if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+      return res.json();
+    }).then(function (v) {
+      return v === true;
+    });
+  }
+
+  function removeLocalRecord(id) {
+    saveUser(loadUser().filter(function (r) { return r.id !== id; }));
+    renderSyncNote();
+    render();
+  }
+
+  function removeRemoteRecord(rec) {
+    if (!rec) return;
+    var rid = rec.remoteId;
+    saveUser(loadUser().filter(function (r) {
+      if (rid && r.remoteId === rid) return false;
+      if (!rid && r.id === rec.id) return false;
+      return true;
+    }));
+    if (rid) state.shared = state.shared.filter(function (r) { return r.remoteId !== rid; });
+    renderSyncNote();
+    render();
+  }
+
+  var pinOverlay = document.getElementById('pin-overlay');
+  var pinForm = document.getElementById('pin-form');
+  var pinInput = document.getElementById('pin-input');
+  var pinMsgEl = document.getElementById('pin-msg');
+  var pinSubEl = document.getElementById('pin-sub');
+  var pinLocalBtn = document.getElementById('pin-local');
+  var pinSubmitBtn = document.getElementById('pin-submit');
+  var pinCancelBtn = document.getElementById('pin-cancel');
+  var pinTarget = null;
+  var pinBusy = false;
+
+  function pinMsg(t) {
+    pinMsgEl.textContent = t || '';
+    pinMsgEl.hidden = !t;
+  }
+
+  function openPin(rec, mode) {
+    pinTarget = { rec: rec, mode: mode || 'shared' };
+    pinBusy = false;
+    pinSubmitBtn.disabled = false;
+    pinSubmitBtn.textContent = '삭제';
+    pinInput.value = '';
+    pinMsg('');
+    pinSubEl.textContent = (mode === 'mine')
+      ? '공유 DB에 올라간 내 글을 지웁니다. 저장할 때 정한 삭제용 비밀번호 4자리를 넣어 주세요.'
+      : '이 공유 기록을 지웁니다. 글을 올린 부모가 정한 삭제용 비밀번호 4자리를 넣어 주세요.';
+    pinLocalBtn.hidden = !(mode === 'mine' && !(rec && rec.pin));
+    pinOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { pinInput.focus(); } catch (e) {} }, 120);
+  }
+
+  function closePin() {
+    pinOverlay.hidden = true;
+    pinTarget = null;
+    pinBusy = false;
+    document.body.style.overflow = (overlay && !overlay.hidden) ? 'hidden' : '';
+  }
+
+  if (pinInput) {
+    pinInput.addEventListener('input', function () {
+      var digits = String(pinInput.value || '').replace(/\D/g, '').slice(0, 4);
+      if (pinInput.value !== digits) pinInput.value = digits;
+    });
+  }
+  if (pinCancelBtn) pinCancelBtn.addEventListener('click', closePin);
+  if (pinOverlay) pinOverlay.addEventListener('click', function (e) { if (e.target === pinOverlay) closePin(); });
+  if (pinLocalBtn) pinLocalBtn.addEventListener('click', function () {
+    if (!pinTarget || pinTarget.mode !== 'mine') return;
+    var t = pinTarget;
+    removeLocalRecord(t.rec.id);
+    closePin();
+    toast('이 기기에서만 지웠어요 · 공유 DB 글은 그대로예요');
+  });
+
+  if (pinForm) pinForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!pinTarget || pinBusy) return;
+    var pin = String(pinInput.value || '').replace(/\D/g, '');
+    if (pin.length !== 4) { pinMsg('숫자 4자리로 넣어 주세요.'); try { pinInput.focus(); } catch (e1) {} return; }
+    var t = pinTarget;
+    if (!t.rec || !t.rec.remoteId) { closePin(); return; }
+    pinBusy = true;
+    pinSubmitBtn.disabled = true;
+    pinSubmitBtn.textContent = '지우는 중…';
+    deleteRemotePost(t.rec.remoteId, pin).then(function (done) {
+      pinBusy = false;
+      pinSubmitBtn.disabled = false;
+      pinSubmitBtn.textContent = '삭제';
+      if (done) {
+        removeRemoteRecord(t.rec);
+        closePin();
+        toast('삭제했어요');
+      } else {
+        pinMsg('비밀번호가 맞지 않아요');
+        pinInput.value = '';
+        try { pinInput.focus(); } catch (e2) {}
+      }
+    }).catch(function (err) {
+      pinBusy = false;
+      pinSubmitBtn.disabled = false;
+      pinSubmitBtn.textContent = '삭제';
+      var code = err && err.status;
+      if (code === 404) {
+        pinMsg('지금은 삭제 기능을 쓸 수 없어요. 잠시 뒤 다시 시도해 주세요.');
+      } else if (code === 400) {
+        pinMsg('삭제 요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      } else {
+        pinMsg('삭제하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.');
+      }
+      try { console.warn('[아성길] 삭제 요청 실패:', code || '', err && err.message); } catch (e3) {}
+    });
+  });
 
   /* ── 공감(도움이 됐어요) ── */
   function likedMap() {
@@ -1290,12 +1516,13 @@
         (safeLink(rec.link) ? '<a class="link-btn" href="' + esc(safeLink(rec.link)) + '" target="_blank" rel="noopener">링크 열기 →</a>' : '') +
         likeHTML(rec) +
         (rec.pendingShare ? '<p class="sync-line">이 기기에만 저장됨 · 공유 DB에 아직 안 올라감</p>' : '') +
-        '<div class="mine-actions"><button type="button" class="btn-del" data-del="' + esc(rec.id) + '">이 기록 삭제</button></div>';
+        '<div class="mine-actions"><button type="button" class="btn-del" data-del="' + esc(rec.id) + '">삭제</button></div>';
     } else if (isShared) {
       extra = '<p class="mine-body">' + esc(rec.body).replace(/\n/g, '<br>') + '</p>' +
         (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
         likeHTML(rec) +
-        '<p class="author-line">작성자 · ' + esc(rec.author) + ' · 공유 DB 기록</p>';
+        '<p class="author-line">작성자 · ' + esc(rec.author) + ' · 공유 DB 기록 ' +
+          '<button type="button" class="btn-del" style="padding:5px 10px;font-size:11px" data-del-shared="' + esc(rec.remoteId) + '">삭제</button></p>';
     } else if (rec.kind === 'incident') {
       extra = officialHTML(rec.official) + logHTML(rec.log, rec.badge === 'real' ? '다미아빠 기록' : '예시 기록');
     } else {
@@ -1503,12 +1730,22 @@
     var del = e.target.closest('[data-del]');
     if (del) {
       var rid = del.getAttribute('data-del');
-      if (window.confirm('이 기기에서 이 기록을 삭제할까요? 공유 DB에 올린 기록은 다른 기기에서 계속 보여요.')) {
-        var next = loadUser().filter(function (r) { return r.id !== rid; });
-        saveUser(next);
-        render();
-        toast('기록을 삭제했어요');
+      var rec = loadUser().filter(function (r) { return r.id === rid; })[0];
+      if (!rec) return;
+      if (rec.remoteId) {
+        openPin(rec, 'mine');
+      } else if (window.confirm('이 기록을 이 기기에서 삭제할까요?')) {
+        removeLocalRecord(rid);
+        toast('삭제했어요');
       }
+      return;
+    }
+
+    var delShared = e.target.closest('[data-del-shared]');
+    if (delShared) {
+      var sid = delShared.getAttribute('data-del-shared');
+      var srec = state.shared.filter(function (r) { return r.remoteId === sid; })[0];
+      if (srec) openPin(srec, 'shared');
       return;
     }
 
@@ -1541,6 +1778,8 @@
     if (authorEl && !authorEl.value) {
       try { authorEl.value = window.localStorage.getItem(AUTHOR_KEY) || ''; } catch (e) {}
     }
+    if (pinEl) pinEl.value = '';
+    if (pinNote) pinNote.hidden = !(localOnlyEl && localOnlyEl.checked);
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(function () { titleEl.focus(); }, 120);
@@ -1557,8 +1796,20 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !overlay.hidden) closeSheet();
   });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pinOverlay && !pinOverlay.hidden) closePin();
+  });
   form.addEventListener('change', function (e) {
     if (e.target.name === 'kind') syncKind();
+    if (e.target.name === 'local') {
+      var on = !!(localOnlyEl && localOnlyEl.checked);
+      if (pinNote) pinNote.hidden = !on;
+      if (on && pinEl) pinEl.value = '';
+    }
+  });
+  if (pinEl) pinEl.addEventListener('input', function () {
+    var d = String(pinEl.value || '').replace(/\D/g, '').slice(0, 4);
+    if (pinEl.value !== d) pinEl.value = d;
   });
 
   form.addEventListener('submit', function (e) {
@@ -1574,9 +1825,15 @@
     var link = linkEl.value.trim();
     var author = (authorEl && authorEl.value.trim()) || '익명 부모';
     var localOnly = !!(localOnlyEl && localOnlyEl.checked);
+    var pin = String((pinEl && pinEl.value) || '').replace(/\D/g, '');
 
     if (!title) { toast('제목을 적어 주세요'); titleEl.focus(); return; }
     if (!body) { toast('내용을 적어 주세요'); bodyEl.focus(); return; }
+    if (!localOnly && pin && pin.length !== 4) {
+      toast('삭제용 비밀번호는 숫자 4자리로 넣어 주세요');
+      try { pinEl.focus(); } catch (e) {}
+      return;
+    }
 
     var rec = {
       id: 'u' + Date.now(),
@@ -1592,6 +1849,7 @@
       link: link,
       author: author,
       likes: 0,
+      pin: localOnly ? '' : pin,
       remoteId: '',
       pendingShare: false,
       createdAt: Date.now()
@@ -1665,7 +1923,9 @@
   'use strict';
 
   var STORE_KEY = 'damiBabyBirth.v1';
+  var PROFILE_KEY = 'damiBabyProfiles.v1';
   var DEFAULT_BIRTH = '2024-06-27';
+  var DEFAULT_NAME = '다미';
 
   var TEMPS = [
     { id: 'hot', label: '28℃ 이상', items: [
@@ -2175,6 +2435,275 @@
   var locGo = document.getElementById('loc-go');
   var locResults = document.getElementById('loc-results');
   var locMsg = document.getElementById('loc-msg');
+
+  /* ════════════ 아이 프로필(다자녀) ════════════
+     - 기본 저장: damiBabyProfiles.v1 = { profiles:[{id,name,birth}], activeId }
+     - 기존 단일 생년월일(damiBabyBirth.v1)이 있으면 첫째 프로필로 옮기고,
+       지금까지처럼 활성 아이의 생년월일을 damiBabyBirth.v1에 그대로 미러링한다.
+     ═══════════════════════════════════════════ */
+  var kidsEl = document.getElementById('kids');
+  var headSubEl = document.querySelector('.head-sub');
+  var kidOverlay = document.getElementById('kid-overlay');
+  var kidRowsEl = document.getElementById('kid-rows');
+  var kidWarnEl = document.getElementById('kid-warn');
+  var kidDoneBtn = document.getElementById('kid-done');
+  var kidAddRowBtn = document.getElementById('kid-add-row');
+  var toastBox = document.getElementById('toast');
+  var notifyTimer = null;
+  var profiles = [];
+  var activeId = '';
+  var pendingAddId = '';
+
+  function notify(msg) {
+    if (!toastBox) return;
+    toastBox.textContent = msg;
+    toastBox.classList.add('show');
+    clearTimeout(notifyTimer);
+    notifyTimer = setTimeout(function () { toastBox.classList.remove('show'); }, 2400);
+  }
+
+  function newKidId() {
+    return 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  }
+
+  function isValidBirth(v) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && !!parseBirth(v);
+  }
+
+  function kidMonthsText(birth) {
+    var a = ageOf(parseBirth(birth));
+    return a ? (a.months + '개월') : '생일 확인';
+  }
+
+  function readProfiles() {
+    var data = null;
+    try {
+      var raw = window.localStorage.getItem(PROFILE_KEY);
+      if (raw) data = JSON.parse(raw);
+    } catch (e) { data = null; }
+    var list = [];
+    if (data && Array.isArray(data.profiles)) {
+      data.profiles.forEach(function (p) {
+        if (!p || !isValidBirth(p.birth)) return;
+        list.push({
+          id: p.id || newKidId(),
+          name: String(p.name || '').trim().slice(0, 12) || DEFAULT_NAME,
+          birth: p.birth
+        });
+      });
+    }
+    if (!list.length) {
+      var legacy = '';
+      try { legacy = window.localStorage.getItem(STORE_KEY) || ''; } catch (e) { legacy = ''; }
+      var birth = isValidBirth(legacy) ? legacy : DEFAULT_BIRTH;
+      list = [{ id: newKidId(), name: DEFAULT_NAME, birth: birth }];
+      saveProfiles({ profiles: list, activeId: list[0].id });
+      return { profiles: list, activeId: list[0].id };
+    }
+    var active = (data && data.activeId) || '';
+    var found = false;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === active) found = true; }
+    if (!found) active = list[0].id;
+    return { profiles: list, activeId: active };
+  }
+
+  function saveProfiles(d) {
+    try {
+      window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ version: 1, profiles: d.profiles, activeId: d.activeId }));
+    } catch (e) { /* 저장 제한 환경 */ }
+  }
+
+  function activeProfile() {
+    for (var i = 0; i < profiles.length; i++) {
+      if (profiles[i].id === activeId) return profiles[i];
+    }
+    return profiles[0] || null;
+  }
+
+  function renderKids() {
+    if (!kidsEl) return;
+    var html = profiles.map(function (p) {
+      var on = p.id === activeId;
+      return '<button type="button" class="kid' + (on ? ' active' : '') + '" data-kid="' + escH(p.id) + '"' +
+        ' aria-pressed="' + on + '" title="' + escH(p.name) + ' 프로필로 바꾸기">' +
+        escH(p.name) + '<span class="kid-age">· ' + escH(kidMonthsText(p.birth)) + '</span></button>';
+    }).join('');
+    html += '<button type="button" class="kid kid-add" data-kid-add="1">+ 아이 추가</button>';
+    html += '<button type="button" class="kid kid-edit" data-kid-edit="1" aria-label="아이 프로필 이름·생년월일 수정 및 삭제">✏️ 아이 관리</button>';
+    kidsEl.innerHTML = html;
+  }
+
+  function updateHeadSub() {
+    if (!headSubEl) return;
+    var p = activeProfile();
+    if (!p) return;
+    var a = ageOf(parseBirth(p.birth));
+    var head = a ? (a.months + '개월 ' + p.name) : p.name;
+    headSubEl.textContent = head + ' · 돌발상황 대처 & 아이랑 갈 곳';
+  }
+
+  /* 활성 아이를 화면 전체(가이드·존 칩·기록 시트 기본 개월수)에 반영 */
+  function applyActive(trigger) {
+    var p = activeProfile();
+    if (!p) return;
+    birthEl.value = p.birth;
+    save(p.birth);
+    updateHeadSub();
+    renderKids();
+    render();
+    if (trigger) {
+      try { birthEl.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+      try { birthEl.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+    }
+  }
+
+  function switchKid(id) {
+    var p = null;
+    for (var i = 0; i < profiles.length; i++) { if (profiles[i].id === id) p = profiles[i]; }
+    if (!p) return;
+    activeId = p.id;
+    saveProfiles({ profiles: profiles, activeId: activeId });
+    applyActive(true);
+    notify(p.name + ' · ' + kidMonthsText(p.birth) + ' 기준으로 바꿨어요');
+  }
+
+  /* ── 프로필 관리 시트 ── */
+  function setDateMax(el) {
+    try {
+      var t = new Date();
+      var mm = (t.getMonth() + 1 < 10 ? '0' : '') + (t.getMonth() + 1);
+      var dd = (t.getDate() < 10 ? '0' : '') + t.getDate();
+      el.max = t.getFullYear() + '-' + mm + '-' + dd;
+    } catch (e) {}
+  }
+
+  function kidRowHTML(p, idx) {
+    return '<div class="kid-row" data-row="' + escH(p.id) + '">' +
+      '<div class="kid-row-head"><span>' + (idx + 1) + '번째 아이</span>' +
+        '<button type="button" class="kid-row-del" data-kid-del="' + escH(p.id) + '">삭제</button>' +
+      '</div>' +
+      '<input type="text" data-kid-name="' + escH(p.id) + '" maxlength="12" value="' + escH(p.name) + '" placeholder="이름 (예: 다미)" aria-label="아이 이름">' +
+      '<input type="date" data-kid-birth="' + escH(p.id) + '" value="' + escH(p.birth) + '" aria-label="아이 생년월일">' +
+    '</div>';
+  }
+
+  function renumberRows() {
+    var rows = kidRowsEl.querySelectorAll('.kid-row');
+    for (var i = 0; i < rows.length; i++) {
+      var head = rows[i].querySelector('.kid-row-head span');
+      if (head) head.textContent = (i + 1) + '번째 아이';
+      var del = rows[i].querySelector('[data-kid-del]');
+      if (del) del.hidden = (rows.length <= 1);
+    }
+  }
+  function openKids() {
+    if (!kidOverlay) return;
+    kidWarnEl.hidden = true;
+    kidWarnEl.textContent = '';
+    kidRowsEl.innerHTML = profiles.map(kidRowHTML).join('');
+    var dates = kidRowsEl.querySelectorAll('input[type=date]');
+    for (var i = 0; i < dates.length; i++) setDateMax(dates[i]);
+    kidOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renumberRows();
+  }
+
+  function closeKids() {
+    if (!kidOverlay) return;
+    kidOverlay.hidden = true;
+    pendingAddId = '';
+    var sheet = document.getElementById('overlay');
+    document.body.style.overflow = (sheet && !sheet.hidden) ? 'hidden' : '';
+  }
+
+  function addKidRow() {
+    var id = newKidId();
+    pendingAddId = id;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = kidRowHTML({ id: id, name: '', birth: '' }, kidRowsEl.querySelectorAll('.kid-row').length);
+    var row = wrap.firstChild;
+    kidRowsEl.appendChild(row);
+    var del = row.querySelector('[data-kid-del]');
+    if (del) { del.hidden = false; }
+    var d = row.querySelector('input[type=date]');
+    if (d) setDateMax(d);
+    renumberRows();
+    var nameInput = row.querySelector('[data-kid-name]');
+    if (nameInput) { try { nameInput.focus(); } catch (e) {} }
+  }
+
+  function commitKids() {
+    var rows = kidRowsEl.querySelectorAll('.kid-row');
+    var next = [];
+    var problem = '';
+    for (var i = 0; i < rows.length; i++) {
+      var id = rows[i].getAttribute('data-row');
+      var nameEl = rows[i].querySelector('[data-kid-name]');
+      var bEl = rows[i].querySelector('[data-kid-birth]');
+      var name = String((nameEl && nameEl.value) || '').trim().slice(0, 12);
+      var birth = String((bEl && bEl.value) || '').trim();
+      if (!name) name = '아이 ' + (i + 1);
+      if (!isValidBirth(birth)) {
+        problem = (i + 1) + '번째 아이의 생년월일을 확인해 주세요.';
+        break;
+      }
+      next.push({ id: id, name: name, birth: birth });
+    }
+    if (problem) {
+      kidWarnEl.textContent = problem;
+      kidWarnEl.hidden = false;
+      return false;
+    }
+    if (!next.length) return false;
+    profiles = next;
+    if (pendingAddId) {
+      for (var k = 0; k < profiles.length; k++) { if (profiles[k].id === pendingAddId) activeId = pendingAddId; }
+      pendingAddId = '';
+    }
+    if (!profiles.some(function (p) { return p.id === activeId; })) activeId = profiles[0].id;
+    saveProfiles({ profiles: profiles, activeId: activeId });
+    kidWarnEl.hidden = true;
+    applyActive(true);
+    return true;
+  }
+
+  if (kidsEl) {
+    kidsEl.addEventListener('click', function (e) {
+      var add = e.target.closest('[data-kid-add]');
+      if (add) { openKids(); addKidRow(); return; }
+      var edit = e.target.closest('[data-kid-edit]');
+      if (edit) { openKids(); return; }
+      var chip = e.target.closest('[data-kid]');
+      if (chip) switchKid(chip.getAttribute('data-kid'));
+    });
+  }
+
+  if (kidOverlay) {
+    kidOverlay.addEventListener('click', function (e) { if (e.target === kidOverlay) closeKids(); });
+    kidOverlay.addEventListener('click', function (e) {
+      var del = e.target.closest('[data-kid-del]');
+      if (!del) return;
+      var rows = kidRowsEl.querySelectorAll('.kid-row');
+      if (rows.length <= 1) {
+        kidWarnEl.textContent = '아이는 최소 한 명은 있어야 해요.';
+        kidWarnEl.hidden = false;
+        return;
+      }
+      var row = del.closest('.kid-row');
+      if (row) row.parentNode.removeChild(row);
+      renumberRows();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !kidOverlay.hidden) closeKids();
+    });
+  }
+  if (kidAddRowBtn) kidAddRowBtn.addEventListener('click', addKidRow);
+  if (kidDoneBtn) kidDoneBtn.addEventListener('click', function () {
+    if (commitKids()) {
+      closeKids();
+      notify('아이 프로필을 저장했어요');
+    }
+  });
 
   var AREA_KEY = 'damiArea.v1';
   var WX_KEY = 'damiWeather.v1';
@@ -2736,8 +3265,14 @@
   }
 
   /* 시작 */
+  var pfStore = readProfiles();
+  profiles = pfStore.profiles;
+  activeId = pfStore.activeId;
   var saved = readSaved();
-  birthEl.value = saved || DEFAULT_BIRTH;
+  var firstKid = activeProfile();
+  birthEl.value = (firstKid && firstKid.birth) || saved || DEFAULT_BIRTH;
+  renderKids();
+  updateHeadSub();
   try {
     var t = new Date();
     birthEl.max = t.getFullYear() + '-' + (t.getMonth() + 1 < 10 ? '0' : '') + (t.getMonth() + 1) + '-' +
@@ -2824,7 +3359,16 @@
   loadWeather();
 
   birthEl.addEventListener('change', function () {
-    if (parseBirth(birthEl.value)) save(birthEl.value);
+    if (parseBirth(birthEl.value)) {
+      save(birthEl.value);
+      var p = activeProfile();
+      if (p && p.birth !== birthEl.value) {
+        p.birth = birthEl.value;
+        saveProfiles({ profiles: profiles, activeId: activeId });
+        renderKids();
+        updateHeadSub();
+      }
+    }
     render();
   });
   birthEl.addEventListener('input', function () {
