@@ -235,17 +235,6 @@
   .tab.active{background:var(--paper);color:var(--coral-deep);box-shadow:0 2px 8px rgba(120,95,70,.14)}
   .tab:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 
-  /* search */
-  .search-wrap{position:relative;margin-bottom:12px}
-  .search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none}
-  .search{
-    width:100%;height:48px;padding:0 14px 0 40px;
-    border:1px solid var(--line);border-radius:14px;background:var(--paper);
-    font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;
-  }
-  .search::placeholder{color:#B3A99D}
-  .search:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.14)}
-
   /* chips */
   .chips{
     display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;
@@ -669,11 +658,6 @@
               id="tab-outing" data-tab="outing">☕ 아이랑 갈 곳 실후기</button>
     </nav>
 
-    <div class="search-wrap">
-      <span class="search-ico" aria-hidden="true">🔍</span>
-      <input type="search" id="search" class="search" placeholder="예: 낙상, 구토, 신설동" aria-label="기록 검색" autocomplete="off">
-    </div>
-
     <div class="zone-wrap">
       <div class="zone-cap"><span>개월수 존</span><i>· 6개월 단위로 좁혀 보기</i></div>
       <div class="zones" id="zones" role="group" aria-label="개월수 존 필터"></div>
@@ -1078,7 +1062,6 @@
   var syncNoteEl = document.getElementById('sync-note');
   var countEl = document.getElementById('count');
   var noticeEl = document.getElementById('notice');
-  var searchEl = document.getElementById('search');
   var fabEl = document.getElementById('fab');
   var mainTabsEl = document.querySelector('.main-tabs');
   var viewGuideEl = document.getElementById('view-guide');
@@ -2510,11 +2493,6 @@
     render();
   });
 
-  searchEl.addEventListener('input', function () {
-    state.q = searchEl.value.trim().toLowerCase();
-    render();
-  });
-
   listEl.addEventListener('click', function (e) {
     var photoBtn = e.target.closest('[data-photo]');
     if (photoBtn) {
@@ -2643,7 +2621,6 @@
       state.filter = 'all';
       state.zone = 'all';
       state.q = '';
-      searchEl.value = '';
       renderZones();
       renderChips();
       render();
@@ -3002,7 +2979,6 @@
     state.tab = kind;
     state.filter = 'all';
     state.q = '';
-    searchEl.value = '';
     state.open[rec.id] = true;
 
     form.reset();
