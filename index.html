@@ -185,6 +185,38 @@
   .chip[data-filter="etc"].active{background:#8A8074;border-color:#8A8074;box-shadow:0 4px 12px rgba(138,128,116,.24)}
   .chip:focus-visible{outline:2px solid var(--coral-deep);outline-offset:2px}
 
+  /* 개월수 존 */
+  .zone-wrap{margin:0 0 4px}
+  .zone-cap{display:flex;align-items:baseline;gap:6px;margin:0 2px 7px;font-size:11.5px;font-weight:800;letter-spacing:-.2px;color:#7A7268}
+  .zone-cap i{font-style:normal;font-weight:700;font-size:10.5px;color:#B3A99D}
+  .zones{
+    display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .zones::-webkit-scrollbar{display:none}
+  .zone{
+    flex:0 0 auto;white-space:nowrap;border:1px solid #E7DDCE;background:#FFFDF9;
+    color:#756C61;font-size:12px;font-weight:800;letter-spacing:-.2px;
+    padding:8px 12px;border-radius:999px;cursor:pointer;
+  }
+  .zone.active{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff;box-shadow:0 3px 10px rgba(83,110,91,.24)}
+  .zone[data-zone="mine"]{border-color:#EBCFBD;background:#FDF1E9;color:#B4553E}
+  .zone[data-zone="mine"].active{background:var(--coral-deep);border-color:var(--coral-deep);color:#fff;box-shadow:0 3px 10px rgba(190,90,63,.26)}
+  .zone:focus-visible{outline:2px solid var(--coral-deep);outline-offset:2px}
+
+  .sync-note{
+    display:flex;gap:8px;align-items:center;justify-content:space-between;
+    background:#F4F7F8;border:1px solid #E2EAEE;border-radius:12px;
+    padding:9px 11px;margin:0 0 12px;font-size:11.5px;line-height:1.55;color:#6C7C86;
+  }
+  .sync-note.warn{background:#FFF6EC;border-color:#F1E1CD;color:#8A6A4C}
+  .sync-note b{color:#A1542F}
+  .sync-note button{
+    flex:0 0 auto;border:0;background:#E7EEF1;color:#415963;
+    font-size:11px;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;
+  }
+  .sync-note.warn button{background:#F5E2D0;color:#8A5A3C}
+
   .list-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
   .count{font-size:12.5px;font-weight:700;color:var(--muted)}
   .list-note{font-size:11px;color:#B3A99D}
@@ -211,6 +243,7 @@
   .badge-real{background:var(--coral-soft);color:var(--coral-deep);border-color:#F6D9CC}
   .badge-example{background:#F3EFE9;color:#948A7D;border-color:#E7DFD3}
   .badge-mine{background:var(--sage-soft);color:var(--sage-deep);border-color:#D9E5DB}
+  .badge-shared{background:#EAF1F6;color:#3E6C8A;border-color:#D6E4EE}
   .card-date{font-size:11.5px;color:#B3A99D;white-space:nowrap}
 
   .card h3{margin:0 0 9px;font-size:16.5px;line-height:1.4;font-weight:800;letter-spacing:-.4px}
@@ -291,6 +324,16 @@
   .mine-body{margin:0;font-size:14px;line-height:1.72;color:#5A5049}
   .info-line{margin-top:9px;font-size:13px;color:#6E665D}
   .mine-actions{display:flex;justify-content:flex-end;margin-top:10px}
+  .like-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .like-btn{
+    border:1px solid #F0D2C7;background:#FDF1EC;color:#B4553E;
+    font-size:12.5px;font-weight:800;letter-spacing:-.2px;padding:9px 13px;border-radius:999px;cursor:pointer;
+  }
+  .like-btn b{font-weight:800}
+  .like-btn:active{transform:scale(.98)}
+  .like-btn.liked{background:#F8DED4;border-color:#E9BEAC;color:#A2452D}
+  .author-line{margin:10px 0 0;font-size:11.5px;color:#9C9288}
+  .sync-line{margin:9px 0 0;font-size:11px;font-weight:700;color:#A9855C;background:#FBF3E7;border:1px dashed #EBD9C0;border-radius:9px;padding:6px 9px}
   .btn-del{
     background:transparent;border:1px solid #E7DFD3;color:#A2968A;
     font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;
@@ -354,6 +397,12 @@
     outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.13);
   }
   .row2{display:grid;grid-template-columns:104px 1fr;gap:10px}
+  .check-line{
+    display:flex !important;align-items:center;gap:8px;margin:14px 0 0 !important;
+    font-size:12px !important;font-weight:700 !important;color:#7A7268 !important;
+    background:#F8F3EB;border:1px solid #EFE5D7;border-radius:12px;padding:10px 12px;cursor:pointer;
+  }
+  .check-line input{width:16px;height:16px;accent-color:var(--sage-deep);flex:0 0 auto}
 
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F4EDE3;padding:4px;border-radius:14px}
   .seg-item{position:relative;display:block;margin:0 !important}
@@ -448,7 +497,14 @@
     <input type="search" id="search" class="search" placeholder="예: 낙상, 구토, 신설동" aria-label="기록 검색" autocomplete="off">
   </div>
 
+  <div class="zone-wrap">
+    <div class="zone-cap"><span>개월수 존</span><i>· 6개월 단위로 좁혀 보기</i></div>
+    <div class="zones" id="zones" role="group" aria-label="개월수 존 필터"></div>
+  </div>
+
   <div class="chips" id="chips" role="group" aria-label="필터"></div>
+
+  <div class="sync-note" id="sync-note" hidden></div>
 
   <div class="list-head">
     <span class="count" id="count"></span>
@@ -466,7 +522,7 @@
       <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털 E-Gen</a> ·
       <a href="https://soulfather.tistory.com" target="_blank" rel="noopener">다미아빠 블로그</a>
     </p>
-    <p class="foot-small">직접 추가한 기록은 이 브라우저(localStorage)에만 저장됩니다. 브라우저 기록을 지우거나 다른 기기에서 열면 함께 사라져요.</p>
+    <p class="foot-small">내가 추가한 기록은 이 기기(localStorage)에 저장되고, 체크를 풀면 공유 DB(Supabase)에도 함께 올라가 다른 부모가 볼 수 있어요. <b>공유 기록</b>은 다른 부모가 남긴 실제 기록입니다.</p>
   </footer>
 
 </div>
@@ -476,7 +532,7 @@
 <div class="overlay" id="overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <h2 id="sheet-title">내 기록 추가</h2>
-    <p class="sheet-sub">이 기기에만 저장돼요. 실제로 겪은 일을 시간 순서대로 적어 두면 다음에 같은 일이 생겼을 때 가장 빠른 참고가 됩니다.</p>
+    <p class="sheet-sub">실제로 겪은 일을 시간 순서대로 적어 두면 다음에 같은 일이 생겼을 때 가장 빠른 참고가 됩니다. 저장하면 이 기기와 공유 DB에 함께 남아 다른 부모에게도 도움이 돼요.</p>
     <form id="form" novalidate>
       <label>구분</label>
       <div class="seg">
@@ -498,6 +554,9 @@
         </div>
       </div>
 
+      <label for="f-author">작성자 닉네임 (선택)</label>
+      <input id="f-author" name="author" type="text" maxlength="20" placeholder="비워 두면 '익명 부모'로 표시돼요" autocomplete="nickname">
+
       <div id="place-field" hidden>
         <label for="f-place">장소명</label>
         <input id="f-place" name="place" type="text" placeholder="예: 신설동 메이크데이 카페" autocomplete="off">
@@ -508,6 +567,8 @@
 
       <label for="f-link">링크 (선택)</label>
       <input id="f-link" name="link" type="url" placeholder="https://soulfather.tistory.com/..." autocomplete="off">
+
+      <label class="check-line"><input type="checkbox" id="f-local" name="local"> 이 기기에만 저장 (공유 DB에 올리지 않기)</label>
 
       <div class="sheet-actions">
         <button type="button" class="btn-ghost" id="cancel">닫기</button>
@@ -718,12 +779,34 @@
     '</div>';
 
   var STORE_KEY = 'damiParentingNote.v1';
+  var LIKE_KEY = 'damiParentingNote.likes.v1';
+  var AUTHOR_KEY = 'damiParentingNote.author.v1';
+  var BIRTH_KEY = 'damiBabyBirth.v1';
   var memoryStore = [];
-  var state = { tab: 'incident', filter: 'all', q: '', open: { 'real-fall': true, 'real-makeday': true } };
+  var state = {
+    tab: 'incident', filter: 'all', zone: 'all', q: '',
+    open: { 'real-fall': true, 'real-makeday': true },
+    shared: [], sharedState: 'idle', sharedErr: ''
+  };
+
+  /* ── Supabase 공유 DB (브라우저용 공개 Publishable 키 + RLS) ── */
+  var SB_URL = 'https://rqfazwivtimpuipuggmp.supabase.co';
+  var SB_KEY = 'sb_publishable_NLzopt_kGPQq87vA6Em-Ug_Ao8ItFEM';
+  var SB_POSTS = SB_URL + '/rest/v1/aseonggil_posts';
+  var SB_LIKE = SB_URL + '/rest/v1/rpc/like_aseonggil_post';
+  var SB_SELECT = 'id,kind,tag,months,title,body,place,author,likes,created_at';
+
+  /* 6개월 단위 개월수 존 */
+  var ZONES = [
+    { id: 'z1', label: '1~6개월', min: 0, max: 6 },
+    { id: 'z7', label: '7~12개월', min: 7, max: 12 },
+    { id: 'z13', label: '13~18개월', min: 13, max: 18 },
+    { id: 'z19', label: '19~24개월', min: 19, max: 24 },
+    { id: 'z25', label: '25~36개월+', min: 25, max: 999 }
+  ];
 
   var FILTERS = [
     { id: 'all', label: '전체' },
-    { id: 'age', label: '24~36개월' },
     { id: 'daily', label: '일상' },
     { id: 'etc', label: '기타' },
     { id: 'fall', label: '낙상·충격', tab: 'incident' },
@@ -734,6 +817,8 @@
   /* ── DOM ── */
   var listEl = document.getElementById('list');
   var chipsEl = document.getElementById('chips');
+  var zonesEl = document.getElementById('zones');
+  var syncNoteEl = document.getElementById('sync-note');
   var countEl = document.getElementById('count');
   var noticeEl = document.getElementById('notice');
   var searchEl = document.getElementById('search');
@@ -743,6 +828,8 @@
   var titleEl = document.getElementById('f-title');
   var monthsEl = document.getElementById('f-months');
   var tagEl = document.getElementById('f-tag');
+  var authorEl = document.getElementById('f-author');
+  var localOnlyEl = document.getElementById('f-local');
   var bodyEl = document.getElementById('f-body');
   var placeEl = document.getElementById('f-place');
   var placeField = document.getElementById('place-field');
@@ -784,8 +871,225 @@
       body: r.body || '',
       place: r.place || '',
       link: r.link || '',
+      author: r.author || '익명 부모',
+      likes: typeof r.likes === 'number' ? r.likes : 0,
+      remoteId: r.remoteId || '',
+      pendingShare: !!r.pendingShare,
       createdAt: r.createdAt || 0
     };
+  }
+
+  /* ── 공유 DB 읽기·쓰기 ── */
+  function sbHeaders(extra) {
+    var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Accept': 'application/json' };
+    if (extra) { for (var k in extra) { if (extra.hasOwnProperty(k)) h[k] = extra[k]; } }
+    return h;
+  }
+
+  function sbDate(v) {
+    var t = Date.parse(v);
+    if (!t) return '';
+    var d = new Date(t);
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '.' + (m < 10 ? '0' + m : m) + '.' + (day < 10 ? '0' + day : day);
+  }
+
+  function normalizeRemote(row) {
+    row = row || {};
+    var months = typeof row.months === 'number' ? row.months : (parseInt(row.months, 10) || 0);
+    var body = row.body || '';
+    return {
+      id: 's-' + (row.id || Math.random().toString(36).slice(2, 8)),
+      remoteId: row.id || '',
+      kind: row.kind === 'place' ? 'outing' : 'incident',
+      badge: 'shared',
+      date: sbDate(row.created_at),
+      title: row.title || '(제목 없음)',
+      months: months,
+      tags: row.tag ? [row.tag] : ['기타'],
+      summary: body.length > 64 ? body.slice(0, 64) + '…' : body,
+      body: body,
+      place: row.place || '',
+      author: row.author || '익명 부모',
+      likes: typeof row.likes === 'number' ? row.likes : (parseInt(row.likes, 10) || 0),
+      link: '',
+      createdAt: Date.parse(row.created_at) || 0
+    };
+  }
+
+  function recKey(r) {
+    return (r.kind || '') + '|' + String(r.title || '').trim() + '|' + (parseInt(r.months, 10) || 0);
+  }
+
+  function sharedRecords() {
+    var locals = loadUser();
+    var remoteIds = {}, keys = {};
+    locals.forEach(function (l) {
+      if (l.remoteId) remoteIds[l.remoteId] = true;
+      keys[recKey(l)] = true;
+    });
+    SEED.forEach(function (s) { keys[recKey(s)] = true; });
+    return state.shared.filter(function (r) {
+      if (r.remoteId && remoteIds[r.remoteId]) return false;
+      return !keys[recKey(r)];   // 내 기록·내장 샘플과 중복되지 않게
+    });
+  }
+
+  function fetchShared() {
+    if (state.sharedState === 'loading') return;
+    state.sharedState = 'loading';
+    state.sharedErr = '';
+    renderSyncNote();
+    var url = SB_POSTS + '?select=' + encodeURIComponent(SB_SELECT) + '&order=created_at.desc&limit=100';
+    var ctrl = null;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    var timer = setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+    }, 9000);
+    fetch(url, { headers: sbHeaders(), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+        return res.json();
+      })
+      .then(function (rows) {
+        state.shared = (Array.isArray(rows) ? rows : []).map(normalizeRemote);
+        state.sharedState = 'ok';
+      })
+      .catch(function (err) {
+        state.shared = [];
+        state.sharedState = 'error';
+        state.sharedErr = (err && err.status) ? ('HTTP ' + err.status) : '네트워크 오류';
+      })
+      .then(function () {
+        clearTimeout(timer);
+        renderSyncNote();
+        render();
+      });
+  }
+
+  function shareRecord(rec) {
+    var payload = {
+      kind: rec.kind === 'outing' ? 'place' : 'incident',
+      tag: (rec.tags && rec.tags[0]) || '기타',
+      months: rec.months,
+      title: rec.title,
+      body: rec.body,
+      place: rec.place || '',
+      author: rec.author || '익명 부모'
+    };
+    return fetch(SB_POSTS, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+      return res.json();
+    }).then(function (rows) {
+      var row = Array.isArray(rows) ? rows[0] : rows;
+      if (!row || !row.id) throw new Error('응답에 id가 없어요');
+      var list = loadUser();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === rec.id) {
+          list[i].remoteId = row.id;
+          list[i].likes = typeof row.likes === 'number' ? row.likes : 0;
+          list[i].pendingShare = false;
+          list[i].date = sbDate(row.created_at) || list[i].date;
+          break;
+        }
+      }
+      saveUser(list);
+      state.shared.unshift(normalizeRemote(row));
+      state.sharedState = 'ok';
+      return row;
+    });
+  }
+
+  function pushShared(rec) {
+    shareRecord(rec).then(function () {
+      renderSyncNote();
+      render();
+      toast('공유 DB에 저장했어요 · 다른 부모도 볼 수 있어요');
+    }).catch(function () {
+      var list = loadUser();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === rec.id) { list[i].pendingShare = true; break; }
+      }
+      saveUser(list);
+      renderSyncNote();
+      render();
+      toast('공유 DB에 못 올렸어요 · 이 기기에는 저장했어요');
+    });
+  }
+
+  function pendingRecords() {
+    return loadUser().filter(function (r) { return r.pendingShare; });
+  }
+
+  function retryPending() {
+    var pending = pendingRecords();
+    if (!pending.length) return;
+    var i = 0;
+    function next() {
+      if (i >= pending.length) {
+        renderSyncNote();
+        render();
+        toast('이 기기에만 있던 기록을 공유 DB에 올렸어요');
+        return;
+      }
+      shareRecord(pending[i++]).then(next).catch(function () {
+        renderSyncNote();
+        render();
+        toast('아직 공유 DB에 올리지 못했어요');
+      });
+    }
+    next();
+  }
+
+  /* ── 공감(도움이 됐어요) ── */
+  function likedMap() {
+    try {
+      var raw = window.localStorage.getItem(LIKE_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+
+  function markLiked(pid) {
+    var o = likedMap();
+    o[pid] = 1;
+    try { window.localStorage.setItem(LIKE_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+
+  function sendLike(pid) {
+    return fetch(SB_LIKE, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ post_id: pid })
+    }).then(function (res) {
+      if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+      return res.json();
+    }).then(function (n) {
+      var c = (typeof n === 'number') ? n : parseInt(n, 10);
+      return isNaN(c) ? null : c;
+    });
+  }
+
+  function applyLike(pid, count) {
+    var i;
+    for (i = 0; i < state.shared.length; i++) {
+      if (state.shared[i].remoteId === pid) {
+        state.shared[i].likes = (count == null) ? (state.shared[i].likes + 1) : count;
+      }
+    }
+    var list = loadUser();
+    var changed = false;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].remoteId === pid) {
+        list[i].likes = (count == null) ? ((list[i].likes || 0) + 1) : count;
+        changed = true;
+      }
+    }
+    if (changed) saveUser(list);
   }
 
   /* ── 유틸 ── */
@@ -817,13 +1121,50 @@
 
   /* ── 필터/검색 ── */
   function allRecords() {
-    return loadUser().concat(SEED);
+    return loadUser().concat(sharedRecords(), SEED);
+  }
+
+  function babyMonths() {
+    var v = '';
+    try {
+      var el = document.getElementById('birth');
+      v = (el && el.value) || window.localStorage.getItem(BIRTH_KEY) || '';
+    } catch (e) { v = ''; }
+    var p = String(v).split('-');
+    if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), mo = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !mo || !d) return null;
+    var now = new Date();
+    var m = (now.getFullYear() - y) * 12 + (now.getMonth() - (mo - 1));
+    if (now.getDate() < d) m -= 1;
+    return m < 0 ? 0 : m;
+  }
+
+  function zoneOf(months) {
+    for (var i = 0; i < ZONES.length; i++) {
+      if (months >= ZONES[i].min && months <= ZONES[i].max) return ZONES[i];
+    }
+    return ZONES[ZONES.length - 1];
+  }
+
+  function matchZone(rec) {
+    if (state.zone === 'all') return true;
+    var m = (typeof rec.months === 'number') ? rec.months : (parseInt(rec.months, 10) || 0);
+    if (state.zone === 'mine') {
+      var bm = babyMonths();
+      if (bm === null) return true;
+      var bz = zoneOf(bm);
+      return m >= bz.min && m <= bz.max;
+    }
+    for (var i = 0; i < ZONES.length; i++) {
+      if (ZONES[i].id === state.zone) return m >= ZONES[i].min && m <= ZONES[i].max;
+    }
+    return true;
   }
 
   function matchFilter(rec) {
     var f = state.filter;
     if (f === 'all') return true;
-    if (f === 'age') return rec.months >= 24 && rec.months <= 36;
     if (f === 'fall') return rec.tags.indexOf('낙상·충격') > -1;
     if (f === 'fever') return rec.tags.indexOf('구토·열') > -1;
     if (f === 'outing') return rec.tags.indexOf('카페·외출') > -1;
@@ -834,7 +1175,7 @@
 
   function haystack(rec) {
     var parts = [rec.title, rec.summary, (rec.tags || []).join(' '), rec.body || '',
-                 rec.date || '', rec.months + '개월', rec.place || ''];
+                 rec.date || '', rec.months + '개월', rec.place || '', rec.author || ''];
     if (rec.place && typeof rec.place === 'object') {
       parts.push(rec.place.name || '', rec.place.area || '', rec.place.kind || '');
       parts.push((rec.place.checks || []).join(' '));
@@ -858,7 +1199,19 @@
   function badgeHTML(badge) {
     if (badge === 'real') return '<span class="badge badge-real">다미아빠 기록</span>';
     if (badge === 'mine') return '<span class="badge badge-mine">내 기록</span>';
+    if (badge === 'shared') return '<span class="badge badge-shared">공유 기록</span>';
     return '<span class="badge badge-example">예시 기록</span>';
+  }
+
+  function likeHTML(rec) {
+    if (!rec.remoteId) return '';
+    var liked = !!likedMap()[rec.remoteId];
+    var n = (typeof rec.likes === 'number') ? rec.likes : (parseInt(rec.likes, 10) || 0);
+    return '<div class="like-row">' +
+      '<button type="button" class="like-btn' + (liked ? ' liked' : '') + '" data-like="' + esc(rec.remoteId) + '"' +
+        ' aria-pressed="' + (liked ? 'true' : 'false') + '">' +
+        (liked ? '❤ 공감했어요' : '🤍 도움이 됐어요') + ' <b>' + n + '</b></button>' +
+    '</div>';
   }
 
   function metaClass(t) {
@@ -926,6 +1279,7 @@
 
   function cardHTML(rec) {
     var isMine = rec.badge === 'mine';
+    var isShared = rec.badge === 'shared';
     var isOpen = isMine ? true : !!state.open[rec.id];
     var extra = '';
 
@@ -933,7 +1287,14 @@
       extra = '<p class="mine-body">' + esc(rec.body).replace(/\n/g, '<br>') + '</p>' +
         (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
         (safeLink(rec.link) ? '<a class="link-btn" href="' + esc(safeLink(rec.link)) + '" target="_blank" rel="noopener">링크 열기 →</a>' : '') +
+        likeHTML(rec) +
+        (rec.pendingShare ? '<p class="sync-line">이 기기에만 저장됨 · 공유 DB에 아직 안 올라감</p>' : '') +
         '<div class="mine-actions"><button type="button" class="btn-del" data-del="' + esc(rec.id) + '">이 기록 삭제</button></div>';
+    } else if (isShared) {
+      extra = '<p class="mine-body">' + esc(rec.body).replace(/\n/g, '<br>') + '</p>' +
+        (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
+        likeHTML(rec) +
+        '<p class="author-line">작성자 · ' + esc(rec.author) + ' · 공유 DB 기록</p>';
     } else if (rec.kind === 'incident') {
       extra = officialHTML(rec.official) + logHTML(rec.log, rec.badge === 'real' ? '다미아빠 기록' : '예시 기록');
     } else {
@@ -949,18 +1310,18 @@
         '<span class="card-date">' + esc(rec.date) + '</span></div>' +
       '<h3>' + esc(rec.title) + '</h3>' +
       metasHTML(rec) +
-      (isMine ? '' : '<p class="summary">' + esc(rec.summary) + '</p>') +
+      ((isMine) ? '' : '<p class="summary">' + esc(rec.summary) + '</p>') +
       '<div class="card-extra">' + extra + '</div>' +
-      (isMine ? '' : '<button type="button" class="btn-more" aria-expanded="' + isOpen + '">' +
+      ((isMine) ? '' : '<button type="button" class="btn-more" aria-expanded="' + isOpen + '">' +
         (isOpen ? '접기 ▴' : '자세히 보기 ▾') + '</button>') +
     '</article>';
   }
 
   function noticeHTML(tab) {
     if (tab === 'outing') {
-      return '<span><b>실후기</b>는 다미아빠가 직접 다녀온 기록이고, <b>예시 기록</b>은 앱 구성을 보여 주기 위한 가상 사례입니다.</span>';
+      return '<span><b>실후기</b>는 다미아빠가 직접 다녀온 기록이고, <b>예시 기록</b>은 앱 구성을 보여 주기 위한 가상 사례입니다. <b>공유 기록</b>은 다른 부모가 공유 DB에 남긴 기록이에요.</span>';
     }
-    return '<span><b>공식 기준</b>을 먼저 보고, 아래 <b>실제 경과</b>를 참고하세요. 이 노트는 부모의 기록이며 진단을 대신하지 않습니다. 위험 신호가 보이면 <b>119</b> 또는 가까운 응급실로.</span>';
+    return '<span><b>공식 기준</b>을 먼저 보고, 아래 <b>실제 경과</b>를 참고하세요. <b>공유 기록</b>은 다른 부모가 공유 DB에 남긴 기록이며 진단을 대신하지 않습니다. 위험 신호가 보이면 <b>119</b> 또는 가까운 응급실로.</span>';
   }
 
   function emptyHTML() {
@@ -973,10 +1334,19 @@
 
   function render() {
     var recs = allRecords().filter(function (r) { return r.kind === state.tab; })
+      .filter(matchZone)
       .filter(matchFilter)
       .filter(function (r) { return !state.q || haystack(r).indexOf(state.q) > -1; });
 
-    countEl.textContent = recs.length + '개의 기록';
+    var zoneLabel = '';
+    if (state.zone !== 'all') {
+      var z = (state.zone === 'mine') ? (function () {
+        var bm = babyMonths();
+        return bm === null ? null : { label: '내 아기 존 · ' + bm + '개월' };
+      })() : ZONES.filter(function (x) { return x.id === state.zone; })[0];
+      if (z) zoneLabel = ' · ' + z.label;
+    }
+    countEl.textContent = recs.length + '개의 기록' + zoneLabel;
     noticeEl.innerHTML = noticeHTML(state.tab);
 
     if (!recs.length) {
@@ -991,6 +1361,48 @@
       blocks.push(AD_HTML);
     }
     listEl.innerHTML = blocks.join('');
+  }
+
+  function renderZones() {
+    if (!zonesEl) return;
+    var bm = babyMonths();
+    if (state.zone === 'mine' && bm === null) state.zone = 'all';
+    var html = '<button type="button" class="zone' + (state.zone === 'all' ? ' active' : '') +
+      '" data-zone="all" aria-pressed="' + (state.zone === 'all') + '">전체 보기</button>';
+    html += ZONES.map(function (z) {
+      var on = state.zone === z.id;
+      return '<button type="button" class="zone' + (on ? ' active' : '') + '" data-zone="' + z.id +
+        '" aria-pressed="' + on + '">' + z.label + '</button>';
+    }).join('');
+    if (bm !== null) {
+      var onMine = state.zone === 'mine';
+      html += '<button type="button" class="zone' + (onMine ? ' active' : '') + '" data-zone="mine" aria-pressed="' +
+        onMine + '">내 아기 존 · ' + bm + '개월</button>';
+    }
+    zonesEl.innerHTML = html;
+  }
+
+  function renderSyncNote() {
+    if (!syncNoteEl) return;
+    var html = '', cls = '';
+    var pending = pendingRecords().length;
+    if (state.sharedState === 'loading') {
+      html = '<span>공유 DB에서 다른 부모의 기록을 불러오는 중…</span>';
+    } else if (state.sharedState === 'error') {
+      cls = ' warn';
+      html = '<span><b>공유 기록을 불러오지 못했어요' + (state.sharedErr ? ' (' + esc(state.sharedErr) + ')' : '') +
+        '.</b> 내 기록은 이 기기에 저장돼요.</span>' +
+        '<button type="button" id="retry-shared">다시 시도</button>';
+    } else if (pending) {
+      cls = ' warn';
+      html = '<span>이 기기에만 저장된 기록 ' + pending + '개가 아직 공유 DB에 안 올라갔어요.</span>' +
+        '<button type="button" id="retry-shared">공유 DB에 올리기</button>';
+    } else if (state.shared.length) {
+      html = '<span>공유 기록 ' + state.shared.length + '개를 불러왔어요 · 다른 부모의 실제 기록</span>';
+    }
+    syncNoteEl.innerHTML = html;
+    syncNoteEl.className = 'sync-note' + cls;
+    syncNoteEl.hidden = !html;
   }
 
   function renderChips() {
@@ -1026,6 +1438,20 @@
     if (btn) setTab(btn.getAttribute('data-tab'));
   });
 
+  zonesEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.zone');
+    if (!btn) return;
+    var z = btn.getAttribute('data-zone');
+    state.zone = (z === 'all') ? 'all' : (state.zone === z ? 'all' : z);
+    renderZones();
+    render();
+  });
+
+  syncNoteEl.addEventListener('click', function (e) {
+    if (!e.target.closest('#retry-shared')) return;
+    if (pendingRecords().length) retryPending(); else fetchShared();
+  });
+
   chipsEl.addEventListener('click', function (e) {
     var btn = e.target.closest('.chip');
     if (!btn) return;
@@ -1046,6 +1472,23 @@
   });
 
   listEl.addEventListener('click', function (e) {
+    var likeBtn = e.target.closest('[data-like]');
+    if (likeBtn) {
+      var pid = likeBtn.getAttribute('data-like');
+      if (!pid || likedMap()[pid] || likeBtn.disabled) return;
+      likeBtn.disabled = true;
+      sendLike(pid).then(function (count) {
+        markLiked(pid);
+        applyLike(pid, count);
+        render();
+        toast('공감을 남겼어요 · 도움이 됐어요');
+      }).catch(function () {
+        likeBtn.disabled = false;
+        toast('공감을 남기지 못했어요 · 잠시 뒤 다시');
+      });
+      return;
+    }
+
     var more = e.target.closest('.btn-more');
     if (more) {
       var card = more.closest('.card');
@@ -1060,7 +1503,7 @@
     var del = e.target.closest('[data-del]');
     if (del) {
       var rid = del.getAttribute('data-del');
-      if (window.confirm('이 기록을 삭제할까요? 되돌릴 수 없어요.')) {
+      if (window.confirm('이 기기에서 이 기록을 삭제할까요? 공유 DB에 올린 기록은 다른 기기에서 계속 보여요.')) {
         var next = loadUser().filter(function (r) { return r.id !== rid; });
         saveUser(next);
         render();
@@ -1071,8 +1514,10 @@
 
     if (e.target.closest('#reset')) {
       state.filter = 'all';
+      state.zone = 'all';
       state.q = '';
       searchEl.value = '';
+      renderZones();
       renderChips();
       render();
     }
@@ -1091,6 +1536,11 @@
   }
 
   function openSheet() {
+    var bm = babyMonths();
+    monthsEl.value = (bm === null ? 29 : bm);
+    if (authorEl && !authorEl.value) {
+      try { authorEl.value = window.localStorage.getItem(AUTHOR_KEY) || ''; } catch (e) {}
+    }
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(function () { titleEl.focus(); }, 120);
@@ -1122,6 +1572,8 @@
     var tag = tagEl.value || '기타';
     var place = placeEl.value.trim();
     var link = linkEl.value.trim();
+    var author = (authorEl && authorEl.value.trim()) || '익명 부모';
+    var localOnly = !!(localOnlyEl && localOnlyEl.checked);
 
     if (!title) { toast('제목을 적어 주세요'); titleEl.focus(); return; }
     if (!body) { toast('내용을 적어 주세요'); bodyEl.focus(); return; }
@@ -1138,12 +1590,19 @@
       body: body,
       place: place,
       link: link,
+      author: author,
+      likes: 0,
+      remoteId: '',
+      pendingShare: false,
       createdAt: Date.now()
     };
 
     var list = loadUser();
     list.unshift(rec);
     var saved = saveUser(list);
+    if (author !== '익명 부모') {
+      try { window.localStorage.setItem(AUTHOR_KEY, author); } catch (e) {}
+    }
 
     state.tab = kind;
     state.filter = 'all';
@@ -1158,14 +1617,41 @@
     updateTabs();
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    toast(saved ? '기록을 저장했어요' : '추가했어요 (이 브라우저는 저장이 제한돼요)');
+
+    if (localOnly) {
+      toast(saved ? '이 기기에만 저장했어요' : '추가했어요 (이 브라우저는 저장이 제한돼요)');
+    } else {
+      toast(saved ? '기기에 저장하고 공유 DB에 올리는 중…' : '공유 DB에 올리는 중…');
+      pushShared(rec);
+    }
   });
 
   /* ── 시작 ── */
+  renderZones();
   renderChips();
   syncKind();
   updateTabs();
+  renderSyncNote();
   render();
+  fetchShared();
+
+  /* 생년월일 가이드가 값을 넣은 뒤 '내 아기 존'을 다시 그림 */
+  setTimeout(function () { renderZones(); render(); }, 0);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { renderZones(); render(); });
+  }
+  window.addEventListener('load', function () { renderZones(); render(); });
+  (function () {
+    var bEl = document.getElementById('birth');
+    if (!bEl) return;
+    function onBirth() {
+      if (state.zone === 'mine' && babyMonths() === null) state.zone = 'all';
+      renderZones();
+      render();
+    }
+    bEl.addEventListener('change', onBirth);
+    bEl.addEventListener('input', onBirth);
+  })();
 })();
 </script>
 
