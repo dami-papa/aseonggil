@@ -1266,6 +1266,33 @@
     });
   }
 
+  /* 서버 목록에 더 이상 없는 내 공유 글은 서버에서 지워진 것이므로 기기에서도 정리한다.
+     목록이 limit(100) 미만일 때만 '전체 목록'으로 보고 판단한다.
+     remoteId 없는 이 기기 전용 글과 pendingShare 글은 건드리지 않는다. */
+  function pruneRemovedShared(rows) {
+    var alive = {};
+    var i;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].id) alive[String(rows[i].id)] = 1;
+    }
+    var list = loadUser();
+    var kept = [];
+    var removed = 0;
+    for (i = 0; i < list.length; i++) {
+      var rec = list[i];
+      if (rec && rec.remoteId && !rec.pendingShare && !alive[String(rec.remoteId)]) {
+        removed++;
+        delete commentState.open['l:' + rec.id];
+        continue;
+      }
+      kept.push(rec);
+    }
+    if (!removed) return;
+    if (saveUser(kept)) {
+      try { console.info('[아성길] 서버에서 지워진 내 공유 글 ' + removed + '건을 기기에서도 정리했어요.'); } catch (e) {}
+    }
+  }
+
   function fetchShared() {
     if (state.sharedState === 'loading') return;
     state.sharedState = 'loading';
@@ -1285,6 +1312,7 @@
       .then(function (rows) {
         state.shared = (Array.isArray(rows) ? rows : []).map(normalizeRemote);
         state.sharedState = 'ok';
+        if (Array.isArray(rows) && rows.length < 100) pruneRemovedShared(rows);
       })
       .catch(function (err) {
         state.shared = [];
