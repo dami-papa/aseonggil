@@ -2443,6 +2443,7 @@
      ═══════════════════════════════════════════ */
   var kidsEl = document.getElementById('kids');
   var headSubEl = document.querySelector('.head-sub');
+  var eyebrowEl = document.querySelector('.eyebrow');
   var kidOverlay = document.getElementById('kid-overlay');
   var kidRowsEl = document.getElementById('kid-rows');
   var kidWarnEl = document.getElementById('kid-warn');
@@ -2533,7 +2534,16 @@
     kidsEl.innerHTML = html;
   }
 
+  /* 상단 eyebrow: 활성 아이 이름에 맞춰 '{이름}의 육아 기록' (이름이 없으면 '우리 아이 육아 기록') */
+  function updateEyebrow() {
+    if (!eyebrowEl) return;
+    var p = activeProfile();
+    var name = (p && p.name) ? String(p.name).trim() : '';
+    eyebrowEl.textContent = name ? (name + '의 육아 기록') : '우리 아이 육아 기록';
+  }
+
   function updateHeadSub() {
+    updateEyebrow();
     if (!headSubEl) return;
     var p = activeProfile();
     if (!p) return;
