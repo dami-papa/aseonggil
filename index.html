@@ -726,7 +726,7 @@
       <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털 E-Gen</a> ·
       <a href="https://soulfather.tistory.com" target="_blank" rel="noopener">다미아빠 블로그</a>
     </p>
-    <p class="foot-small">내가 추가한 기록은 이 기기(localStorage)에 저장되고, 체크를 풀면 공유 DB(Supabase)에도 함께 올라가 다른 부모가 볼 수 있어요. 공유한 글은 저장할 때 정한 <b>삭제용 비밀번호 4자리</b>를 아는 사람만 지울 수 있습니다. <b>공유 기록</b>은 다른 부모가 남긴 실제 기록입니다.</p>
+    <p class="foot-small">내가 추가한 기록은 이 기기(localStorage)에 저장되고, 체크를 풀면 공유 DB(Supabase)에도 함께 올라가 다른 부모가 볼 수 있어요. 공유한 글은 저장할 때 정한 <b>수정·삭제용 비밀번호 4자리</b>를 아는 사람만 고치거나 지울 수 있습니다. <b>공유 기록</b>은 다른 부모가 남긴 실제 기록입니다.</p>
   </footer>
 
 </div>
@@ -765,10 +765,10 @@
       <p class="edit-author" id="edit-author-note" hidden></p>
 
       <div id="pin-field">
-        <label for="f-pin" id="f-pin-label">삭제용 비밀번호 4자리 (선택)</label>
+        <label for="f-pin" id="f-pin-label">수정·삭제용 비밀번호 4자리 (선택)</label>
         <input id="f-pin" name="pin" type="password" maxlength="4" inputmode="numeric"
-               placeholder="공유한 글을 지울 때 쓸 숫자 4자리" autocomplete="off" aria-describedby="f-pin-help">
-        <p class="pin-msg" id="f-pin-help" style="color:#9C9288">공유 DB에 올린 글을 지울 때 필요해요. 비워 두어도 저장할 수 있습니다.</p>
+               placeholder="공유한 글을 고치거나 지울 때 쓸 숫자 4자리" autocomplete="off" aria-describedby="f-pin-help">
+        <p class="pin-msg" id="f-pin-help" style="color:#9C9288">공유 DB에 올린 글을 고치거나 지울 때 필요해요. 비워 두어도 저장할 수 있습니다.</p>
       </div>
 
       <div id="place-field" hidden>
@@ -820,10 +820,10 @@
 <div class="overlay" id="pin-overlay" hidden>
   <div class="sheet pin-sheet" role="dialog" aria-modal="true" aria-labelledby="pin-title">
     <h2 id="pin-title">글 삭제</h2>
-    <p class="sheet-sub" id="pin-sub">삭제용 비밀번호 4자리를 넣어 주세요.</p>
+    <p class="sheet-sub" id="pin-sub">수정·삭제용 비밀번호 4자리를 넣어 주세요.</p>
     <form id="pin-form" novalidate>
       <input class="pin-input" id="pin-input" name="pin" type="password" inputmode="numeric"
-             maxlength="4" autocomplete="off" aria-label="삭제용 비밀번호 4자리">
+             maxlength="4" autocomplete="off" aria-label="수정·삭제용 비밀번호 4자리">
       <p class="pin-msg" id="pin-msg" hidden></p>
       <div class="sheet-actions">
         <button type="button" class="btn-ghost" id="pin-cancel">닫기</button>
@@ -1522,8 +1522,8 @@
     pinInput.value = '';
     pinMsg('');
     pinSubEl.textContent = (mode === 'mine')
-      ? '공유 DB에 올라간 내 글을 지웁니다. 저장할 때 정한 삭제용 비밀번호 4자리를 넣어 주세요.'
-      : '이 공유 기록을 지웁니다. 글을 올린 부모가 정한 삭제용 비밀번호 4자리를 넣어 주세요.';
+      ? '공유 DB에 올라간 내 글을 지웁니다. 저장할 때 정한 수정·삭제용 비밀번호 4자리를 넣어 주세요.'
+      : '이 공유 기록을 지웁니다. 글을 올린 부모가 정한 수정·삭제용 비밀번호 4자리를 넣어 주세요.';
     pinLocalBtn.hidden = !(mode === 'mine' && !(rec && rec.pin));
     pinOverlay.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -2755,7 +2755,7 @@
     var remote = (mode === 'mine' || mode === 'shared');
     if (sheetTitleEl) sheetTitleEl.textContent = editing ? '기록 수정' : '내 기록 추가';
     if (sheetSubEl) sheetSubEl.textContent = editing
-      ? '제목·내용·상황·개월수를 고칠 수 있어요. 공유 DB에 올린 기록은 올릴 때 정한 수정용 비밀번호 4자리가 있어야 저장돼요.'
+      ? '제목·내용·상황·개월수를 고칠 수 있어요. 공유 DB에 올린 기록은 올릴 때 정한 수정·삭제용 비밀번호 4자리가 있어야 저장돼요.'
       : '실제로 겪은 일을 시간 순서대로 적어 두면 다음에 같은 일이 생겼을 때 가장 빠른 참고가 됩니다. 저장하면 이 기기와 공유 DB에 함께 남아 다른 부모에게도 도움이 돼요.';
     if (localFieldEl) localFieldEl.hidden = editing;
     if (linkFieldEl) linkFieldEl.hidden = editing;
@@ -2765,11 +2765,11 @@
       authorNoteEl.textContent = remote ? ('작성자 · ' + ((rec && rec.author) || '익명 부모') + ' (그대로 유지돼요)') : '';
     }
     if (pinFieldEl) pinFieldEl.hidden = (mode === 'local');
-    if (pinLabelEl) pinLabelEl.textContent = editing ? '수정용 비밀번호 4자리' : '삭제용 비밀번호 4자리 (선택)';
-    if (pinEl) pinEl.setAttribute('placeholder', editing ? '글을 올릴 때 정한 숫자 4자리' : '공유한 글을 지울 때 쓸 숫자 4자리');
+    if (pinLabelEl) pinLabelEl.textContent = editing ? '수정·삭제용 비밀번호 4자리' : '수정·삭제용 비밀번호 4자리 (선택)';
+    if (pinEl) pinEl.setAttribute('placeholder', editing ? '글을 올릴 때 정한 숫자 4자리' : '공유한 글을 고치거나 지울 때 쓸 숫자 4자리');
     if (pinHelpEl) pinHelpEl.textContent = editing
       ? '글을 올릴 때 정한 비밀번호와 같아야 수정할 수 있어요. 비밀번호 없이 올린 글은 수정할 수 없어요.'
-      : '공유 DB에 올린 글을 지울 때 필요해요. 비워 두어도 저장할 수 있습니다.';
+      : '공유 DB에 올린 글을 고치거나 지울 때 필요해요. 비워 두어도 저장할 수 있습니다.';
     if (submitBtnEl) {
       submitBtnEl.textContent = editing ? '수정 저장' : '저장하기';
       submitBtnEl.disabled = false;
@@ -2857,7 +2857,7 @@
 
     var pin = String((pinEl && pinEl.value) || '').replace(/\D/g, '');
     if (pin.length !== 4) {
-      editMsg('수정용 비밀번호 4자리를 넣어 주세요.');
+      editMsg('수정·삭제용 비밀번호 4자리를 넣어 주세요.');
       try { pinEl.focus(); } catch (e) {}
       return;
     }
@@ -3008,7 +3008,7 @@
     if (!title) { toast('제목을 적어 주세요'); titleEl.focus(); return; }
     if (!body) { toast('내용을 적어 주세요'); bodyEl.focus(); return; }
     if (!localOnly && pin && pin.length !== 4) {
-      toast('삭제용 비밀번호는 숫자 4자리로 넣어 주세요');
+      toast('수정·삭제용 비밀번호는 숫자 4자리로 넣어 주세요');
       try { pinEl.focus(); } catch (e) {}
       return;
     }
