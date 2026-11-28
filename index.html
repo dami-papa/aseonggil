@@ -959,6 +959,7 @@
         state.shared = [];
         state.sharedState = 'error';
         state.sharedErr = (err && err.status) ? ('HTTP ' + err.status) : '네트워크 오류';
+        try { console.warn('[아성길] 공유 기록 조회 실패:', state.sharedErr); } catch (e) {}
       })
       .then(function () {
         clearTimeout(timer);
@@ -1390,8 +1391,7 @@
       html = '<span>공유 DB에서 다른 부모의 기록을 불러오는 중…</span>';
     } else if (state.sharedState === 'error') {
       cls = ' warn';
-      html = '<span><b>공유 기록을 불러오지 못했어요' + (state.sharedErr ? ' (' + esc(state.sharedErr) + ')' : '') +
-        '.</b> 내 기록은 이 기기에 저장돼요.</span>' +
+      html = '<span><b>공유 기록을 불러오지 못했어요.</b> 내 기록은 이 기기에 저장되고, 잠시 뒤 <b>다시 시도</b>를 눌러 주세요.</span>' +
         '<button type="button" id="retry-shared">다시 시도</button>';
     } else if (pending) {
       cls = ' warn';
