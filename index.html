@@ -130,13 +130,19 @@
   .tchip-note button{background:none;border:0;padding:0;color:var(--coral-deep);font-size:11px;font-weight:800;text-decoration:underline;cursor:pointer}
 
   /* header */
-  .app-head{padding:4px 2px 14px}
+  .app-head{display:flex;align-items:center;gap:11px;padding:4px 2px 14px}
+  .brand-mark{
+    flex:0 0 auto;width:48px;height:48px;display:block;
+    border-radius:26%;background:var(--ivory);
+    box-shadow:0 3px 10px rgba(120,95,70,.16);
+  }
+  .brand-text{flex:1 1 auto;min-width:0}
   .eyebrow{
-    margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:1.6px;
+    margin:0 0 5px;font-size:11px;font-weight:800;letter-spacing:1.6px;
     text-transform:uppercase;color:var(--coral-deep);
   }
-  h1{margin:0 0 6px;font-size:22px;line-height:1.32;font-weight:800;letter-spacing:-.7px}
-  .head-sub{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+  h1{margin:0 0 5px;font-size:20.5px;line-height:1.3;font-weight:800;letter-spacing:-.7px}
+  .head-sub{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
 
   /* tabs */
   .tabs{
@@ -384,9 +390,12 @@
 <div class="app">
 
   <header class="app-head">
-    <p class="eyebrow">다미아빠의 육아 기록</p>
-    <h1>아성길 · 아이 성장 길잡이</h1>
-    <p class="head-sub">29개월 다미 · 돌발상황 대처 &amp; 아이랑 갈 곳</p>
+    <img class="brand-mark" src="apple-touch-icon.png" width="48" height="48" alt="아성길 앱 아이콘 · 아기 꽃화분" decoding="async" onerror="this.style.display='none'">
+    <div class="brand-text">
+      <p class="eyebrow">다미아빠의 육아 기록</p>
+      <h1>아성길 · 아이 성장 길잡이</h1>
+      <p class="head-sub">29개월 다미 · 돌발상황 대처 &amp; 아이랑 갈 곳</p>
+    </div>
   </header>
 
   <section class="guide" aria-labelledby="guide-title">
