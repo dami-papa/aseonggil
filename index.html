@@ -188,6 +188,24 @@
   h1{margin:0 0 5px;font-size:20.5px;line-height:1.3;font-weight:800;letter-spacing:-.7px}
   .head-sub{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
 
+  /* ── 상단 '내 닉네임' 칩 (두 탭 공통 헤더 아래) ── */
+  .me-strip{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:-2px 0 10px}
+  .me-cap{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#A79C90}
+  .me-chip{
+    display:inline-flex;align-items:center;gap:5px;max-width:100%;
+    border:1px solid #F1D9CC;background:#FFF3EC;color:var(--coral-deep);
+    font-size:12px;font-weight:800;letter-spacing:-.2px;line-height:1.2;
+    padding:7px 11px;border-radius:999px;cursor:pointer;
+  }
+  .me-chip.unset{background:#FFFDF9;border:1px dashed #DCCFBE;color:#8C8379}
+  .me-chip:focus-visible{outline:2px solid var(--coral-deep);outline-offset:2px}
+  .me-ico{flex:0 0 auto;font-size:12.5px;line-height:1}
+  .me-chip-name{min-width:0;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me-edit{flex:0 0 auto;font-size:10px;opacity:.72}
+  .me-sheet{max-width:380px}
+  .me-msg{margin:9px 0 0;font-size:12px;font-weight:700;line-height:1.5;color:#A8523A}
+  .me-hint{margin:9px 0 0;font-size:11.5px;line-height:1.55;color:#9C9288}
+
   /* 최상단 메인 탭 (🏠 오늘 코디·가이드 / 💬 부모 기록·존) */
   .main-tabs{
     position:sticky;top:0;z-index:45;
@@ -612,6 +630,13 @@
     </div>
   </header>
 
+  <div class="me-strip">
+    <span class="me-cap">내 닉네임</span>
+    <button type="button" class="me-chip unset" id="me-chip" aria-haspopup="dialog" aria-controls="me-overlay" aria-label="내 닉네임 설정하기">
+      <span class="me-ico" aria-hidden="true">👤</span><span class="me-chip-name" id="me-chip-name">닉네임 설정</span><span class="me-edit" aria-hidden="true">✏️</span>
+    </button>
+  </div>
+
   <nav class="main-tabs" role="tablist" aria-label="화면 선택">
     <button type="button" class="main-tab active" role="tab" aria-selected="true"
             id="main-tab-guide" data-main="guide" aria-controls="view-guide">🏠 오늘 코디·가이드</button>
@@ -829,6 +854,23 @@
       <button type="button" class="btn-ghost" id="kid-add-row">+ 아이 추가</button>
       <button type="button" class="btn-primary" id="kid-done">저장하고 닫기</button>
     </div>
+  </div>
+</div>
+
+<div class="overlay" id="me-overlay" hidden>
+  <div class="sheet me-sheet" role="dialog" aria-modal="true" aria-labelledby="me-title">
+    <h2 id="me-title">내 닉네임</h2>
+    <p class="sheet-sub">기록을 추가하거나 댓글을 남길 때 이 이름이 함께 표시돼요. 글쓰기·댓글 입력란과 같은 곳에 저장돼서 두 곳에 바로 반영됩니다.</p>
+    <form id="me-form" novalidate>
+      <label for="me-input">닉네임 (최대 20자)</label>
+      <input id="me-input" name="nickname" type="text" maxlength="20" placeholder="예: 다미아빠" autocomplete="nickname" enterkeyhint="done">
+      <p class="me-msg" id="me-msg" hidden></p>
+      <p class="me-hint">비워 두고 저장하면 닉네임이 초기화되고, 기록에는 '익명 부모'로 표시돼요.</p>
+      <div class="sheet-actions">
+        <button type="button" class="btn-ghost" id="me-cancel">닫기</button>
+        <button type="submit" class="btn-primary" id="me-save">저장</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -1848,6 +1890,7 @@
     if (!body) { cmtFormMsg(formEl, '댓글 내용을 적어 주세요.'); if (bodyEl2) bodyEl2.focus(); return; }
     if (pin && pin.length !== 4) { cmtFormMsg(formEl, '삭제 비밀번호는 숫자 4자리로 넣어 주세요.'); if (pinEl2) pinEl2.focus(); return; }
     if (author !== '익명 부모') { try { window.localStorage.setItem(AUTHOR_KEY, author); } catch (e) {} }
+    if (window.__asgRenderNickname) window.__asgRenderNickname();
     cmtFormMsg(formEl, '');
 
     if (!isRemoteKey(key)) {
@@ -3005,6 +3048,7 @@
     if (author !== '익명 부모') {
       try { window.localStorage.setItem(AUTHOR_KEY, author); } catch (e) {}
     }
+    if (window.__asgRenderNickname) window.__asgRenderNickname();
 
     state.tab = kind;
     state.filter = 'all';
@@ -3879,6 +3923,98 @@
       notify('아이 프로필을 저장했어요');
     }
   });
+
+  /* ════════════ 상단 '내 닉네임' 칩 + 설정 시트 ════════════
+     - 글쓰기 시트(#f-author)·댓글 입력란(.cmt-author)과 같은 키(damiParentingNote.author.v1)를 쓴다.
+     - 여기서 저장하면 두 입력란에 바로 반영되고, 빈 값으로 저장하면 닉네임이 초기화된다.
+     ═════════════════════════════════════════════════════ */
+  var meChipEl = document.getElementById('me-chip');
+  var meChipNameEl = document.getElementById('me-chip-name');
+  var meOverlay = document.getElementById('me-overlay');
+  var meForm = document.getElementById('me-form');
+  var meInput = document.getElementById('me-input');
+  var meMsg = document.getElementById('me-msg');
+  var meCancelEl = document.getElementById('me-cancel');
+  /* 글쓰기 시트(다른 스크립트 블록)와 같은 키를 쓴다: damiParentingNote.author.v1 */
+  var NICK_KEY = 'damiParentingNote.author.v1';
+
+  function readNickname() {
+    var v = '';
+    try { v = window.localStorage.getItem(NICK_KEY) || ''; } catch (e) { v = ''; }
+    return String(v).replace(/\s+/g, ' ').trim().slice(0, 20);
+  }
+
+  function renderNickname() {
+    var nick = readNickname();
+    if (meChipNameEl) meChipNameEl.textContent = nick || '닉네임 설정';
+    if (meChipEl) {
+      meChipEl.classList.toggle('unset', !nick);
+      meChipEl.setAttribute('aria-label', nick ? ('내 닉네임 ' + nick + ' · 눌러서 바꾸기') : '내 닉네임 설정하기');
+      meChipEl.title = nick ? ('내 닉네임 · ' + nick) : '내 닉네임을 정해 주세요';
+    }
+  }
+
+  /* 바뀜 닉네임을 글쓰기 시트·화면에 열려 있는 댓글 입력란에 바로 넣어 준다 */
+  function pushNicknameToInputs(nick) {
+    var fAuthor = document.getElementById('f-author');
+    var fAuthorField = document.getElementById('author-field');
+    /* 공유 글 수정 중(author-field 숨김)이면 그 글 작성자를 건드리지 않는다 */
+    if (fAuthor && !(fAuthorField && fAuthorField.hidden)) fAuthor.value = nick;
+    var cmts = document.querySelectorAll('.cmt-author');
+    for (var i = 0; i < cmts.length; i++) {
+      if (cmts[i] && !cmts[i].disabled && !cmts[i].readOnly) cmts[i].value = nick;
+    }
+  }
+
+  function openNickname() {
+    if (!meOverlay) return;
+    if (meInput) meInput.value = readNickname();
+    if (meMsg) { meMsg.hidden = true; meMsg.textContent = ''; }
+    meOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { if (meInput) { try { meInput.focus(); meInput.select(); } catch (e) {} } }, 120);
+  }
+
+  function closeNickname() {
+    if (!meOverlay) return;
+    meOverlay.hidden = true;
+    var other = (function () {
+      var sheet = document.getElementById('overlay');
+      return (sheet && !sheet.hidden) || (kidOverlay && !kidOverlay.hidden);
+    })();
+    document.body.style.overflow = other ? 'hidden' : '';
+  }
+
+  if (meChipEl) meChipEl.addEventListener('click', openNickname);
+  if (meCancelEl) meCancelEl.addEventListener('click', closeNickname);
+  if (meOverlay) {
+    meOverlay.addEventListener('click', function (e) { if (e.target === meOverlay) closeNickname(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !meOverlay.hidden) closeNickname();
+    });
+  }
+  if (meForm) meForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nick = String((meInput && meInput.value) || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    var stored = true;
+    try {
+      if (nick) window.localStorage.setItem(NICK_KEY, nick);
+      else window.localStorage.removeItem(NICK_KEY);
+    } catch (err) { stored = false; }
+    if (!stored) {
+      if (meMsg) { meMsg.textContent = '이 브라우저에서는 닉네임을 저장할 수 없어요(저장 공간 제한).'; meMsg.hidden = false; }
+      return;
+    }
+    if (meInput) meInput.value = nick;
+    pushNicknameToInputs(nick);
+    renderNickname();
+    closeNickname();
+    notify(nick ? ('내 닉네임 · ' + nick + '으로 저장했어요') : '닉네임을 비웠어요 · 기록에는 익명 부모로 표시돼요');
+  });
+
+  renderNickname();
+  /* 글쓰기 시트·댓글 저장 쪽(첫 번째 스크립트 블록)에서 상단 칩을 갱신할 수 있게 연결 */
+  window.__asgRenderNickname = renderNickname;
 
   var AREA_KEY = 'damiArea.v1';
   var WX_KEY = 'damiWeather.v1';
