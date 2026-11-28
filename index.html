@@ -9,6 +9,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>아성길 · 아이 성장 길잡이</title>
+<!-- 카카오톡·SNS 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="아성길 · 아이 성장 길잡이">
+<meta property="og:description" content="생년월일·동네 맞춤 육아 가이드, 오늘의 옷코디, 그리고 부모님들의 실제 경험 기록">
+<meta property="og:url" content="https://dami-papa.github.io/aseonggil/">
+<meta property="og:image" content="https://dami-papa.github.io/aseonggil/apple-touch-icon.png">
+<meta property="og:image:width" content="180">
+<meta property="og:image:height" content="180">
+<meta property="og:image:alt" content="아성길 앱 아이콘 · 아기 꽃화분">
+<meta property="og:site_name" content="아성길">
+<meta property="og:locale" content="ko_KR">
 <style>
   :root{
     --ivory:#FBF7F0;
@@ -403,6 +414,51 @@
     background:transparent;border:1px solid #E7DFD3;color:#A2968A;
     font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;
   }
+  .btn-edit{
+    background:transparent;border:1px solid #DCE6DE;color:#6C8B75;
+    font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;
+  }
+  .mine-actions{gap:6px}
+
+  /* 댓글 */
+  .cmt-toggle{
+    display:inline-flex;align-items:center;gap:4px;
+    border:1px solid #E7DFD3;background:#FBF7F0;color:#7A6A60;
+    font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+    padding:9px 13px;border-radius:999px;cursor:pointer;
+  }
+  .cmt-toggle:active{transform:scale(.98)}
+  .cmt-toggle.on{background:#F1E7DA;border-color:#DCCFBE;color:#6E665D}
+  .cmt-area{margin-top:11px}
+  .cmt-wrap{background:#FBF7F0;border:1px solid #F1E8DC;border-radius:14px;padding:11px 12px}
+  .cmt-note{margin:0 0 8px;font-size:11.5px;line-height:1.55;color:#A9855C;background:#FBF3E7;border:1px dashed #EBD9C0;border-radius:9px;padding:7px 9px}
+  .cmt-list{margin:0 0 9px}
+  .cmt-item{padding:8px 0;border-bottom:1px dashed #EDE3D6}
+  .cmt-item:first-child{padding-top:0}
+  .cmt-item:last-child{border-bottom:0}
+  .cmt-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11.5px;color:#9C9288}
+  .cmt-name{font-weight:800;color:#6E665D;font-size:12px}
+  .cmt-del{margin-left:auto;background:transparent;border:1px solid #E7DFD3;color:#B0A498;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;cursor:pointer}
+  .cmt-text{margin:4px 0 0;font-size:13px;line-height:1.62;color:#5A5049;word-break:break-word;overflow-wrap:anywhere}
+  .cmt-delrow{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+  .cmt-dpin{flex:1 1 120px;min-width:0;border:1px solid var(--line);border-radius:9px;background:#fff;padding:7px 9px;font-size:13px;color:var(--ink)}
+  .cmt-ok,.cmt-cancel{border:0;border-radius:9px;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer}
+  .cmt-ok{background:var(--coral);color:#fff}
+  .cmt-cancel{background:#EFE6D9;color:#6E665D}
+  .cmt-msg{margin:5px 0 0;font-size:11.5px;font-weight:700;line-height:1.45;color:#A8523A}
+  .cmt-empty{margin:0 0 8px;font-size:12px;color:#A79C90}
+  .cmt-form{margin-top:2px}
+  .cmt-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .cmt-author,.cmt-fpin,.cmt-body{
+    width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;
+    padding:9px 10px;font-size:13px;color:var(--ink);
+  }
+  .cmt-author:focus,.cmt-fpin:focus,.cmt-body:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,121,92,.13)}
+  .cmt-body{min-height:56px;resize:vertical;line-height:1.55;margin-top:6px;display:block}
+  .cmt-foot{display:flex;align-items:center;gap:8px;margin-top:7px}
+  .cmt-foot .cmt-msg{flex:1 1 auto;margin:0}
+  .cmt-send{flex:0 0 auto;margin-left:auto;border:0;border-radius:999px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:800;padding:9px 16px;cursor:pointer}
+  .edit-author{margin:12px 0 0;font-size:12px;font-weight:700;color:#8C8379;background:#F8F3EB;border:1px dashed #EBD9C0;border-radius:11px;padding:9px 11px}
 
   /* ad slot */
   .ad-slot{
@@ -611,7 +667,7 @@
 <div class="overlay" id="overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <h2 id="sheet-title">내 기록 추가</h2>
-    <p class="sheet-sub">실제로 겪은 일을 시간 순서대로 적어 두면 다음에 같은 일이 생겼을 때 가장 빠른 참고가 됩니다. 저장하면 이 기기와 공유 DB에 함께 남아 다른 부모에게도 도움이 돼요.</p>
+    <p class="sheet-sub" id="sheet-sub">실제로 겪은 일을 시간 순서대로 적어 두면 다음에 같은 일이 생겼을 때 가장 빠른 참고가 됩니다. 저장하면 이 기기와 공유 DB에 함께 남아 다른 부모에게도 도움이 돼요.</p>
     <form id="form" novalidate>
       <label>구분</label>
       <div class="seg">
@@ -633,13 +689,18 @@
         </div>
       </div>
 
-      <label for="f-author">작성자 닉네임 (선택)</label>
-      <input id="f-author" name="author" type="text" maxlength="20" placeholder="비워 두면 '익명 부모'로 표시돼요" autocomplete="nickname">
+      <div id="author-field">
+        <label for="f-author">작성자 닉네임 (선택)</label>
+        <input id="f-author" name="author" type="text" maxlength="20" placeholder="비워 두면 '익명 부모'로 표시돼요" autocomplete="nickname">
+      </div>
+      <p class="edit-author" id="edit-author-note" hidden></p>
 
-      <label for="f-pin">삭제용 비밀번호 4자리 (선택)</label>
-      <input id="f-pin" name="pin" type="password" maxlength="4" inputmode="numeric"
-             placeholder="공유한 글을 지울 때 쓸 숫자 4자리" autocomplete="off" aria-describedby="f-pin-help">
-      <p class="pin-msg" id="f-pin-help" style="color:#9C9288">공유 DB에 올린 글을 지울 때 필요해요. 비워 두어도 저장할 수 있습니다.</p>
+      <div id="pin-field">
+        <label for="f-pin" id="f-pin-label">삭제용 비밀번호 4자리 (선택)</label>
+        <input id="f-pin" name="pin" type="password" maxlength="4" inputmode="numeric"
+               placeholder="공유한 글을 지울 때 쓸 숫자 4자리" autocomplete="off" aria-describedby="f-pin-help">
+        <p class="pin-msg" id="f-pin-help" style="color:#9C9288">공유 DB에 올린 글을 지울 때 필요해요. 비워 두어도 저장할 수 있습니다.</p>
+      </div>
 
       <div id="place-field" hidden>
         <label for="f-place">장소명</label>
@@ -649,15 +710,21 @@
       <label for="f-body">실제 있었던 일 / 후기</label>
       <textarea id="f-body" name="body" rows="5" maxlength="800" placeholder="예) 21:20 체온 38.6℃ → 23:30 37.9℃ → 새벽 38.9℃ …"></textarea>
 
-      <label for="f-link">링크 (선택)</label>
-      <input id="f-link" name="link" type="url" placeholder="https://soulfather.tistory.com/..." autocomplete="off">
+      <div id="link-field">
+        <label for="f-link">링크 (선택)</label>
+        <input id="f-link" name="link" type="url" placeholder="https://soulfather.tistory.com/..." autocomplete="off">
+      </div>
 
-      <label class="check-line"><input type="checkbox" id="f-local" name="local"> 이 기기에만 저장 (공유 DB에 올리지 않기)</label>
-      <p class="pin-msg" id="f-pin-note" style="color:#9C9288" hidden>이 기기에만 저장하는 글은 비밀번호 없이 바로 삭제돼요.</p>
+      <div id="local-field">
+        <label class="check-line"><input type="checkbox" id="f-local" name="local"> 이 기기에만 저장 (공유 DB에 올리지 않기)</label>
+        <p class="pin-msg" id="f-pin-note" style="color:#9C9288" hidden>이 기기에만 저장하는 글은 비밀번호 없이 바로 삭제돼요.</p>
+      </div>
+
+      <p class="pin-msg" id="edit-msg" hidden></p>
 
       <div class="sheet-actions">
         <button type="button" class="btn-ghost" id="cancel">닫기</button>
-        <button type="submit" class="btn-primary">저장하기</button>
+        <button type="submit" class="btn-primary" id="f-submit">저장하기</button>
       </div>
     </form>
   </div>
@@ -912,8 +979,12 @@
   var SB_POSTS = SB_URL + '/rest/v1/aseonggil_posts';
   var SB_LIKE = SB_URL + '/rest/v1/rpc/like_aseonggil_post';
   var SB_DELETE = SB_URL + '/rest/v1/rpc/delete_aseonggil_post';
+  var SB_UPDATE = SB_URL + '/rest/v1/rpc/update_aseonggil_post';
+  var SB_COMMENTS = SB_URL + '/rest/v1/aseonggil_comments';
+  var SB_CMT_DELETE = SB_URL + '/rest/v1/rpc/delete_aseonggil_comment';
   /* 목록 조회에는 delete_pin을 포함하지 않는다 — 비밀번호가 클라이언트로 내려가지 않게 */
   var SB_SELECT = 'id,kind,tag,months,title,body,place,author,likes,created_at';
+  var SB_CMT_SELECT = 'id,post_id,author,body,created_at';
 
   /* 6개월 단위 개월수 존 */
   var ZONES = [
@@ -960,6 +1031,17 @@
   var pinEl = document.getElementById('f-pin');
   var pinNote = document.getElementById('f-pin-note');
   var toastEl = document.getElementById('toast');
+  var sheetTitleEl = document.getElementById('sheet-title');
+  var sheetSubEl = document.getElementById('sheet-sub');
+  var authorFieldEl = document.getElementById('author-field');
+  var authorNoteEl = document.getElementById('edit-author-note');
+  var pinFieldEl = document.getElementById('pin-field');
+  var pinLabelEl = document.getElementById('f-pin-label');
+  var pinHelpEl = document.getElementById('f-pin-help');
+  var localFieldEl = document.getElementById('local-field');
+  var linkFieldEl = document.getElementById('link-field');
+  var editMsgEl = document.getElementById('edit-msg');
+  var submitBtnEl = document.getElementById('f-submit');
 
   /* ── 저장소 ── */
   function loadUser() {
@@ -1210,6 +1292,7 @@
 
   function removeLocalRecord(id) {
     saveUser(loadUser().filter(function (r) { return r.id !== id; }));
+    if (id) delete commentState.open['l:' + id];
     renderSyncNote();
     render();
   }
@@ -1222,9 +1305,69 @@
       if (!rid && r.id === rec.id) return false;
       return true;
     }));
-    if (rid) state.shared = state.shared.filter(function (r) { return r.remoteId !== rid; });
+    if (rid) {
+      state.shared = state.shared.filter(function (r) { return r.remoteId !== rid; });
+      delete commentState.open['r:' + rid];
+      if (commentState.byPost) delete commentState.byPost[rid];
+    }
     renderSyncNote();
     render();
+  }
+
+  /* ── 글 수정 (4자리 비밀번호) ── */
+  function updateRemotePost(rid, pin, v) {
+    return fetch(SB_UPDATE, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        p_id: rid,
+        p_pin: pin,
+        p_kind: v.kind,
+        p_tag: v.tag,
+        p_months: v.months,
+        p_title: v.title,
+        p_body: v.body,
+        p_place: v.place || ''
+      })
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        if (!res.ok) {
+          var e = new Error('HTTP ' + res.status);
+          e.status = res.status;
+          e.body = text;
+          throw e;
+        }
+        try { return JSON.parse(text) === true; } catch (e2) { return String(text).trim() === 'true'; }
+      });
+    });
+  }
+
+  function applyEditedValues(rid, v) {
+    var i;
+    for (i = 0; i < state.shared.length; i++) {
+      if (state.shared[i].remoteId !== rid) continue;
+      state.shared[i].kind = v.kind;
+      state.shared[i].title = v.title;
+      state.shared[i].months = v.months;
+      state.shared[i].tags = v.tags.slice();
+      state.shared[i].body = v.body;
+      state.shared[i].summary = v.summary;
+      state.shared[i].place = v.place;
+    }
+    var list = loadUser();
+    var changed = false;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].remoteId !== rid) continue;
+      list[i].kind = v.kind;
+      list[i].title = v.title;
+      list[i].months = v.months;
+      list[i].tags = v.tags.slice();
+      list[i].body = v.body;
+      list[i].summary = v.summary;
+      list[i].place = v.place;
+      changed = true;
+    }
+    if (changed) saveUser(list);
   }
 
   var pinOverlay = document.getElementById('pin-overlay');
@@ -1368,6 +1511,350 @@
     if (changed) saveUser(list);
   }
 
+  /* ── 댓글 (공유 DB aseonggil_comments · 이 기기 전용 글은 localStorage) ── */
+  var CMT_KEY = 'damiParentingNote.comments.v1';
+  var commentState = { state: 'idle', err: '', byPost: {}, open: {}, draft: {}, busy: {} };
+
+  function loadLocalComments() {
+    try {
+      var raw = window.localStorage.getItem(CMT_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveLocalComments(arr) {
+    try { window.localStorage.setItem(CMT_KEY, JSON.stringify(arr)); return true; } catch (e) { return false; }
+  }
+
+  /* 글 하나의 댓글 열쇠: 공유 DB 글은 r:<post_id>, 이 기기에만 있는 글은 l:<로컬 id> */
+  function commentKey(rec) {
+    if (!rec) return '';
+    if (rec.remoteId) return 'r:' + rec.remoteId;
+    if (rec.badge === 'mine' && rec.id) return 'l:' + rec.id;
+    return '';
+  }
+
+  function isRemoteKey(key) { return String(key || '').indexOf('r:') === 0; }
+
+  function normalizeComment(c, remote) {
+    c = c || {};
+    return {
+      id: c.id || '',
+      author: c.author || '익명 부모',
+      body: c.body || '',
+      date: remote ? sbDate(c.created_at) : (c.date || sbDate(c.createdAt))
+    };
+  }
+
+  function commentsOf(key) {
+    if (!key) return [];
+    if (isRemoteKey(key)) {
+      return (commentState.byPost[key.slice(2)] || []).map(function (c) { return normalizeComment(c, true); });
+    }
+    var lid = key.slice(2);
+    return loadLocalComments()
+      .filter(function (c) { return c && c.postId === lid; })
+      .map(function (c) { return normalizeComment(c, false); });
+  }
+
+  function commentCountOf(key) {
+    if (!key) return null;
+    if (!isRemoteKey(key)) return commentsOf(key).length;
+    if (commentState.state === 'ok') return (commentState.byPost[key.slice(2)] || []).length;
+    return null;
+  }
+
+  function fetchComments() {
+    if (commentState.state === 'loading') return;
+    commentState.state = 'loading';
+    commentState.err = '';
+    var url = SB_COMMENTS + '?select=' + encodeURIComponent(SB_CMT_SELECT) + '&order=created_at.asc&limit=500';
+    var ctrl = null;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    var timer = setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+    }, 9000);
+    fetch(url, { headers: sbHeaders(), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+        return res.json();
+      })
+      .then(function (rows) {
+        var by = {};
+        (Array.isArray(rows) ? rows : []).forEach(function (r) {
+          if (!r || !r.post_id) return;
+          (by[r.post_id] = by[r.post_id] || []).push(r);
+        });
+        commentState.byPost = by;
+        commentState.state = 'ok';
+      })
+      .catch(function (err) {
+        commentState.byPost = {};
+        commentState.state = (err && err.status === 404) ? 'missing' : 'error';
+        commentState.err = (err && err.status) ? ('HTTP ' + err.status) : '네트워크 오류';
+        try { console.warn('[아성길] 댓글 조회 실패:', commentState.err); } catch (e) {}
+      })
+      .then(function () {
+        clearTimeout(timer);
+        refreshCommentUI();
+      });
+  }
+
+  function postComment(pid, author, body, pin) {
+    var payload = { post_id: pid, author: author, body: body };
+    if (/^\d{4}$/.test(pin)) payload.delete_pin = pin;
+    return fetch(SB_COMMENTS, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        if (!res.ok) {
+          var e = new Error('HTTP ' + res.status);
+          e.status = res.status;
+          e.body = text;
+          throw e;
+        }
+        try {
+          var rows = JSON.parse(text);
+          return Array.isArray(rows) ? rows[0] : rows;
+        } catch (e2) { return null; }
+      });
+    });
+  }
+
+  function deleteRemoteComment(cid, pin) {
+    return fetch(SB_CMT_DELETE, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ c_id: cid, c_pin: pin })
+    }).then(function (res) {
+      if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+      return res.json();
+    }).then(function (v) { return v === true; });
+  }
+
+  function cmtToggleHTML(rec) {
+    var key = commentKey(rec);
+    if (!key) return '';
+    var n = commentCountOf(key);
+    var on = !!commentState.open[key];
+    return '<button type="button" class="cmt-toggle' + (on ? ' on' : '') + '" data-cmt-toggle="' + esc(key) + '"' +
+      ' aria-expanded="' + (on ? 'true' : 'false') + '">💬 댓글' + (n === null ? '' : ' ' + n) + '</button>';
+  }
+
+  function cmtNoteHTML(key) {
+    if (!isRemoteKey(key)) return '';
+    if (commentState.state === 'missing') return '<p class="cmt-note">댓글 기능 준비 중이에요 · 잠시 뒤 다시 열어 주세요.</p>';
+    if (commentState.state === 'error') return '<p class="cmt-note">댓글을 불러오지 못했어요 · 잠시 뒤 다시 시도해 주세요.</p>';
+    if (commentState.state === 'loading') return '<p class="cmt-note">댓글을 불러오는 중…</p>';
+    return '';
+  }
+
+  function cmtItemHTML(key, c) {
+    return '<div class="cmt-item" data-cmt-item="' + esc(c.id) + '">' +
+      '<div class="cmt-head">' +
+        '<span class="cmt-name">' + esc(c.author) + '</span>' +
+        '<span class="cmt-date">' + esc(c.date || '') + '</span>' +
+        '<button type="button" class="cmt-del" data-cmt-del="' + esc(c.id) + '" data-cmt-key="' + esc(key) + '" aria-label="댓글 삭제">삭제</button>' +
+      '</div>' +
+      '<p class="cmt-text">' + esc(c.body).replace(/\n/g, '<br>') + '</p>' +
+      '<div class="cmt-delrow" hidden>' +
+        '<input class="cmt-dpin" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리" aria-label="댓글 삭제 비밀번호 4자리">' +
+        '<button type="button" class="cmt-ok" data-cmt-del-ok="' + esc(c.id) + '" data-cmt-key="' + esc(key) + '">확인</button>' +
+        '<button type="button" class="cmt-cancel" data-cmt-del-cancel="1">취소</button>' +
+      '</div>' +
+      '<p class="cmt-msg" hidden></p>' +
+    '</div>';
+  }
+
+  function cmtAreaInnerHTML(key) {
+    var list = commentsOf(key);
+    var d = commentState.draft[key] || {};
+    var savedAuthor = '';
+    try { savedAuthor = window.localStorage.getItem(AUTHOR_KEY) || ''; } catch (e) { savedAuthor = ''; }
+    var author = (typeof d.author === 'string') ? d.author : savedAuthor;
+    var body = d.body || '';
+    var pin = d.pin || '';
+
+    var html = '<div class="cmt-wrap">' + cmtNoteHTML(key);
+    if (list.length) {
+      html += '<div class="cmt-list">' + list.map(function (c) { return cmtItemHTML(key, c); }).join('') + '</div>';
+    } else {
+      html += '<p class="cmt-empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p>';
+    }
+    html += '<form class="cmt-form" data-cmt-form="' + esc(key) + '" novalidate>' +
+      '<div class="cmt-row">' +
+        '<input class="cmt-author" type="text" maxlength="20" placeholder="닉네임" value="' + esc(author) + '" autocomplete="nickname" aria-label="댓글 작성자 닉네임">' +
+        '<input class="cmt-fpin" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리(선택)" value="' + esc(pin) + '" autocomplete="off" aria-label="댓글 삭제 비밀번호 4자리 (선택)">' +
+      '</div>' +
+      '<textarea class="cmt-body" rows="2" maxlength="300" placeholder="댓글을 남겨 주세요" aria-label="댓글 내용">' + esc(body) + '</textarea>' +
+      '<div class="cmt-foot"><span class="cmt-msg" hidden></span><button type="submit" class="cmt-send">등록</button></div>' +
+    '</form></div>';
+    return html;
+  }
+
+  function paintCmtArea(key) {
+    if (!listEl) return;
+    var on = !!commentState.open[key];
+    var n = commentCountOf(key);
+    var areas = listEl.querySelectorAll('[data-cmt-area]');
+    for (var i = 0; i < areas.length; i++) {
+      if (areas[i].getAttribute('data-cmt-area') !== key) continue;
+      areas[i].hidden = !on;
+      areas[i].innerHTML = on ? cmtAreaInnerHTML(key) : '';
+    }
+    var btns = listEl.querySelectorAll('[data-cmt-toggle]');
+    for (var j = 0; j < btns.length; j++) {
+      if (btns[j].getAttribute('data-cmt-toggle') !== key) continue;
+      btns[j].className = 'cmt-toggle' + (on ? ' on' : '');
+      btns[j].setAttribute('aria-expanded', on ? 'true' : 'false');
+      btns[j].textContent = '💬 댓글' + (n === null ? '' : ' ' + n);
+    }
+  }
+
+  function refreshCommentUI() {
+    if (!listEl) return;
+    var btns = listEl.querySelectorAll('[data-cmt-toggle]');
+    for (var i = 0; i < btns.length; i++) {
+      var key = btns[i].getAttribute('data-cmt-toggle');
+      var n = commentCountOf(key);
+      btns[i].textContent = '💬 댓글' + (n === null ? '' : ' ' + n);
+    }
+    Object.keys(commentState.open).forEach(function (k) {
+      if (commentState.open[k]) paintCmtArea(k);
+    });
+  }
+
+  /* render()로 카드가 새로 그려진 뒤, 열려 있던 댓글 영역을 다시 채운다 */
+  function mountComments() {
+    Object.keys(commentState.open).forEach(function (key) {
+      if (commentState.open[key]) paintCmtArea(key);
+    });
+  }
+
+  function cmtFormMsg(formEl, text) {
+    if (!formEl) return;
+    var m = formEl.querySelector('.cmt-msg');
+    if (!m) return;
+    m.textContent = text || '';
+    m.hidden = !text;
+  }
+
+  function cmtItemMsg(itemEl, text) {
+    if (!itemEl) return;
+    var m = itemEl.querySelector('.cmt-msg');
+    if (!m) return;
+    m.textContent = text || '';
+    m.hidden = !text;
+  }
+
+  function submitComment(key, formEl) {
+    if (!key || !formEl || commentState.busy[key]) return;
+    var authorEl2 = formEl.querySelector('.cmt-author');
+    var bodyEl2 = formEl.querySelector('.cmt-body');
+    var pinEl2 = formEl.querySelector('.cmt-fpin');
+    var author = String((authorEl2 && authorEl2.value) || '').trim() || '익명 부모';
+    var body = String((bodyEl2 && bodyEl2.value) || '').trim();
+    var pin = String((pinEl2 && pinEl2.value) || '').replace(/\D/g, '');
+
+    if (!body) { cmtFormMsg(formEl, '댓글 내용을 적어 주세요.'); if (bodyEl2) bodyEl2.focus(); return; }
+    if (pin && pin.length !== 4) { cmtFormMsg(formEl, '삭제 비밀번호는 숫자 4자리로 넣어 주세요.'); if (pinEl2) pinEl2.focus(); return; }
+    if (author !== '익명 부모') { try { window.localStorage.setItem(AUTHOR_KEY, author); } catch (e) {} }
+    cmtFormMsg(formEl, '');
+
+    if (!isRemoteKey(key)) {
+      var arr = loadLocalComments();
+      arr.push({
+        id: 'c' + Date.now(), postId: key.slice(2), author: author, body: body,
+        pin: pin, date: todayLabel(), createdAt: Date.now()
+      });
+      var saved = saveLocalComments(arr);
+      delete commentState.draft[key];
+      paintCmtArea(key);
+      toast(saved ? '댓글을 남겼어요' : '댓글을 저장하지 못했어요 · 이 브라우저는 저장이 제한돼요');
+      return;
+    }
+
+    var pid = key.slice(2);
+    commentState.busy[key] = true;
+    cmtFormMsg(formEl, '등록 중…');
+    postComment(pid, author, body, pin).then(function (row) {
+      commentState.busy[key] = false;
+      if (row && row.id) {
+        (commentState.byPost[pid] = commentState.byPost[pid] || []).push(row);
+        commentState.state = 'ok';
+      } else {
+        commentState.state = 'ok';
+        fetchComments();
+      }
+      delete commentState.draft[key];
+      paintCmtArea(key);
+      toast(pin ? '댓글을 남겼어요' : '댓글을 남겼어요 · 비밀번호 없이 남긴 댓글은 지울 수 없어요');
+    }).catch(function (err) {
+      commentState.busy[key] = false;
+      var code = err && err.status;
+      if (code === 404) {
+        commentState.state = 'missing';
+        paintCmtArea(key);
+        toast('댓글 기능 준비 중이에요');
+      } else if (code === 400 || code === 401 || code === 403) {
+        cmtFormMsg(formEl, '댓글을 등록하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      } else {
+        cmtFormMsg(formEl, '댓글을 등록하지 못했어요. 네트워크를 확인해 주세요.');
+      }
+      try { console.warn('[아성길] 댓글 등록 실패:', code || '', err && err.message); } catch (e) {}
+    });
+  }
+
+  function removeCommentEverywhere(key, cid) {
+    if (isRemoteKey(key)) {
+      var pid = key.slice(2);
+      commentState.byPost[pid] = (commentState.byPost[pid] || []).filter(function (r) { return r.id !== cid; });
+    } else {
+      saveLocalComments(loadLocalComments().filter(function (c) { return c.id !== cid; }));
+    }
+    paintCmtArea(key);
+  }
+
+  function handleCommentDelete(key, cid, itemEl) {
+    if (!key || !cid || !itemEl) return;
+    var pinEl3 = itemEl.querySelector('.cmt-dpin');
+    var pin = String((pinEl3 && pinEl3.value) || '').replace(/\D/g, '');
+
+    if (!isRemoteKey(key)) {
+      var raw = loadLocalComments().filter(function (c) { return c.id === cid; })[0];
+      var storedPin = raw ? String(raw.pin || '') : '';
+      if (storedPin) {
+        if (pin.length !== 4) { cmtItemMsg(itemEl, '삭제 비밀번호 4자리를 넣어 주세요.'); if (pinEl3) pinEl3.focus(); return; }
+        if (pin !== storedPin) { cmtItemMsg(itemEl, '비밀번호가 맞지 않아요'); return; }
+      }
+      removeCommentEverywhere(key, cid);
+      toast('댓글을 지웠어요');
+      return;
+    }
+
+    if (pin.length !== 4) { cmtItemMsg(itemEl, '삭제 비밀번호 4자리를 넣어 주세요.'); if (pinEl3) pinEl3.focus(); return; }
+    var okBtn = itemEl.querySelector('[data-cmt-del-ok]');
+    if (okBtn) { okBtn.disabled = true; okBtn.textContent = '지우는 중…'; }
+    deleteRemoteComment(cid, pin).then(function (done) {
+      if (okBtn) { okBtn.disabled = false; okBtn.textContent = '확인'; }
+      if (done) {
+        removeCommentEverywhere(key, cid);
+        toast('댓글을 지웠어요');
+      } else {
+        cmtItemMsg(itemEl, '비밀번호가 맞지 않아요');
+      }
+    }).catch(function (err) {
+      if (okBtn) { okBtn.disabled = false; okBtn.textContent = '확인'; }
+      var code = err && err.status;
+      if (code === 404) cmtItemMsg(itemEl, '지금은 댓글 삭제를 쓸 수 없어요. 잠시 뒤 다시 시도해 주세요.');
+      else cmtItemMsg(itemEl, '댓글을 지우지 못했어요. 네트워크를 확인해 주세요.');
+      try { console.warn('[아성길] 댓글 삭제 실패:', code || '', err && err.message); } catch (e) {}
+    });
+  }
+
   /* ── 유틸 ── */
   function esc(s) {
     return String(s == null ? '' : s)
@@ -1483,11 +1970,23 @@
     if (!rec.remoteId) return '';
     var liked = !!likedMap()[rec.remoteId];
     var n = (typeof rec.likes === 'number') ? rec.likes : (parseInt(rec.likes, 10) || 0);
-    return '<div class="like-row">' +
-      '<button type="button" class="like-btn' + (liked ? ' liked' : '') + '" data-like="' + esc(rec.remoteId) + '"' +
+    return '<button type="button" class="like-btn' + (liked ? ' liked' : '') + '" data-like="' + esc(rec.remoteId) + '"' +
         ' aria-pressed="' + (liked ? 'true' : 'false') + '">' +
-        (liked ? '❤ 공감했어요' : '🤍 도움이 됐어요') + ' <b>' + n + '</b></button>' +
-    '</div>';
+        (liked ? '❤ 공감했어요' : '🤍 도움이 됐어요') + ' <b>' + n + '</b></button>';
+  }
+
+  /* 카드 하단 버튼 줄: 좋아요 + 댓글 토글 */
+  function actionsRowHTML(rec) {
+    var like = likeHTML(rec);
+    var cmt = cmtToggleHTML(rec);
+    if (!like && !cmt) return '';
+    return '<div class="like-row">' + like + cmt + '</div>';
+  }
+
+  function cmtAreaHTML(rec) {
+    var key = commentKey(rec);
+    if (!key) return '';
+    return '<div class="cmt-area" data-cmt-area="' + esc(key) + '" hidden></div>';
   }
 
   function metaClass(t) {
@@ -1563,15 +2062,23 @@
       extra = '<p class="mine-body">' + esc(rec.body).replace(/\n/g, '<br>') + '</p>' +
         (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
         (safeLink(rec.link) ? '<a class="link-btn" href="' + esc(safeLink(rec.link)) + '" target="_blank" rel="noopener">링크 열기 →</a>' : '') +
-        likeHTML(rec) +
+        actionsRowHTML(rec) +
+        cmtAreaHTML(rec) +
         (rec.pendingShare ? '<p class="sync-line">이 기기에만 저장됨 · 공유 DB에 아직 안 올라감</p>' : '') +
-        '<div class="mine-actions"><button type="button" class="btn-del" data-del="' + esc(rec.id) + '">삭제</button></div>';
+        '<div class="mine-actions">' +
+          '<button type="button" class="btn-edit" data-edit="' + esc(rec.id) + '">수정</button>' +
+          '<button type="button" class="btn-del" data-del="' + esc(rec.id) + '">삭제</button>' +
+        '</div>';
     } else if (isShared) {
       extra = '<p class="mine-body">' + esc(rec.body).replace(/\n/g, '<br>') + '</p>' +
         (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
-        likeHTML(rec) +
-        '<p class="author-line">작성자 · ' + esc(rec.author) + ' · 공유 DB 기록 ' +
-          '<button type="button" class="btn-del" style="padding:5px 10px;font-size:11px" data-del-shared="' + esc(rec.remoteId) + '">삭제</button></p>';
+        actionsRowHTML(rec) +
+        cmtAreaHTML(rec) +
+        '<p class="author-line">작성자 · ' + esc(rec.author) + ' · 공유 DB 기록</p>' +
+        '<div class="mine-actions">' +
+          '<button type="button" class="btn-edit" data-edit-shared="' + esc(rec.remoteId) + '">수정</button>' +
+          '<button type="button" class="btn-del" data-del-shared="' + esc(rec.remoteId) + '">삭제</button>' +
+        '</div>';
     } else if (rec.kind === 'incident') {
       extra = officialHTML(rec.official) + logHTML(rec.log, rec.badge === 'real' ? '다미아빠 기록' : '예시 기록');
     } else {
@@ -1638,6 +2145,7 @@
       blocks.push(AD_HTML);
     }
     listEl.innerHTML = blocks.join('');
+    mountComments();
   }
 
   function renderZones() {
@@ -1797,6 +2305,72 @@
   });
 
   listEl.addEventListener('click', function (e) {
+    var cmtToggle = e.target.closest('[data-cmt-toggle]');
+    if (cmtToggle) {
+      var ckey = cmtToggle.getAttribute('data-cmt-toggle');
+      if (ckey) {
+        if (commentState.open[ckey]) {
+          delete commentState.open[ckey];
+        } else {
+          commentState.open[ckey] = true;
+          if (isRemoteKey(ckey) && commentState.state !== 'ok' && commentState.state !== 'loading') fetchComments();
+        }
+        paintCmtArea(ckey);
+      }
+      return;
+    }
+
+    var cmtDelBtn = e.target.closest('[data-cmt-del]');
+    if (cmtDelBtn) {
+      var cmtItemEl = cmtDelBtn.closest('.cmt-item');
+      if (cmtItemEl) {
+        var delRow = cmtItemEl.querySelector('.cmt-delrow');
+        if (delRow) {
+          delRow.hidden = !delRow.hidden;
+          if (!delRow.hidden) {
+            var dpin = delRow.querySelector('.cmt-dpin');
+            if (dpin) { try { dpin.focus(); } catch (e1) {} }
+          }
+        }
+        cmtItemMsg(cmtItemEl, '');
+      }
+      return;
+    }
+
+    var cmtCancelBtn = e.target.closest('[data-cmt-del-cancel]');
+    if (cmtCancelBtn) {
+      var cmtItem2 = cmtCancelBtn.closest('.cmt-item');
+      if (cmtItem2) {
+        var delRow2 = cmtItem2.querySelector('.cmt-delrow');
+        if (delRow2) delRow2.hidden = true;
+        cmtItemMsg(cmtItem2, '');
+      }
+      return;
+    }
+
+    var cmtOkBtn = e.target.closest('[data-cmt-del-ok]');
+    if (cmtOkBtn) {
+      handleCommentDelete(cmtOkBtn.getAttribute('data-cmt-key'), cmtOkBtn.getAttribute('data-cmt-del-ok'),
+        cmtOkBtn.closest('.cmt-item'));
+      return;
+    }
+
+    var editBtn = e.target.closest('[data-edit]');
+    if (editBtn) {
+      var editId = editBtn.getAttribute('data-edit');
+      var editRec = loadUser().filter(function (r) { return r.id === editId; })[0];
+      if (editRec) openEdit(editRec, editRec.remoteId ? 'mine' : 'local');
+      return;
+    }
+
+    var editSharedBtn = e.target.closest('[data-edit-shared]');
+    if (editSharedBtn) {
+      var editRid = editSharedBtn.getAttribute('data-edit-shared');
+      var editSRec = state.shared.filter(function (r) { return r.remoteId === editRid; })[0];
+      if (editSRec) openEdit(editSRec, 'shared');
+      return;
+    }
+
     var likeBtn = e.target.closest('[data-like]');
     if (likeBtn) {
       var pid = likeBtn.getAttribute('data-like');
@@ -1858,7 +2432,188 @@
     }
   });
 
+  listEl.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains('cmt-fpin') || t.classList.contains('cmt-dpin')) {
+      var digits = String(t.value || '').replace(/\D/g, '').slice(0, 4);
+      if (t.value !== digits) t.value = digits;
+    }
+    var cf = t.closest ? t.closest('[data-cmt-form]') : null;
+    if (!cf) return;
+    var ckey2 = cf.getAttribute('data-cmt-form');
+    commentState.draft[ckey2] = {
+      author: (cf.querySelector('.cmt-author') || { value: '' }).value,
+      body: (cf.querySelector('.cmt-body') || { value: '' }).value,
+      pin: (cf.querySelector('.cmt-fpin') || { value: '' }).value
+    };
+  });
+
+  listEl.addEventListener('submit', function (e) {
+    var cf = e.target && e.target.closest ? e.target.closest('[data-cmt-form]') : null;
+    if (!cf) return;
+    e.preventDefault();
+    submitComment(cf.getAttribute('data-cmt-form'), cf);
+  });
+
   /* ── 입력 시트 ── */
+  var editTarget = null;
+  var editBusy = false;
+
+  function editMsg(t) {
+    if (!editMsgEl) return;
+    editMsgEl.textContent = t || '';
+    editMsgEl.hidden = !t;
+  }
+
+  function setTagValue(v) {
+    if (!v) return;
+    var found = false;
+    for (var i = 0; i < tagEl.options.length; i++) {
+      if (tagEl.options[i].value === v) { found = true; break; }
+    }
+    if (!found) {
+      var o = document.createElement('option');
+      o.value = v;
+      o.textContent = v;
+      tagEl.appendChild(o);
+    }
+    tagEl.value = v;
+  }
+
+  /* mode: 'create' | 'local' | 'mine' | 'shared' */
+  function setSheetMode(mode, rec) {
+    var editing = mode !== 'create';
+    var remote = (mode === 'mine' || mode === 'shared');
+    if (sheetTitleEl) sheetTitleEl.textContent = editing ? '기록 수정' : '내 기록 추가';
+    if (sheetSubEl) sheetSubEl.textContent = editing
+      ? '제목·내용·상황·개월수를 고칠 수 있어요. 공유 DB에 올린 기록은 올릴 때 정한 수정용 비밀번호 4자리가 있어야 저장돼요.'
+      : '실제로 겪은 일을 시간 순서대로 적어 두면 다음에 같은 일이 생겼을 때 가장 빠른 참고가 됩니다. 저장하면 이 기기와 공유 DB에 함께 남아 다른 부모에게도 도움이 돼요.';
+    if (localFieldEl) localFieldEl.hidden = editing;
+    if (linkFieldEl) linkFieldEl.hidden = editing;
+    if (authorFieldEl) authorFieldEl.hidden = remote;
+    if (authorNoteEl) {
+      authorNoteEl.hidden = !remote;
+      authorNoteEl.textContent = remote ? ('작성자 · ' + ((rec && rec.author) || '익명 부모') + ' (그대로 유지돼요)') : '';
+    }
+    if (pinFieldEl) pinFieldEl.hidden = (mode === 'local');
+    if (pinLabelEl) pinLabelEl.textContent = editing ? '수정용 비밀번호 4자리' : '삭제용 비밀번호 4자리 (선택)';
+    if (pinEl) pinEl.setAttribute('placeholder', editing ? '글을 올릴 때 정한 숫자 4자리' : '공유한 글을 지울 때 쓸 숫자 4자리');
+    if (pinHelpEl) pinHelpEl.textContent = editing
+      ? '글을 올릴 때 정한 비밀번호와 같아야 수정할 수 있어요. 비밀번호 없이 올린 글은 수정할 수 없어요.'
+      : '공유 DB에 올린 글을 지울 때 필요해요. 비워 두어도 저장할 수 있습니다.';
+    if (submitBtnEl) {
+      submitBtnEl.textContent = editing ? '수정 저장' : '저장하기';
+      submitBtnEl.disabled = false;
+    }
+    editMsg('');
+  }
+
+  function openEdit(rec, mode) {
+    if (!rec || !form) return;
+    editTarget = { rec: rec, mode: mode };
+    editBusy = false;
+    form.reset();
+    form.elements.kind.value = (rec.kind === 'outing') ? 'outing' : 'incident';
+    syncKind();
+    titleEl.value = rec.title || '';
+    monthsEl.value = (typeof rec.months === 'number' && !isNaN(rec.months)) ? rec.months : 29;
+    setTagValue((rec.tags && rec.tags[0]) || '기타');
+    authorEl.value = rec.author || '';
+    bodyEl.value = rec.body || '';
+    placeEl.value = (typeof rec.place === 'string') ? rec.place : '';
+    linkEl.value = rec.link || '';
+    if (pinEl) pinEl.value = '';
+    if (pinNote) pinNote.hidden = true;
+    setSheetMode(mode, rec);
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { titleEl.focus(); } catch (e) {} }, 120);
+  }
+
+  function saveEdit() {
+    if (!editTarget || editBusy) return;
+    var t = editTarget;
+    var kind = form.elements.kind.value;
+    var outing = (kind === 'outing');
+    var title = titleEl.value.trim();
+    var body = bodyEl.value.trim();
+    var months = parseInt(monthsEl.value, 10);
+    if (isNaN(months) || months < 0) months = 29;
+    if (months > 96) months = 96;
+    var tag = tagEl.value || '기타';
+    var place = outing ? placeEl.value.trim() : '';
+    var summary = body.length > 64 ? body.slice(0, 64) + '…' : body;
+
+    if (!title) { toast('제목을 적어 주세요'); titleEl.focus(); return; }
+    if (!body) { toast('내용을 적어 주세요'); bodyEl.focus(); return; }
+
+    if (t.mode === 'local') {
+      var list = loadUser();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id !== t.rec.id) continue;
+        list[i].kind = kind;
+        list[i].title = title;
+        list[i].months = months;
+        list[i].tags = [tag];
+        list[i].body = body;
+        list[i].summary = summary;
+        list[i].place = place;
+        list[i].author = (authorEl && authorEl.value || '').trim() || '익명 부모';
+        break;
+      }
+      saveUser(list);
+      editTarget = null;
+      closeSheet();
+      render();
+      toast('수정했어요');
+      return;
+    }
+
+    var pin = String((pinEl && pinEl.value) || '').replace(/\D/g, '');
+    if (pin.length !== 4) {
+      editMsg('수정용 비밀번호 4자리를 넣어 주세요.');
+      try { pinEl.focus(); } catch (e) {}
+      return;
+    }
+    var rid = t.rec.remoteId;
+    if (!rid) { editMsg('이 기록은 아직 공유 DB에 없어 수정할 수 없어요.'); return; }
+
+    editBusy = true;
+    if (submitBtnEl) { submitBtnEl.disabled = true; submitBtnEl.textContent = '수정하는 중…'; }
+    editMsg('');
+    updateRemotePost(rid, pin, {
+      kind: outing ? 'place' : 'incident',
+      tag: tag, months: months, title: title, body: body, place: place
+    }).then(function (done) {
+      editBusy = false;
+      if (submitBtnEl) { submitBtnEl.disabled = false; submitBtnEl.textContent = '수정 저장'; }
+      if (!done) {
+        editMsg('비밀번호가 맞지 않아요');
+        if (pinEl) pinEl.value = '';
+        try { pinEl.focus(); } catch (e) {}
+        return;
+      }
+      applyEditedValues(rid, {
+        kind: kind, title: title, months: months, tags: [tag], body: body, summary: summary, place: place
+      });
+      editTarget = null;
+      closeSheet();
+      render();
+      toast('수정했어요');
+      fetchShared();
+    }).catch(function (err) {
+      editBusy = false;
+      if (submitBtnEl) { submitBtnEl.disabled = false; submitBtnEl.textContent = '수정 저장'; }
+      var code = err && err.status;
+      if (code === 404) editMsg('지금은 수정 기능을 쓸 수 없어요. 잠시 뒤 다시 시도해 주세요.');
+      else if (code === 400) editMsg('수정 요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      else if (code === 401 || code === 403) editMsg('수정 권한이 없어요. 잠시 뒤 다시 시도해 주세요.');
+      else editMsg('수정하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.');
+      try { console.warn('[아성길] 수정 요청 실패:', code || '', err && err.message); } catch (e) {}
+    });
+  }
+
   function syncKind() {
     var kind = form.elements.kind.value;
     var opts = kind === 'outing'
@@ -1871,6 +2626,10 @@
   }
 
   function openSheet() {
+    editTarget = null;
+    form.reset();
+    syncKind();
+    setSheetMode('create');
     var bm = babyMonths();
     monthsEl.value = (bm === null ? 29 : bm);
     if (authorEl && !authorEl.value) {
@@ -1886,6 +2645,9 @@
   function closeSheet() {
     overlay.hidden = true;
     document.body.style.overflow = '';
+    editTarget = null;
+    editBusy = false;
+    setSheetMode('create');
   }
 
   fabEl.addEventListener('click', openSheet);
@@ -1912,6 +2674,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (editTarget) { saveEdit(); return; }
     var kind = form.elements.kind.value;
     var title = titleEl.value.trim();
     var body = bodyEl.value.trim();
@@ -1993,6 +2756,7 @@
   renderSyncNote();
   render();
   fetchShared();
+  fetchComments();
 
   /* 생년월일 가이드가 값을 넣은 뒤 '내 아기 존'을 다시 그림 */
   setTimeout(function () { renderZones(); render(); syncMainTabsHeight(); }, 0);
