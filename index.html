@@ -398,6 +398,13 @@
 
   /* my record */
   .mine-body{margin:0;font-size:14px;line-height:1.72;color:#5A5049}
+  .card-photo{
+    display:block;width:100%;max-width:100%;margin:11px 0 0;padding:0;border:0;
+    background:#F4EDE3;border-radius:14px;overflow:hidden;line-height:0;cursor:zoom-in;
+  }
+  .card-photo img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:14px}
+  .card-photo:active{opacity:.94}
+  .card-photo:focus-visible{outline:3px solid rgba(224,121,92,.45);outline-offset:2px}
   .info-line{margin-top:9px;font-size:13px;color:#6E665D}
   .mine-actions{display:flex;justify-content:flex-start;margin-top:10px}
   .like-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
@@ -458,6 +465,42 @@
   .cmt-foot{display:flex;align-items:center;gap:8px;margin-top:7px}
   .cmt-foot .cmt-msg{flex:1 1 auto;margin:0}
   .cmt-send{flex:0 0 auto;margin-left:auto;border:0;border-radius:999px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:800;padding:9px 16px;cursor:pointer}
+
+  /* 사진 첨부 (입력 시트) */
+  .photo-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sheet label.photo-pick{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    margin:8px 0 0;padding:14px 12px;border:1.5px dashed #DCCFBE;border-radius:14px;
+    background:#FBF7F0;color:#7A6A60;font-size:13px;font-weight:800;cursor:pointer;text-align:center;
+  }
+  .sheet label.photo-pick:active{background:#F4EDE3}
+  .photo-input:focus-visible + label.photo-pick{outline:2px solid var(--coral);outline-offset:2px}
+  .photo-hint{margin:7px 0 0;font-size:11px;line-height:1.5;color:#9C9288}
+  .photo-preview{display:flex;align-items:center;gap:11px;margin-top:9px;background:#F8F3EB;border:1px solid #EFE5D7;border-radius:14px;padding:9px}
+  .photo-preview img{display:block;width:66px;height:66px;flex:0 0 66px;object-fit:cover;border-radius:11px;background:#E9E1D5}
+  .photo-preview-meta{min-width:0;font-size:11.5px;line-height:1.5;color:#8C8379}
+  .photo-preview-meta b{display:block;font-size:12px;color:#6E665D;margin-bottom:2px}
+  .photo-remove{
+    margin-top:6px;background:#fff;border:1px solid #E7DFD3;color:#A2968A;
+    font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;cursor:pointer;
+  }
+  .photo-msg{margin:8px 0 0;font-size:12px;font-weight:700;line-height:1.5;color:#A8523A}
+  .photo-msg.info{color:#7A8C74}
+
+  /* 사진 크게 보기 */
+  .photo-overlay{
+    position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:12px;
+    padding:18px;background:rgba(32,29,26,.92);
+  }
+  .photo-overlay img{display:block;max-width:100%;max-height:calc(100vh - 130px);border-radius:14px;background:#fff}
+  .photo-overlay-bar{display:flex;align-items:center;gap:12px;max-width:100%;color:#F4EDE3;font-size:12px;font-weight:700}
+  .photo-overlay-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .photo-overlay-bar button{
+    flex:0 0 auto;background:rgba(255,255,255,.16);border:0;color:#fff;
+    font-size:13px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;
+  }
+
   .edit-author{margin:12px 0 0;font-size:12px;font-weight:700;color:#8C8379;background:#F8F3EB;border:1px dashed #EBD9C0;border-radius:11px;padding:9px 11px}
 
   /* ad slot */
@@ -710,6 +753,22 @@
       <label for="f-body">실제 있었던 일 / 후기</label>
       <textarea id="f-body" name="body" rows="5" maxlength="800" placeholder="예) 21:20 체온 38.6℃ → 23:30 37.9℃ → 새벽 38.9℃ …"></textarea>
 
+      <div class="photo-field">
+        <label for="f-photo">사진 첨부 <span style="font-weight:700;color:#9C9288">(선택 · 최대 1장)</span></label>
+        <input class="photo-input" id="f-photo" name="photo" type="file" accept="image/*">
+        <label class="photo-pick" for="f-photo" id="f-photo-pick">📷 사진 고르기</label>
+        <p class="photo-hint" id="f-photo-hint">고른 사진은 자동으로 가볍게 줄여서 저장해요 (긴 변 800px · JPEG)</p>
+        <div class="photo-preview" id="f-photo-preview" hidden>
+          <img id="f-photo-thumb" alt="첨부한 사진 미리보기">
+          <div class="photo-preview-meta">
+            <b id="f-photo-name">사진 1장</b>
+            <span id="f-photo-size"></span>
+            <button type="button" class="photo-remove" id="f-photo-remove">사진 빼기</button>
+          </div>
+        </div>
+        <p class="photo-msg" id="f-photo-msg" hidden></p>
+      </div>
+
       <div id="link-field">
         <label for="f-link">링크 (선택)</label>
         <input id="f-link" name="link" type="url" placeholder="https://soulfather.tistory.com/..." autocomplete="off">
@@ -748,6 +807,14 @@
         <button type="button" class="btn-del" id="pin-local" hidden>이 기기에서만 지우기</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="photo-overlay" id="photo-overlay" hidden>
+  <img id="photo-overlay-img" alt="">
+  <div class="photo-overlay-bar">
+    <span id="photo-overlay-caption">기록 사진</span>
+    <button type="button" id="photo-overlay-close">닫기</button>
   </div>
 </div>
 
@@ -983,7 +1050,7 @@
   var SB_COMMENTS = SB_URL + '/rest/v1/aseonggil_comments';
   var SB_CMT_DELETE = SB_URL + '/rest/v1/rpc/delete_aseonggil_comment';
   /* 목록 조회에는 delete_pin을 포함하지 않는다 — 비밀번호가 클라이언트로 내려가지 않게 */
-  var SB_SELECT = 'id,kind,tag,months,title,body,place,author,likes,created_at';
+  var SB_SELECT = 'id,kind,tag,months,title,body,place,author,likes,image_data,created_at';
   var SB_CMT_SELECT = 'id,post_id,author,body,created_at';
 
   /* 6개월 단위 개월수 존 */
@@ -1042,6 +1109,17 @@
   var linkFieldEl = document.getElementById('link-field');
   var editMsgEl = document.getElementById('edit-msg');
   var submitBtnEl = document.getElementById('f-submit');
+  var photoEl = document.getElementById('f-photo');
+  var photoPickEl = document.getElementById('f-photo-pick');
+  var photoPreviewEl = document.getElementById('f-photo-preview');
+  var photoThumbEl = document.getElementById('f-photo-thumb');
+  var photoSizeEl = document.getElementById('f-photo-size');
+  var photoRemoveEl = document.getElementById('f-photo-remove');
+  var photoMsgEl = document.getElementById('f-photo-msg');
+  var photoOverlay = document.getElementById('photo-overlay');
+  var photoOverlayImg = document.getElementById('photo-overlay-img');
+  var photoOverlayCaption = document.getElementById('photo-overlay-caption');
+  var photoOverlayClose = document.getElementById('photo-overlay-close');
 
   /* ── 저장소 ── */
   function loadUser() {
@@ -1083,6 +1161,7 @@
       pin: (typeof r.pin === 'string' && /^\d{4}$/.test(r.pin)) ? r.pin : '',
       remoteId: r.remoteId || '',
       pendingShare: !!r.pendingShare,
+      image_data: (typeof r.image_data === 'string') ? r.image_data : '',
       createdAt: r.createdAt || 0
     };
   }
@@ -1121,6 +1200,7 @@
       author: row.author || '익명 부모',
       likes: typeof row.likes === 'number' ? row.likes : (parseInt(row.likes, 10) || 0),
       link: '',
+      image_data: (typeof row.image_data === 'string') ? row.image_data : '',
       createdAt: Date.parse(row.created_at) || 0
     };
   }
@@ -1202,7 +1282,8 @@
       title: rec.title,
       body: rec.body,
       place: rec.place || '',
-      author: rec.author || '익명 부모'
+      author: rec.author || '익명 부모',
+      image_data: (typeof rec.image_data === 'string' && rec.image_data.indexOf('data:image/') === 0) ? rec.image_data : ''
     };
     var pin = String(rec.pin || '');
     if (/^\d{4}$/.test(pin)) payload.delete_pin = pin;
@@ -1327,7 +1408,9 @@
         p_months: v.months,
         p_title: v.title,
         p_body: v.body,
-        p_place: v.place || ''
+        p_place: v.place || '',
+        /* 8인자·9인자 두 버전이 공존해 8인자만 보내면 300(PGRST203)이 난다. 항상 9개를 보낸다. */
+        p_image_data: (typeof v.image_data === 'string') ? v.image_data : null
       })
     }).then(function (res) {
       return res.text().then(function (text) {
@@ -1353,6 +1436,7 @@
       state.shared[i].body = v.body;
       state.shared[i].summary = v.summary;
       state.shared[i].place = v.place;
+      if (typeof v.image_data === 'string') state.shared[i].image_data = v.image_data;
     }
     var list = loadUser();
     var changed = false;
@@ -1365,6 +1449,7 @@
       list[i].body = v.body;
       list[i].summary = v.summary;
       list[i].place = v.place;
+      if (typeof v.image_data === 'string') list[i].image_data = v.image_data;
       changed = true;
     }
     if (changed) saveUser(list);
@@ -1867,6 +1952,130 @@
     return /^https?:\/\//i.test(u) ? u : '';
   }
 
+  /* ── 사진 첨부 (canvas 자동 압축 ── 긴 변 800px · JPEG 0.75) ── */
+  var PHOTO_MAX_EDGE = 800;
+  var PHOTO_QUALITY = 0.75;
+  var PHOTO_MAX_BYTES = 12 * 1024 * 1024;
+  var sheetPhoto = '';
+  var sheetPhotoTouched = false;
+
+  function photoKB(data) {
+    var s = String(data || '');
+    var i = s.indexOf(',');
+    var b64 = i > -1 ? s.slice(i + 1) : s;
+    return Math.max(1, Math.round(b64.length * 3 / 4 / 1024));
+  }
+
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || String(file.type || '').indexOf('image/') !== 0) { reject(new Error('not_image')); return; }
+      if (file.size > PHOTO_MAX_BYTES) { reject(new Error('too_big')); return; }
+      var url = '';
+      try { url = window.URL.createObjectURL(file); } catch (e) { reject(new Error('read_fail')); return; }
+      var done = false;
+      function finish(fn, v) {
+        if (done) return;
+        done = true;
+        try { window.URL.revokeObjectURL(url); } catch (e) {}
+        fn(v);
+      }
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width || 0;
+          var h = img.naturalHeight || img.height || 0;
+          if (!w || !h) { finish(reject, new Error('broken')); return; }
+          var scale = Math.min(1, PHOTO_MAX_EDGE / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) { finish(reject, new Error('encode_fail')); return; }
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var data = canvas.toDataURL('image/jpeg', PHOTO_QUALITY);
+          if (String(data).indexOf('data:image/jpeg') !== 0) { finish(reject, new Error('encode_fail')); return; }
+          finish(resolve, data);
+        } catch (e) {
+          finish(reject, new Error('encode_fail'));
+        }
+      };
+      img.onerror = function () { finish(reject, new Error('broken')); };
+      img.src = url;
+    });
+  }
+
+  function photoErrorText(err) {
+    var code = (err && err.message) || '';
+    if (code === 'not_image') return '사진 파일만 올릴 수 있어요 (JPEG·PNG 등).';
+    if (code === 'too_big') return '사진 용량이 너무 커요 (12MB 이하). 더 작은 사진으로 골라 주세요.';
+    if (code === 'broken') return '사진을 열지 못했어요. 다른 사진으로 다시 골라 주세요.';
+    if (code === 'read_fail') return '사진을 읽지 못했어요. 다시 골라 주세요.';
+    return '사진을 줄이지 못했어요. 다른 사진으로 다시 골라 주세요.';
+  }
+
+  function photoMsg(t, kind) {
+    if (!photoMsgEl) return;
+    photoMsgEl.textContent = t || '';
+    photoMsgEl.hidden = !t;
+    photoMsgEl.className = 'photo-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function renderSheetPhoto() {
+    if (!photoPreviewEl) return;
+    var has = !!sheetPhoto;
+    photoPreviewEl.hidden = !has;
+    if (photoPickEl) photoPickEl.textContent = has ? '📷 사진 바꾸기' : '📷 사진 고르기';
+    if (!has) {
+      if (photoThumbEl) photoThumbEl.removeAttribute('src');
+      if (photoSizeEl) photoSizeEl.textContent = '';
+      return;
+    }
+    if (photoThumbEl) photoThumbEl.src = sheetPhoto;
+    if (photoSizeEl) photoSizeEl.textContent = photoKB(sheetPhoto) + 'KB · 자동 압축됨';
+  }
+
+  function setSheetPhoto(data, touched) {
+    sheetPhoto = data || '';
+    sheetPhotoTouched = !!touched;
+    renderSheetPhoto();
+  }
+
+  function resetSheetPhoto() {
+    sheetPhoto = '';
+    sheetPhotoTouched = false;
+    if (photoEl) { try { photoEl.value = ''; } catch (e) {} }
+    photoMsg('');
+    renderSheetPhoto();
+  }
+
+  function photoHTML(rec) {
+    var src = (rec && typeof rec.image_data === 'string') ? rec.image_data : '';
+    if (src.indexOf('data:image/') !== 0) return '';
+    return '<button type="button" class="card-photo" data-photo="' + esc(rec.id) + '" aria-label="사진 크게 보기">' +
+      '<img src="' + esc(src) + '" alt="' + esc(rec.title) + ' 사진" loading="lazy" decoding="async">' +
+    '</button>';
+  }
+
+  function openPhoto(src, caption) {
+    if (!photoOverlay || !photoOverlayImg || !src) return;
+    photoOverlayImg.src = src;
+    photoOverlayImg.alt = caption || '기록 사진';
+    if (photoOverlayCaption) photoOverlayCaption.textContent = caption || '기록 사진';
+    photoOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePhoto() {
+    if (!photoOverlay) return;
+    photoOverlay.hidden = true;
+    if (photoOverlayImg) photoOverlayImg.removeAttribute('src');
+    document.body.style.overflow = (overlay && !overlay.hidden) ? 'hidden' : '';
+  }
+
   function todayLabel() {
     var d = new Date();
     var m = d.getMonth() + 1;
@@ -2060,6 +2269,7 @@
 
     if (isMine) {
       extra = '<p class="mine-body">' + esc(rec.body).replace(/\n/g, '<br>') + '</p>' +
+        photoHTML(rec) +
         (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
         (safeLink(rec.link) ? '<a class="link-btn" href="' + esc(safeLink(rec.link)) + '" target="_blank" rel="noopener">링크 열기 →</a>' : '') +
         actionsRowHTML(rec) +
@@ -2071,6 +2281,7 @@
         '</div>';
     } else if (isShared) {
       extra = '<p class="mine-body">' + esc(rec.body).replace(/\n/g, '<br>') + '</p>' +
+        photoHTML(rec) +
         (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
         actionsRowHTML(rec) +
         cmtAreaHTML(rec) +
@@ -2305,6 +2516,13 @@
   });
 
   listEl.addEventListener('click', function (e) {
+    var photoBtn = e.target.closest('[data-photo]');
+    if (photoBtn) {
+      var pimg = photoBtn.querySelector('img');
+      if (pimg) openPhoto(pimg.getAttribute('src'), pimg.getAttribute('alt'));
+      return;
+    }
+
     var cmtToggle = e.target.closest('[data-cmt-toggle]');
     if (cmtToggle) {
       var ckey = cmtToggle.getAttribute('data-cmt-toggle');
@@ -2523,6 +2741,9 @@
     bodyEl.value = rec.body || '';
     placeEl.value = (typeof rec.place === 'string') ? rec.place : '';
     linkEl.value = rec.link || '';
+    setSheetPhoto((typeof rec.image_data === 'string') ? rec.image_data : '', false);
+    if (photoEl) { try { photoEl.value = ''; } catch (e) {} }
+    photoMsg('');
     if (pinEl) pinEl.value = '';
     if (pinNote) pinNote.hidden = true;
     setSheetMode(mode, rec);
@@ -2544,12 +2765,16 @@
     var tag = tagEl.value || '기타';
     var place = outing ? placeEl.value.trim() : '';
     var summary = body.length > 64 ? body.slice(0, 64) + '…' : body;
+    /* 사진을 새로 골랐으면 그 값, 빼면 빈 문자열, 건드리지 않았으면 기존 그대로(null 유지) */
+    var keepPhoto = (t.rec && typeof t.rec.image_data === 'string') ? t.rec.image_data : '';
+    var nextPhoto = sheetPhotoTouched ? sheetPhoto : keepPhoto;
 
     if (!title) { toast('제목을 적어 주세요'); titleEl.focus(); return; }
     if (!body) { toast('내용을 적어 주세요'); bodyEl.focus(); return; }
 
     if (t.mode === 'local') {
       var list = loadUser();
+      var photoDropped = false;
       for (var i = 0; i < list.length; i++) {
         if (list[i].id !== t.rec.id) continue;
         list[i].kind = kind;
@@ -2559,14 +2784,24 @@
         list[i].body = body;
         list[i].summary = summary;
         list[i].place = place;
+        list[i].image_data = nextPhoto;
         list[i].author = (authorEl && authorEl.value || '').trim() || '익명 부모';
         break;
       }
-      saveUser(list);
+      var savedLocal = saveUser(list);
+      if (!savedLocal && nextPhoto) {
+        /* 이 기기 저장 공간이 부족하면 사진만 빼고 글은 살린다 */
+        for (var j = 0; j < list.length; j++) {
+          if (list[j].id === t.rec.id) { list[j].image_data = ''; break; }
+        }
+        savedLocal = saveUser(list);
+        photoDropped = savedLocal;
+        if (photoDropped) nextPhoto = '';
+      }
       editTarget = null;
       closeSheet();
       render();
-      toast('수정했어요');
+      toast(photoDropped ? '저장 공간이 부족해 사진을 빼고 수정했어요' : (savedLocal ? '수정했어요' : '수정했어요 (이 브라우저는 저장이 제한돼요)'));
       return;
     }
 
@@ -2584,7 +2819,8 @@
     editMsg('');
     updateRemotePost(rid, pin, {
       kind: outing ? 'place' : 'incident',
-      tag: tag, months: months, title: title, body: body, place: place
+      tag: tag, months: months, title: title, body: body, place: place,
+      image_data: sheetPhotoTouched ? sheetPhoto : null
     }).then(function (done) {
       editBusy = false;
       if (submitBtnEl) { submitBtnEl.disabled = false; submitBtnEl.textContent = '수정 저장'; }
@@ -2595,7 +2831,8 @@
         return;
       }
       applyEditedValues(rid, {
-        kind: kind, title: title, months: months, tags: [tag], body: body, summary: summary, place: place
+        kind: kind, title: title, months: months, tags: [tag], body: body, summary: summary, place: place,
+        image_data: nextPhoto
       });
       editTarget = null;
       closeSheet();
@@ -2607,6 +2844,7 @@
       if (submitBtnEl) { submitBtnEl.disabled = false; submitBtnEl.textContent = '수정 저장'; }
       var code = err && err.status;
       if (code === 404) editMsg('지금은 수정 기능을 쓸 수 없어요. 잠시 뒤 다시 시도해 주세요.');
+      else if (code === 300) editMsg('수정 요청이 중복으로 잡렸어요. 잠시 뒤 다시 시도해 주세요.');
       else if (code === 400) editMsg('수정 요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
       else if (code === 401 || code === 403) editMsg('수정 권한이 없어요. 잠시 뒤 다시 시도해 주세요.');
       else editMsg('수정하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.');
@@ -2629,6 +2867,7 @@
     editTarget = null;
     form.reset();
     syncKind();
+    resetSheetPhoto();
     setSheetMode('create');
     var bm = babyMonths();
     monthsEl.value = (bm === null ? 29 : bm);
@@ -2647,6 +2886,7 @@
     document.body.style.overflow = '';
     editTarget = null;
     editBusy = false;
+    resetSheetPhoto();
     setSheetMode('create');
   }
 
@@ -2659,6 +2899,33 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && pinOverlay && !pinOverlay.hidden) closePin();
   });
+  if (photoEl) photoEl.addEventListener('change', function () {
+    var file = photoEl.files && photoEl.files[0];
+    if (!file) return;
+    photoMsg('사진을 가볍게 줄이는 중…', 'info');
+    if (photoPickEl) photoPickEl.textContent = '사진 처리 중…';
+    compressImage(file).then(function (data) {
+      setSheetPhoto(data, true);
+      photoMsg(photoKB(data) + 'KB로 줄여 첨부했어요', 'info');
+    }).catch(function (err) {
+      if (photoEl) { try { photoEl.value = ''; } catch (e) {} }
+      renderSheetPhoto();
+      photoMsg(photoErrorText(err));
+    });
+  });
+
+  if (photoRemoveEl) photoRemoveEl.addEventListener('click', function () {
+    setSheetPhoto('', true);
+    if (photoEl) { try { photoEl.value = ''; } catch (e) {} }
+    photoMsg('사진을 뺐어요 · 저장하면 사진 없이 올라가요', 'info');
+  });
+
+  if (photoOverlayClose) photoOverlayClose.addEventListener('click', closePhoto);
+  if (photoOverlay) photoOverlay.addEventListener('click', function (e) { if (e.target === photoOverlay) closePhoto(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && photoOverlay && !photoOverlay.hidden) closePhoto();
+  });
+
   form.addEventListener('change', function (e) {
     if (e.target.name === 'kind') syncKind();
     if (e.target.name === 'local') {
@@ -2713,12 +2980,21 @@
       pin: localOnly ? '' : pin,
       remoteId: '',
       pendingShare: false,
+      image_data: sheetPhoto,
       createdAt: Date.now()
     };
 
     var list = loadUser();
     list.unshift(rec);
     var saved = saveUser(list);
+    var photoDropped = false;
+    if (!saved && rec.image_data) {
+      /* 이 기기 저장 공간(localStorage)이 부족하면 사진만 빼고 글은 남긴다 */
+      rec.image_data = '';
+      list[0].image_data = '';
+      saved = saveUser(list);
+      photoDropped = saved;
+    }
     if (author !== '익명 부모') {
       try { window.localStorage.setItem(AUTHOR_KEY, author); } catch (e) {}
     }
@@ -2740,9 +3016,11 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (localOnly) {
-      toast(saved ? '이 기기에만 저장했어요' : '추가했어요 (이 브라우저는 저장이 제한돼요)');
+      toast(photoDropped ? '저장 공간이 부족해 사진을 빼고 이 기기에만 저장했어요'
+        : (saved ? '이 기기에만 저장했어요' : '추가했어요 (이 브라우저는 저장이 제한돼요)'));
     } else {
-      toast(saved ? '기기에 저장하고 공유 DB에 올리는 중…' : '공유 DB에 올리는 중…');
+      toast(photoDropped ? '저장 공간이 부족해 사진은 빼고 올려요'
+        : (saved ? '기기에 저장하고 공유 DB에 올리는 중…' : '공유 DB에 올리는 중…'));
       pushShared(rec);
     }
   });
