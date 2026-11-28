@@ -177,9 +177,41 @@
   h1{margin:0 0 5px;font-size:20.5px;line-height:1.3;font-weight:800;letter-spacing:-.7px}
   .head-sub{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
 
+  /* 최상단 메인 탭 (🏠 오늘 코디·가이드 / 💬 부모 기록·존) */
+  .main-tabs{
+    position:sticky;top:0;z-index:45;
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    margin:0 -16px 12px;padding:8px 16px;
+    background:rgba(251,247,240,.97);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(237,227,214,.9);
+  }
+  .main-tab{
+    border:1px solid var(--line);background:#fff;color:#6E665D;
+    font-size:13px;font-weight:800;letter-spacing:-.4px;line-height:1.25;
+    padding:11px 6px;border-radius:13px;cursor:pointer;
+  }
+  .main-tab.active{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 16px rgba(190,90,63,.24)}
+  .main-tab:focus-visible{outline:2px solid var(--coral-deep);outline-offset:2px}
+
+  /* 부모 기록·존 탭 상단 아이 요약 */
+  .kid-summary{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:12px 13px;margin:0 0 12px;box-shadow:var(--shadow);
+  }
+  .kid-summary:empty{display:none}
+  .ks-name{font-size:13.5px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+  .ks-chip{
+    font-size:11.5px;font-weight:800;letter-spacing:-.2px;
+    color:var(--sage-deep);background:var(--sage-soft);
+    padding:6px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .ks-hint{margin-left:auto;font-size:11px;color:#A79C90}
+
   /* tabs */
   .tabs{
-    position:sticky;top:0;z-index:30;
+    position:sticky;top:var(--main-tabs-h,0px);z-index:30;
     display:grid;grid-template-columns:1fr 1fr;gap:4px;
     background:#F1E8DA;padding:4px;border-radius:16px;
     margin:0 0 14px;
@@ -480,74 +512,87 @@
     </div>
   </header>
 
-  <section class="guide" aria-labelledby="guide-title">
-    <div class="kids" id="kids" role="group" aria-label="아이 프로필 (칩을 눌러 아이 바꾸기)"></div>
-    <div class="guide-top">
-      <div>
-        <h2 class="guide-title" id="guide-title">👶 우리 아이 생년월일 맞춤 가이드</h2>
-        <p class="guide-sub">생일과 동네만 넣으면 오늘 날씨·미세먼지까지 반영해 코디·접종·놀이를 모아 드려요.</p>
-      </div>
-      <button type="button" class="guide-toggle" id="guide-toggle" aria-expanded="true" aria-controls="guide-body">접기</button>
-    </div>
-
-    <div id="guide-body">
-      <div class="birth-row">
-        <label for="birth">생년월일</label>
-        <input type="date" id="birth">
-      </div>
-      <div class="age-line">
-        <span class="age-badge" id="age-badge">—</span>
-        <span class="age-band" id="age-band">—</span>
-      </div>
-
-      <div class="loc">
-        <div class="loc-top">
-          <label class="loc-cap" for="loc-select">동네</label>
-          <select class="loc-select" id="loc-select" aria-label="동네 선택"></select>
-          <button type="button" class="geo-btn" id="geo-btn">📍 내 위치</button>
-        </div>
-        <div class="loc-search">
-          <input type="search" class="loc-input" id="loc-search" placeholder="동네 입력 · 예) 신설동, 분당" aria-label="동네 검색" autocomplete="off" enterkeyhint="search">
-          <button type="button" class="loc-go" id="loc-go">검색</button>
-        </div>
-        <div class="loc-results" id="loc-results" role="listbox" aria-label="동네 검색 결과" hidden></div>
-        <p class="loc-msg" id="loc-msg" hidden></p>
-      </div>
-
-      <p class="guide-warn" id="guide-warn" hidden></p>
-      <div class="guide-cards" id="guide-cards"></div>
-    </div>
-  </section>
-
-  <nav class="tabs" role="tablist" aria-label="노트 종류">
-    <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="list"
-            id="tab-incident" data-tab="incident">🩺 돌발상황·대처 로그</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="list"
-            id="tab-outing" data-tab="outing">☕ 아이랑 갈 곳 실후기</button>
+  <nav class="main-tabs" role="tablist" aria-label="화면 선택">
+    <button type="button" class="main-tab active" role="tab" aria-selected="true"
+            id="main-tab-guide" data-main="guide" aria-controls="view-guide">🏠 오늘 코디·가이드</button>
+    <button type="button" class="main-tab" role="tab" aria-selected="false" tabindex="-1"
+            id="main-tab-records" data-main="records" aria-controls="view-records">💬 부모 기록·존</button>
   </nav>
 
-  <div class="search-wrap">
-    <span class="search-ico" aria-hidden="true">🔍</span>
-    <input type="search" id="search" class="search" placeholder="예: 낙상, 구토, 신설동" aria-label="기록 검색" autocomplete="off">
+  <div id="view-guide" role="tabpanel" aria-labelledby="main-tab-guide">
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="kids" id="kids" role="group" aria-label="아이 프로필 (칩을 눌러 아이 바꾸기)"></div>
+      <div class="guide-top">
+        <div>
+          <h2 class="guide-title" id="guide-title">👶 우리 아이 생년월일 맞춤 가이드</h2>
+          <p class="guide-sub">생일과 동네만 넣으면 오늘 날씨·미세먼지까지 반영해 코디·접종·놀이를 모아 드려요.</p>
+        </div>
+        <button type="button" class="guide-toggle" id="guide-toggle" aria-expanded="true" aria-controls="guide-body">접기</button>
+      </div>
+
+      <div id="guide-body">
+        <div class="birth-row">
+          <label for="birth">생년월일</label>
+          <input type="date" id="birth">
+        </div>
+        <div class="age-line">
+          <span class="age-badge" id="age-badge">—</span>
+          <span class="age-band" id="age-band">—</span>
+        </div>
+
+        <div class="loc">
+          <div class="loc-top">
+            <label class="loc-cap" for="loc-select">동네</label>
+            <select class="loc-select" id="loc-select" aria-label="동네 선택"></select>
+            <button type="button" class="geo-btn" id="geo-btn">📍 내 위치</button>
+          </div>
+          <div class="loc-search">
+            <input type="search" class="loc-input" id="loc-search" placeholder="동네 입력 · 예) 신설동, 분당" aria-label="동네 검색" autocomplete="off" enterkeyhint="search">
+            <button type="button" class="loc-go" id="loc-go">검색</button>
+          </div>
+          <div class="loc-results" id="loc-results" role="listbox" aria-label="동네 검색 결과" hidden></div>
+          <p class="loc-msg" id="loc-msg" hidden></p>
+        </div>
+
+        <p class="guide-warn" id="guide-warn" hidden></p>
+        <div class="guide-cards" id="guide-cards"></div>
+      </div>
+    </section>
   </div>
 
-  <div class="zone-wrap">
-    <div class="zone-cap"><span>개월수 존</span><i>· 6개월 단위로 좁혀 보기</i></div>
-    <div class="zones" id="zones" role="group" aria-label="개월수 존 필터"></div>
+  <div id="view-records" role="tabpanel" aria-labelledby="main-tab-records" hidden>
+    <div class="kid-summary" id="kid-summary"></div>
+
+    <nav class="tabs" role="tablist" aria-label="노트 종류">
+      <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="list"
+              id="tab-incident" data-tab="incident">🩺 돌발상황·대처 로그</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="list"
+              id="tab-outing" data-tab="outing">☕ 아이랑 갈 곳 실후기</button>
+    </nav>
+
+    <div class="search-wrap">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input type="search" id="search" class="search" placeholder="예: 낙상, 구토, 신설동" aria-label="기록 검색" autocomplete="off">
+    </div>
+
+    <div class="zone-wrap">
+      <div class="zone-cap"><span>개월수 존</span><i>· 6개월 단위로 좁혀 보기</i></div>
+      <div class="zones" id="zones" role="group" aria-label="개월수 존 필터"></div>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="필터"></div>
+
+    <div class="sync-note" id="sync-note" hidden></div>
+
+    <div class="list-head">
+      <span class="count" id="count"></span>
+      <span class="list-note">공식 기준 · 실제 기록 구분</span>
+    </div>
+
+    <div class="notice" id="notice"></div>
+
+    <main class="list" id="list" role="tabpanel" aria-labelledby="tab-incident"></main>
   </div>
-
-  <div class="chips" id="chips" role="group" aria-label="필터"></div>
-
-  <div class="sync-note" id="sync-note" hidden></div>
-
-  <div class="list-head">
-    <span class="count" id="count"></span>
-    <span class="list-note">공식 기준 · 실제 기록 구분</span>
-  </div>
-
-  <div class="notice" id="notice"></div>
-
-  <main class="list" id="list" role="tabpanel" aria-labelledby="tab-incident"></main>
 
   <footer class="foot">
     <p><strong>이 노트는 부모의 개인 기록입니다.</strong> 공식 기준은 질병관리청 국가건강정보포털·소아응급 안내를 요약한 것으로, 아이의 진단·처방을 대신하지 않습니다. 응급 상황은 <strong>119</strong> 또는 가까운 응급실로.</p>
@@ -897,6 +942,10 @@
   var noticeEl = document.getElementById('notice');
   var searchEl = document.getElementById('search');
   var fabEl = document.getElementById('fab');
+  var mainTabsEl = document.querySelector('.main-tabs');
+  var viewGuideEl = document.getElementById('view-guide');
+  var viewRecordsEl = document.getElementById('view-records');
+  var mainTab = 'guide';
   var overlay = document.getElementById('overlay');
   var form = document.getElementById('form');
   var titleEl = document.getElementById('f-title');
@@ -1649,6 +1698,55 @@
     listEl.setAttribute('aria-labelledby', state.tab === 'outing' ? 'tab-outing' : 'tab-incident');
   }
 
+  /* ── 최상단 메인 탭: 🏠 오늘 코디·가이드 / 💬 부모 기록·존 ── */
+  function syncMainTabsHeight() {
+    if (!mainTabsEl) return;
+    var h = Math.round(mainTabsEl.offsetHeight);
+    if (h > 0) document.documentElement.style.setProperty('--main-tabs-h', h + 'px');
+  }
+
+  function setMainTab(name, noScroll) {
+    mainTab = (name === 'records') ? 'records' : 'guide';
+    var btns = mainTabsEl ? mainTabsEl.querySelectorAll('.main-tab') : [];
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-main') === mainTab;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      btns[i].tabIndex = on ? 0 : -1;
+    }
+    if (viewGuideEl) viewGuideEl.hidden = mainTab !== 'guide';
+    if (viewRecordsEl) viewRecordsEl.hidden = mainTab !== 'records';
+    /* ＋ 내 기록 추가 버튼은 부모 기록·존 탭에서 보이게 */
+    if (fabEl) fabEl.hidden = mainTab !== 'records';
+
+    if (mainTab === 'records') {
+      try { if (typeof window.__asgRefreshKidSummary === 'function') window.__asgRefreshKidSummary(); } catch (e) {}
+      renderZones();
+      renderSyncNote();
+      render();
+    }
+    syncMainTabsHeight();
+    if (!noScroll) {
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }
+
+  if (mainTabsEl) {
+    mainTabsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('.main-tab');
+      if (btn) setMainTab(btn.getAttribute('data-main'));
+    });
+    mainTabsEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = mainTab === 'guide' ? 'records' : 'guide';
+      e.preventDefault();
+      setMainTab(next);
+      var el = document.getElementById(next === 'guide' ? 'main-tab-guide' : 'main-tab-records');
+      if (el) el.focus();
+    });
+  }
+  window.addEventListener('resize', syncMainTabsHeight);
+
   function setTab(tab) {
     state.tab = tab;
     var f = FILTERS.filter(function (x) { return x.id === state.filter; })[0];
@@ -1871,6 +1969,8 @@
     form.reset();
     syncKind();
     closeSheet();
+    /* 방금 쓴 글이 바로 보이도록 💬 부모 기록·존 탭으로 전환 */
+    setMainTab('records', true);
     renderChips();
     updateTabs();
     render();
@@ -1885,6 +1985,7 @@
   });
 
   /* ── 시작 ── */
+  setMainTab('guide', true);
   renderZones();
   renderChips();
   syncKind();
@@ -1894,9 +1995,9 @@
   fetchShared();
 
   /* 생년월일 가이드가 값을 넣은 뒤 '내 아기 존'을 다시 그림 */
-  setTimeout(function () { renderZones(); render(); }, 0);
+  setTimeout(function () { renderZones(); render(); syncMainTabsHeight(); }, 0);
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { renderZones(); render(); });
+    document.addEventListener('DOMContentLoaded', function () { renderZones(); render(); syncMainTabsHeight(); });
   }
   window.addEventListener('load', function () { renderZones(); render(); });
   (function () {
@@ -2442,6 +2543,7 @@
        지금까지처럼 활성 아이의 생년월일을 damiBabyBirth.v1에 그대로 미러링한다.
      ═══════════════════════════════════════════ */
   var kidsEl = document.getElementById('kids');
+  var kidSummaryEl = document.getElementById('kid-summary');
   var headSubEl = document.querySelector('.head-sub');
   var eyebrowEl = document.querySelector('.eyebrow');
   var kidOverlay = document.getElementById('kid-overlay');
@@ -2521,7 +2623,21 @@
     return profiles[0] || null;
   }
 
+  /* 💬 부모 기록·존 탭 상단: 지금 고른 아이 한 줄 요약 */
+  function renderKidSummary() {
+    if (!kidSummaryEl) return;
+    var p = activeProfile();
+    var a = p ? ageOf(parseBirth(p.birth)) : null;
+    var name = (p && p.name) ? String(p.name).trim() : '';
+    var html = '<span class="ks-name">' + (name ? escH(name) : '우리 아이') +
+      (a ? ' · ' + a.months + '개월' : '') + '</span>';
+    if (a) html += '<span class="ks-chip">내 아기 존 · ' + a.months + '개월</span>';
+    kidSummaryEl.innerHTML = html;
+  }
+  window.__asgRefreshKidSummary = renderKidSummary;
+
   function renderKids() {
+    renderKidSummary();
     if (!kidsEl) return;
     var html = profiles.map(function (p) {
       var on = p.id === activeId;
@@ -3379,9 +3495,11 @@
         updateHeadSub();
       }
     }
+    renderKidSummary();
     render();
   });
   birthEl.addEventListener('input', function () {
+    renderKidSummary();
     render();
   });
 
