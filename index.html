@@ -300,7 +300,9 @@
     background:var(--paper);border:1px solid var(--line);border-radius:20px;
     padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
   }
-  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;margin-bottom:9px}
+  .card-top-main{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;flex:1 1 auto}
+  .card-author{font-size:11.5px;font-weight:700;color:#8C8379;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .badge{
     display:inline-block;font-size:11px;font-weight:800;letter-spacing:-.2px;
     padding:4px 9px;border-radius:999px;border:1px solid transparent;
@@ -309,7 +311,7 @@
   .badge-example{background:#F3EFE9;color:#948A7D;border-color:#E7DFD3}
   .badge-mine{background:var(--sage-soft);color:var(--sage-deep);border-color:#D9E5DB}
   .badge-shared{background:#EAF1F6;color:#3E6C8A;border-color:#D6E4EE}
-  .card-date{font-size:11.5px;color:#B3A99D;white-space:nowrap}
+  .card-date{font-size:11.5px;color:#B3A99D;white-space:nowrap;flex-shrink:0;margin-left:auto}
 
   .card h3{margin:0 0 9px;font-size:16.5px;line-height:1.4;font-weight:800;letter-spacing:-.4px}
 
@@ -404,7 +406,6 @@
   .like-btn b{font-weight:800}
   .like-btn:active{transform:scale(.98)}
   .like-btn.liked{background:#F8DED4;border-color:#E9BEAC;color:#A2452D}
-  .author-line{margin:10px 0 0;font-size:11.5px;color:#9C9288}
   .sync-line{margin:9px 0 0;font-size:11px;font-weight:700;color:#A9855C;background:#FBF3E7;border:1px dashed #EBD9C0;border-radius:9px;padding:6px 9px}
   .btn-del{
     background:transparent;border:1px solid #E7DFD3;color:#A2968A;
@@ -2158,6 +2159,13 @@
     return '<span class="badge badge-example">예시 기록</span>';
   }
 
+  function authorTopHTML(rec) {
+    if (rec.badge !== 'mine' && rec.badge !== 'shared') return '';
+    var a = String(rec.author || '').trim();
+    if (!a) return '';
+    return '<span class="card-author">' + esc(a) + '</span>';
+  }
+
   function likeHTML(rec) {
     if (!rec.remoteId) return '';
     var liked = !!likedMap()[rec.remoteId];
@@ -2268,7 +2276,6 @@
         (rec.place ? '<div class="info-line">📍 ' + esc(rec.place) + '</div>' : '') +
         actionsRowHTML(rec) +
         cmtAreaHTML(rec) +
-        '<p class="author-line">작성자 · ' + esc(rec.author) + ' · 공유 DB 기록</p>' +
         '<div class="mine-actions">' +
           '<button type="button" class="btn-edit" data-edit-shared="' + esc(rec.remoteId) + '">수정</button>' +
           '<button type="button" class="btn-del" data-del-shared="' + esc(rec.remoteId) + '">삭제</button>' +
@@ -2284,8 +2291,8 @@
     }
 
     return '<article class="card' + (isOpen ? ' open' : '') + '" data-id="' + esc(rec.id) + '">' +
-      '<div class="card-top">' + badgeHTML(rec.badge) +
-        '<span class="card-date">' + esc(rec.date) + '</span></div>' +
+      '<div class="card-top"><div class="card-top-main">' + badgeHTML(rec.badge) + authorTopHTML(rec) +
+        '</div><span class="card-date">' + esc(rec.date) + '</span></div>' +
       '<h3>' + esc(rec.title) + '</h3>' +
       metasHTML(rec) +
       ((isMine) ? '' : '<p class="summary">' + esc(rec.summary) + '</p>') +
