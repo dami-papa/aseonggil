@@ -123,6 +123,14 @@
     return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
+  function josa(word, withBatchim, withoutBatchim) {
+    var t = String(word == null ? '' : word).trim();
+    if (!t) return withBatchim;
+    var c = t.charCodeAt(t.length - 1);
+    if (c < 0xac00 || c > 0xd7a3) return withBatchim;
+    return ((c - 0xac00) % 28) === 0 ? withoutBatchim : withBatchim;
+  }
+
   function lsGet(k, dflt) {
     try { var v = localStorage.getItem(k); return v == null ? dflt : JSON.parse(v); } catch (e) { return dflt; }
   }
@@ -745,7 +753,7 @@
       : '<p class="cmt-empty">아직 댓글이 없어요. 첫 마음을 남겨 주세요.</p>';
     return '<div class="comments"' + (open ? '' : ' hidden') + ' data-cmtbox="' + esc(post.id) + '">' +
       '<div class="cmt-list">' + inner + '</div>' +
-      '<div class="cmt-form"><input type="text" maxlength="200" placeholder="' + esc((settings.me || '가족') + '으로 댓글 남기기') + '" aria-label="댓글 입력">' +
+      '<div class="cmt-form"><input type="text" maxlength="200" placeholder="' + esc((settings.me || '가족') + josa(settings.me || '가족', '으로', '로') + ' 댓글 남기기') + '" aria-label="댓글 입력">' +
       '<button type="button" data-sendcmt="' + esc(post.id) + '">남기기</button></div></div>';
   }
 
@@ -775,12 +783,21 @@
       '</div></div>' + commentsHtml(post) + '</article>';
   }
 
-  function emptyHtml() {
-    var any = S.posts.some(function (p) { return p.visibility !== 'couple' || S.coupleOn; });
-    if (!any) {
-      return '<div class="empty"><div class="em-icon">🍼</div><h3>' + esc(settings.baby.name) + ' 앨범이 비어 있어요</h3>' +
+  function hiddenCoupleCount() {
+    if (S.coupleOn) return 0;
+    return S.posts.filter(function (p) { return p.visibility === 'couple'; }).length;
+  }
+
+  function emptyHtml(hidden) {
+    if (!S.posts.length) {
+      return '<div class="empty"><div class="em-icon">🍼</div><h3>아직 담긴 사진이 없어요</h3>' +
         '<p>' + esc(ALBUM_TITLE) + '<br>여기에 첫 사진을 담아 보세요.<br>올린 날짜로 생후 개월수가 자동으로 붙어요.</p>' +
         '<button class="btn-primary" type="button" id="empty-add">첫 사진 올리기</button></div>';
+    }
+    if (hidden) {
+      return '<div class="empty"><div class="em-icon">💑</div><h3>부부만 보기 사진만 있어요</h3>' +
+        '<p>부부 코드를 넣으면 ' + hidden + '장이 열려요.</p>' +
+        '<button class="btn-soft" type="button" id="empty-couple">부부 코드로 열기</button></div>';
     }
     return '<div class="empty"><div class="em-icon">🔍</div><h3>조건에 맞는 사진이 없어요</h3>' +
       '<p>검색어나 필터를 바꿔 보세요.</p>' +
@@ -804,13 +821,23 @@
   function renderList() {
     var el = $('timeline');
     var list = sortedPosts();
+    var hidden = hiddenCoupleCount();
     var html = syncLine();
     if (!list.length && S.loading) { el.innerHTML = html; return; }
+    if (hidden) {
+      html += '<div class="couple-banner" style="margin:0 2px 12px">' +
+        '<span>💑 부부만 보기 사진 ' + hidden + '장이 잠겨 있어요</span>' +
+        '<button type="button" id="open-couple">부부 코드로 열기</button></div>';
+    }
     if (!list.length) {
-      html += emptyHtml();
+      html += emptyHtml(hidden);
       el.innerHTML = html;
       var ea = $('empty-add');
       if (ea) ea.addEventListener('click', openUploadSheet);
+      var ec = $('empty-couple');
+      if (ec) ec.addEventListener('click', toggleCoupleMode);
+      var oc0 = $('open-couple');
+      if (oc0) oc0.addEventListener('click', toggleCoupleMode);
       var rf = $('reset-filter');
       if (rf) rf.addEventListener('click', function () {
         S.filter = { vis: 'all', age: 'all', month: 'all', q: '' };
@@ -834,6 +861,8 @@
       g.posts.forEach(function (p) { html += cardHtml(p); });
     });
     el.innerHTML = html;
+    var oc = $('open-couple');
+    if (oc) oc.addEventListener('click', toggleCoupleMode);
   }
 
   function softRender() {
@@ -1632,6 +1661,7 @@
   function toggleCoupleMode() {
     if (S.coupleOn) {
       S.coupleOn = false;
+      if (S.filter.vis === 'couple') S.filter.vis = 'all';
       renderAll();
       refresh({ silent: true });
       return;

@@ -153,7 +153,7 @@ img { display: block; max-width: 100%; }
 .app {
   max-width: 720px;
   margin: 0 auto;
-  padding: 0 0 calc(96px + var(--safe-b));
+  padding: 0 0 calc(132px + var(--safe-b));
 }
 
 .topbar {
