@@ -6,7 +6,7 @@
   'use strict';
 
   /* ── 설정값 ─────────────────────────────────────────────── */
-  var APP_VERSION = '1.1.0';
+  var APP_VERSION = '1.1.2';
   var ALBUM_TITLE = '우리가 언젠가 같은 별을 바라본다면';
   var SB_URL = 'https://rqfazwivtimpuipuggmp.supabase.co';
   var SB_KEY = 'sb_publishable_NLzopt_kGPQq87vA6Em-Ug_Ao8ItFEM';
