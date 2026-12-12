@@ -132,20 +132,18 @@ def save_cover():
     img = layer.filter(ImageFilter.GaussianBlur(W * 0.018))
     d = ImageDraw.Draw(img)
 
-    icon = draw_scene(420, transparent_bg=True)
-    img.alpha_composite(icon.convert("RGBA"), (int(0.10 * W * S), int((H * S - 420) // 2)))
+    icon = draw_scene(430, transparent_bg=True)
+    img.alpha_composite(icon.convert("RGBA"), (int(0.075 * W * S), int((H * S - 430) // 2)))
 
-    fb = ImageFont.truetype(FONT_B, 92 * S)
-    fr = ImageFont.truetype(FONT_R, 40 * S)
-    fr2 = ImageFont.truetype(FONT_R, 30 * S)
-    tx = int(0.455 * W * S)
-    ty = int(0.30 * H * S)
-    d.text((tx, ty), "다미 앨범", font=fb, fill=(59, 48, 44), stroke_width=2 * S, stroke_fill=(59, 48, 44))
-    d.text((tx, ty + 120 * S), "우리 가족만 보는 성장 앨범", font=fr, fill=(110, 92, 82))
-    d.text((tx, ty + 190 * S), "사진 · 개월수 타임라인 · 가족 댓글", font=fr2, fill=(150, 132, 120))
-    # 작은 하트 줄
-    for i in range(3):
-        pass
+    fb = ImageFont.truetype(FONT_B, 62 * S)
+    fr = ImageFont.truetype(FONT_R, 30 * S)
+    fr2 = ImageFont.truetype(FONT_R, 24 * S)
+    tx = int(0.44 * W * S)
+    ty = int(0.235 * H * S)
+    d.text((tx, ty), "우리가 언젠가", font=fb, fill=(59, 48, 44), stroke_width=2 * S, stroke_fill=(59, 48, 44))
+    d.text((tx, ty + 78 * S), "같은 별을 바라본다면", font=fb, fill=(59, 48, 44), stroke_width=2 * S, stroke_fill=(59, 48, 44))
+    d.text((tx, ty + 190 * S), "우리 가족만 보는 사진 성장 앨범", font=fr, fill=(112, 92, 82))
+    d.text((tx, ty + 240 * S), "사진 · 생후 개월수 타임라인 · 가족 하트와 댓글", font=fr2, fill=(150, 130, 118))
     img.convert("RGB").resize((W, H), Image.LANCZOS).save(os.path.join(OUT, "og-cover.png"), optimize=True)
     print("saved og-cover.png")
 

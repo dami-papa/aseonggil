@@ -1,4 +1,4 @@
-/* 다미 앨범 · 가족 전용 성장 앨범
+/* 우리가 언젠가 같은 별을 바라본다면 · 가족 전용 성장 앨범
    - 이 폰에 저장하는 로컬 모드가 기본 (바로 체험 가능)
    - 공유 서버(Supabase)가 준비되면 같은 화면이 가족 공유 앨범으로 바뀜
    - 사진은 올릴 때 긴 변 1000px · JPEG 0.78 로 자동 압축 */
@@ -6,7 +6,8 @@
   'use strict';
 
   /* ── 설정값 ─────────────────────────────────────────────── */
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.1.0';
+  var ALBUM_TITLE = '우리가 언젠가 같은 별을 바라본다면';
   var SB_URL = 'https://rqfazwivtimpuipuggmp.supabase.co';
   var SB_KEY = 'sb_publishable_NLzopt_kGPQq87vA6Em-Ug_Ao8ItFEM';
   var BUCKET = 'album-photos';
@@ -619,7 +620,7 @@
   }
 
   function renderHero() {
-    $('brand-title').textContent = settings.baby.name + ' 앨범';
+    $('brand-title').textContent = ALBUM_TITLE;
     $('baby-name').textContent = settings.baby.name;
     var age = ageText(todayISO());
     $('hero-age').textContent = '생후 ' + Math.max(0, monthsBetween(settings.baby.birth, todayISO())) + '개월';
@@ -778,7 +779,7 @@
     var any = S.posts.some(function (p) { return p.visibility !== 'couple' || S.coupleOn; });
     if (!any) {
       return '<div class="empty"><div class="em-icon">🍼</div><h3>' + esc(settings.baby.name) + ' 앨범이 비어 있어요</h3>' +
-        '<p>첫 사진을 올려 보세요.<br>올린 날짜로 생후 개월수가 자동으로 붙어요.</p>' +
+        '<p>' + esc(ALBUM_TITLE) + '<br>여기에 첫 사진을 담아 보세요.<br>올린 날짜로 생후 개월수가 자동으로 붙어요.</p>' +
         '<button class="btn-primary" type="button" id="empty-add">첫 사진 올리기</button></div>';
     }
     return '<div class="empty"><div class="em-icon">🔍</div><h3>조건에 맞는 사진이 없어요</h3>' +
@@ -1478,7 +1479,7 @@
       '<p class="field-hint">잠그면 다시 초대 코드를 넣어야 열려요. 사진은 지워지지 않아요.</p>' +
       '</div>' +
 
-      '<p class="field-hint" style="text-align:center;margin-top:8px">다미 앨범 v' + APP_VERSION + ' · 가족 전용</p>';
+      '<p class="field-hint" style="text-align:center;margin-top:8px">' + esc(ALBUM_TITLE) + ' v' + APP_VERSION + ' · 가족 전용</p>';
 
     var sheet = openSheet({ title: '설정', body: body });
 
@@ -1700,7 +1701,7 @@
       var data = null;
       try { data = JSON.parse(String(reader.result)); } catch (e) { toast('백업 파일을 읽지 못했어요'); return; }
       var posts = (data && Array.isArray(data.posts)) ? data.posts : (Array.isArray(data) ? data : null);
-      if (!posts) { toast('이 파일은 다미 앨범 백업이 아니에요'); return; }
+      if (!posts) { toast('이 파일은 이 앨범의 백업이 아니에요'); return; }
       confirmDialog({
         title: '백업을 불러올까요?',
         message: '사진 ' + posts.length + '개 기록을 이 폰에 더할게요. 같은 기록은 두 번 들어가지 않아요.',
