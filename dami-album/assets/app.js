@@ -6,7 +6,7 @@
   'use strict';
 
   /* ── 설정값 ─────────────────────────────────────────────── */
-  var APP_VERSION = '1.1.2';
+  var APP_VERSION = '1.1.3';
   var ALBUM_TITLE = '우리가 언젠가 같은 별을 바라본다면';
   var SB_URL = 'https://rqfazwivtimpuipuggmp.supabase.co';
   var SB_KEY = 'sb_publishable_NLzopt_kGPQq87vA6Em-Ug_Ao8ItFEM';
@@ -1561,15 +1561,19 @@
       e.target.value = '';
     });
 
-    Store.all().then(function (posts) {
-      var bytes = 0, photos = 0;
-      posts.forEach(function (p) {
-        (p.photos || []).forEach(function (x) { photos++; bytes += (x.src ? x.src.length * 0.75 : 0); });
-        bytes += JSON.stringify({ m: p.memo, c: p.comments || [] }).length;
+    refreshUsage();
+    function refreshUsage() {
+      Store.all().then(function (posts) {
+        var bytes = 0, photos = 0;
+        posts.forEach(function (p) {
+          (p.photos || []).forEach(function (x) { photos++; bytes += (x.src ? x.src.length * 0.75 : 0); });
+          bytes += JSON.stringify({ m: p.memo, c: p.comments || [] }).length;
+        });
+        var el = body.querySelector('#s-usage');
+        if (el) el.textContent = photos + '장 · 약 ' + fmtBytes(bytes);
       });
-      var el = body.querySelector('#s-usage');
-      if (el) el.textContent = photos + '장 · 약 ' + fmtBytes(bytes);
-    });
+    }
+    body.__refreshUsage = refreshUsage;
   }
 
   function renderStatus(container) {
@@ -1756,6 +1760,8 @@
         chain.then(function () {
           if (data.baby && data.baby.birth && !settings.baby.birth) { settings.baby = data.baby; saveSettings(); }
           toast(added + '개 기록을 불러왔어요');
+          var sheetBody = document.querySelector('.sheet-body');
+          if (sheetBody && typeof sheetBody.__refreshUsage === 'function') sheetBody.__refreshUsage();
           refresh({ silent: true });
         });
       });

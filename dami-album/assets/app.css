@@ -481,7 +481,7 @@ img { display: block; max-width: 100%; }
   aspect-ratio: 1 / 1;
 }
 .photos.g1 .ph { aspect-ratio: 4 / 3; }
-.photos.g2 .ph { aspect-ratio: 3 / 4; }
+.photos.g2 .ph { aspect-ratio: 1 / 1; }
 .photos.g4 .ph { aspect-ratio: 1 / 1; }
 .photos.g5 .ph:first-child, .photos.g6 .ph:first-child { grid-row: span 2; aspect-ratio: auto; }
 .photos.g5 .ph:first-child { grid-column: span 1; }
