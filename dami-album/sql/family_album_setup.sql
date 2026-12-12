@@ -172,7 +172,7 @@ begin
   from jsonb_array_elements(coalesce(p_photos, '[]'::jsonb)) with ordinality as t(value, ordinality)
   where coalesce(t.value->>'path', '') <> '';
 
-  select to_jsonb(p) - 'delete_pin'
+  select (to_jsonb(p) - 'delete_pin')
          || jsonb_build_object('photos', coalesce((
               select jsonb_agg(jsonb_build_object('id', ph.id, 'path', ph.path, 'sort', ph.sort) order by ph.sort, ph.created_at)
               from public.album_photos ph where ph.post_id = new_id
