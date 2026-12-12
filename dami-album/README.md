@@ -72,6 +72,9 @@ git checkout main && git push origin main
 git checkout gh-pages && git merge main && git push origin gh-pages
 ```
 
+고칠 때마다 `index.html`의 `assets/app.css?v=`·`assets/app.js?v=` 숫자를 함께 올려 주세요.
+폰이 예전 파일을 캐시에 들고 있어서, 숫자가 그대로면 새 화면이 안 보일 수 있습니다.
+
 ## 저장 용량
 
 - 사진 1장 ≈ 150~250KB (긴 변 1000px, 품질 0.78)
