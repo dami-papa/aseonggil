@@ -616,6 +616,9 @@
   }
 
   function renderAll() {
+    var qEl = $('q');
+    var qc = $('q-clear');
+    if (qEl && qc) qc.hidden = !qEl.value;
     renderHero();
     renderChips();
     renderMonthSelect();
@@ -824,7 +827,7 @@
     var hidden = hiddenCoupleCount();
     var html = syncLine();
     if (!list.length && S.loading) { el.innerHTML = html; return; }
-    if (hidden) {
+    if (hidden && list.length) {
       html += '<div class="couple-banner" style="margin:0 2px 12px">' +
         '<span>💑 부부만 보기 사진 ' + hidden + '장이 잠겨 있어요</span>' +
         '<button type="button" id="open-couple">부부 코드로 열기</button></div>';
