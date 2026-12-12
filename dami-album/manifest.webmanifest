@@ -1,0 +1,19 @@
+{
+  "name": "다미 앨범 · 우리 가족만 보는 성장 앨범",
+  "short_name": "다미 앨범",
+  "description": "초대받은 가족만 함께 보는 사진 성장 앨범. 사진을 올리면 생후 개월수로 정리되고, 가족이 하트와 댓글로 마음을 남깁니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbf6ee",
+  "theme_color": "#fbf6ee",
+  "categories": ["photo", "lifestyle", "family"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

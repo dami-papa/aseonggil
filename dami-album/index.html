@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다미 앨범 · 우리 가족만 보는 성장 앨범</title>
+<meta name="description" content="초대받은 가족만 함께 보는 사진 성장 앨범. 사진을 올리면 생후 개월수와 날짜로 자동 정리되고, 가족이 하트와 댓글로 마음을 남깁니다.">
+<meta name="theme-color" content="#fbf6ee">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="다미 앨범">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="다미 앨범">
+<meta property="og:title" content="다미 앨범 · 우리 가족만 보는 성장 앨범">
+<meta property="og:description" content="사진을 올리면 생후 개월수로 정리되고, 가족이 하트와 댓글로 마음을 남기는 우리 집 앨범.">
+<meta property="og:url" content="https://dami-papa.github.io/aseonggil/dami-album/">
+<meta property="og:image" content="https://dami-papa.github.io/aseonggil/dami-album/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="다미 앨범 · 우리 가족만 보는 성장 앨범">
+<meta name="twitter:description" content="사진을 올리면 생후 개월수로 정리되고, 가족이 하트와 댓글로 마음을 남기는 우리 집 앨범.">
+<meta name="twitter:image" content="https://dami-papa.github.io/aseonggil/dami-album/og-cover.png">
+</head>
+<body>
+
+<!-- ── 가족 잠금 화면 ───────────────────────────────────── -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <img class="gate-icon" src="icon-192.png" alt="다미 앨범 아이콘" width="84" height="84">
+    <h1>다미 앨범</h1>
+    <p class="gate-sub">우리 가족만 들어오는 사진 성장 앨범이에요.<br>초대받은 가족만 볼 수 있어요.</p>
+    <label class="gate-label" for="gate-code">가족 초대 코드</label>
+    <input id="gate-code" type="tel" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="8" placeholder="0000" aria-label="가족 초대 코드">
+    <button id="gate-btn" class="gate-btn" type="button">들어가기</button>
+    <p class="gate-err" id="gate-err" role="status"></p>
+    <p class="gate-hint" id="gate-hint"></p>
+  </div>
+</div>
+
+<!-- ── 앨범 ─────────────────────────────────────────────── -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-icon" src="icon-192.png" alt="" width="34" height="34">
+      <div class="brand-text">
+        <h1 id="brand-title">다미 앨범</h1>
+        <p id="brand-sub">우리 가족만 보는 성장 앨범</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="chip chip-me" id="me-chip" type="button" title="내 닉네임 바꾸기">닉네임</button>
+      <button class="icon-btn" id="btn-settings" type="button" aria-label="설정">⚙</button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-main">
+      <p class="hero-kicker" id="hero-kicker">—</p>
+      <h2 class="hero-title"><span id="baby-name">다미</span><span class="hero-age" id="hero-age">생후 30개월</span></h2>
+      <p class="hero-meta" id="hero-meta"></p>
+    </div>
+    <div class="hero-stamp" id="hero-stamp"><div><b>0</b><small>사진</small></div></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.2-3.2"></path></svg>
+      <input id="q" type="search" placeholder="메모·작성자·댓글로 찾기" aria-label="앨범 검색" autocomplete="off">
+      <button class="search-clear" id="q-clear" type="button" aria-label="검색 지우기" hidden>✕</button>
+    </div>
+    <div class="chiprow" id="vis-chips" role="group" aria-label="공개 범위 필터"></div>
+    <div class="chiprow age" id="age-chips" role="group" aria-label="월령 필터"></div>
+    <div class="filterline">
+      <label class="sel-wrap"><span>연월</span><select id="month-sel" aria-label="연월 선택"><option value="all">전체</option></select></label>
+      <button class="ghost-btn" id="sort-btn" type="button">최신순 ↓</button>
+    </div>
+  </div>
+
+  <div class="couple-banner" id="couple-banner" hidden>
+    <span>💑 부부 모드 켜짐 · 부부만 보기 사진도 함께 보여요</span>
+    <button type="button" id="couple-off">끄기</button>
+  </div>
+
+  <main class="timeline" id="timeline" aria-live="polite"></main>
+
+  <button class="fab" id="fab" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    사진 올리기
+  </button>
+</div>
+
+<div id="modal-root"></div>
+<div id="lightbox-root"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
